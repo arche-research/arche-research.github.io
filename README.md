@@ -6,8 +6,8 @@ Public web presence for **Arche Research** — Machine-Verified Post-Quantum Cry
 - **GitHub Organization:** [https://github.com/arche-research](https://github.com/arche-research)
 - **Public Verification Trilogy:**
   - Pillar I — [`arche-fold`](https://github.com/arche-research/arche-fold) (`v1.1.0`, Zenodo DOI `10.5281/zenodo.25282851`)
-  - Pillar II — [`arche-lat`](https://github.com/arche-research/arche-lat) (`v1.0.0`)
-  - Pillar III — [`arche-fn`](https://github.com/arche-research/arche-fn) (`v1.0.0`)
+  - Pillar II — [`arche-lat`](https://github.com/arche-research/arche-lat) (`v1.0.0`, Zenodo DOI `10.5281/zenodo.25324727`)
+  - Pillar III — [`arche-fn`](https://github.com/arche-research/arche-fn) (`v1.0.0`, Zenodo DOI `10.5281/zenodo.25324737`)
 
 ## Local Preview
 
