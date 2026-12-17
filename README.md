@@ -1,6 +1,6 @@
 # arche-research.org
 
-Public web presence for **Arche Research — The Axiom Collider**: forging machine-verified first principles across science, critical systems, and durable institutions (Inaugural Series I: Post-Quantum Cryptography).
+Public web presence for **Arche Research — The Axiom Collider**: forging machine-verified laws across science, critical systems, and durable institutions (Inaugural Series I: Post-Quantum Cryptography).
 
 - **Live Site:** [https://arche-research.org](https://arche-research.org)
 - **GitHub Organization:** [https://github.com/arche-research](https://github.com/arche-research)
