@@ -1,6 +1,6 @@
 # arche-research.org
 
-Public web presence for **Arche Research — The Universal Axiom Collider**: colliding axioms and counterexamples to uncover and compile the universal laws of computation, cryptography, and complex systems (Inaugural Series I: Post-Quantum Cryptography).
+Public web presence for **Arche — The Universal Axiom Collider**: colliding axioms and counterexamples to uncover and compile the universal laws of computation, cryptography, and complex systems (Inaugural Series I: Post-Quantum Cryptography).
 
 > *Look Up to Map the Laws. Look Down to Build the World.*
 

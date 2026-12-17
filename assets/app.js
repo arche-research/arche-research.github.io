@@ -1,4 +1,4 @@
-/* Arche Research — Interactive Controls (Zero Dependencies) */
+/* Arche — Interactive Controls (Zero Dependencies) */
 (function () {
   "use strict";
 
@@ -124,7 +124,7 @@
 
   function formatInquiryText(data) {
     var lines = [
-      "Arche Research Inquiry Brief",
+      "Arche Inquiry Brief",
       "==========================================",
       "To:                 " + data.recipient,
       "Name / Org:         " + (data.nameOrg || "(not provided)"),
@@ -234,7 +234,7 @@
         return;
       }
 
-      var subject = "[Arche Research] " + data.track + " — " + data.nameOrg;
+      var subject = "[Arche] " + data.track + " — " + data.nameOrg;
       var body = formatInquiryText(data);
       window.location.href =
         "mailto:" +
