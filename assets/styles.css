@@ -666,10 +666,9 @@ h3 {
 
 .horizon-top {
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
   margin-bottom: 10px;
 }
 
@@ -681,18 +680,20 @@ h3 {
   letter-spacing: 0.07em;
   text-transform: uppercase;
   color: var(--muted);
+  border-radius: 3px;
+  padding: 2px 8px;
 }
 
 .horizon-tag.is-active {
-  color: var(--gold);
+  color: var(--gold-bright);
+  background: var(--gold-soft);
+  border: 1px solid var(--gold-border);
 }
 
 .horizon-tag.is-launch {
   color: var(--verified);
   background: var(--verified-soft);
   border: 1px solid rgba(142, 184, 163, 0.3);
-  border-radius: 3px;
-  padding: 2px 8px;
 }
 
 .horizon-role {
