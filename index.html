@@ -788,6 +788,10 @@ python3 scripts/verify_fndsa_e2e_oracle.py</code></pre>
           <div class="intake-card">
             <h3>Structured Inquiry Brief</h3>
             <form id="inquiry-form" novalidate>
+              <div class="hp-field" aria-hidden="true">
+                <label for="inquiry-website">Website</label>
+                <input id="inquiry-website" name="website" type="text" tabindex="-1" autocomplete="off">
+              </div>
               <div class="form-grid">
                 <div class="form-field">
                   <label for="inquiry-name">Name &amp; Organization</label>
@@ -828,11 +832,11 @@ python3 scripts/verify_fndsa_e2e_oracle.py</code></pre>
 
               <div class="routing-bar">
                 <span>Routed automatically to: <strong id="routing-target">enterprise@arche-research.org</strong></span>
-                <span>Client-side only · Zero trackers</span>
+                <span>Direct encrypted intake · Zero trackers</span>
               </div>
 
               <div class="form-actions">
-                <button class="btn btn-primary" type="submit">Open Pre-Filled Email</button>
+                <button id="submit-inquiry-btn" class="btn btn-primary" type="submit">Submit Inquiry</button>
                 <button id="copy-brief-btn" class="btn btn-secondary" type="button">Copy Structured Brief</button>
               </div>
               <p id="form-status" class="form-status" role="status" aria-live="polite"></p>

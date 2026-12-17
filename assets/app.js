@@ -2,9 +2,9 @@
 (function () {
   "use strict";
 
-  // Optional 1-line webhook hook: set to a Formspree or Cloudflare Worker URL
-  // to submit directly via POST in addition to mailto/clipboard fallback.
-  var INQUIRY_ENDPOINT = "";
+  // Live Google Apps Script Web App endpoint (CORS simple-request POST -> Google Sheets)
+  var INQUIRY_ENDPOINT =
+    "https://script.google.com/macros/s/AKfycbyhD-YPDBYhCs6pBwVfiU_APMaika8co0DGoColMTOCBT7ZgPoqBMsQE7Bfwio2oiao/exec";
 
   // 1. Mobile Navigation Drawer
   var navToggle = document.querySelector("[data-nav-toggle]");
@@ -77,6 +77,7 @@
   // 5. Inquiry Intake Routing, Mailto Composition & Clipboard Copy
   var routingDisplay = document.getElementById("routing-target");
   var inquiryForm = document.getElementById("inquiry-form");
+  var submitBtn = document.getElementById("submit-inquiry-btn");
   var copyBriefBtn = document.getElementById("copy-brief-btn");
   var formStatus = document.getElementById("form-status");
 
@@ -106,6 +107,8 @@
     var track = (document.getElementById("inquiry-track").value || "").trim();
     var timeline = (document.getElementById("inquiry-timeline").value || "").trim();
     var scope = (document.getElementById("inquiry-scope").value || "").trim();
+    var hpEl = document.getElementById("inquiry-website");
+    var website = hpEl ? (hpEl.value || "").trim() : "";
     var recipient = getTargetEmail(track);
     return {
       nameOrg: nameOrg,
@@ -113,7 +116,9 @@
       track: track,
       timeline: timeline,
       scope: scope,
-      recipient: recipient
+      recipient: recipient,
+      source: window.location.href || "https://arche-research.org/#contact",
+      website: website
     };
   }
 
@@ -172,57 +177,72 @@
         setStatus("Please fill in Name & Organization, Work Email, and Brief Technical Scope.", true);
         return;
       }
-
-      var subject = "[Arche Research] " + data.track + " — " + data.nameOrg;
-      var body = formatInquiryText(data);
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email)) {
+        setStatus("Please enter a valid work email address.", true);
+        return;
+      }
 
       if (INQUIRY_ENDPOINT) {
-        setStatus("Sending inquiry...", false);
+        if (submitBtn) {
+          submitBtn.disabled = true;
+          submitBtn.textContent = "Submitting...";
+        }
+        setStatus("Submitting inquiry securely...", false);
+
+        // Use text/plain;charset=utf-8 so browsers send a CORS simple request (no OPTIONS preflight)
         fetch(INQUIRY_ENDPOINT, {
           method: "POST",
-          headers: { "Content-Type": "application/json", Accept: "application/json" },
+          mode: "cors",
+          redirect: "follow",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
           body: JSON.stringify(data)
         })
           .then(function (res) {
-            if (!res.ok) throw new Error("Endpoint returned " + res.status);
-            setStatus("Inquiry submitted directly to " + data.recipient + ". Thank you.", false);
+            if (!res.ok) throw new Error("HTTP " + res.status);
+            return res.json();
+          })
+          .then(function (result) {
+            if (!result || result.ok !== true) {
+              throw new Error((result && result.error) || "Submission rejected");
+            }
+            var refNote = result.id ? " (Ref: " + result.id + ")" : "";
+            setStatus(
+              "Inquiry received" +
+                refNote +
+                " — routed for " +
+                data.recipient +
+                ". Thank you; we will respond directly.",
+              false
+            );
             inquiryForm.reset();
             updateRoutingTarget();
           })
           .catch(function () {
-            window.location.href =
-              "mailto:" +
-              encodeURIComponent(data.recipient) +
-              "?subject=" +
-              encodeURIComponent(subject) +
-              "&body=" +
-              encodeURIComponent(body);
-            setStatus("Opened pre-filled email draft addressed to " + data.recipient + ".", false);
+            setStatus(
+              "Direct submission was blocked by network/firewall rules. Click 'Copy Structured Brief' or email " +
+                data.recipient +
+                " directly.",
+              true
+            );
+          })
+          .finally(function () {
+            if (submitBtn) {
+              submitBtn.disabled = false;
+              submitBtn.textContent = "Submit Inquiry";
+            }
           });
         return;
       }
 
-      var mailtoUrl =
+      var subject = "[Arche Research] " + data.track + " — " + data.nameOrg;
+      var body = formatInquiryText(data);
+      window.location.href =
         "mailto:" +
         encodeURIComponent(data.recipient) +
         "?subject=" +
         encodeURIComponent(subject) +
         "&body=" +
         encodeURIComponent(body);
-      window.location.href = mailtoUrl;
-
-      copyToClipboard(body)
-        .then(function () {
-          setStatus(
-            "Opened email draft to " +
-              data.recipient +
-              " and copied the structured brief to your clipboard.",
-            false
-          );
-        })
-        .catch(function () {
-          setStatus("Opened email draft addressed to " + data.recipient + ".", false);
-        });
     });
   }
 
