@@ -261,17 +261,17 @@ sup {
 .site-nav a.nav-external {
   font-family: var(--font-mono);
   font-size: 0.81rem;
-  color: var(--ink);
-  border: 1px solid var(--border);
+  color: var(--gold-bright);
+  border: 1px solid var(--gold-border);
   border-radius: var(--radius-sm);
   padding: 6px 12px;
   background: var(--surface-card);
 }
 
 .site-nav a.nav-external:hover {
-  background: var(--ink);
+  background: var(--gold-bright);
   color: var(--bg-deep);
-  border-color: var(--ink);
+  border-color: var(--gold-bright);
 }
 
 .nav-toggle {
@@ -476,15 +476,15 @@ h3 {
 }
 
 .btn-primary {
-  background: var(--ink);
+  background: var(--gold-bright);
   color: var(--bg-deep);
-  border-color: var(--ink);
+  border-color: var(--gold-bright);
   box-shadow: 0 2px 10px rgba(8, 5, 10, 0.28);
 }
 
 .btn-primary:hover {
-  background: var(--gold-bright);
-  border-color: var(--gold-bright);
+  background: var(--gold);
+  border-color: var(--gold);
   color: var(--bg-deep);
 }
 
@@ -716,7 +716,7 @@ h3 {
 .stat-badge.is-crimson {
   background: var(--crimson-soft);
   color: var(--crimson);
-  border-color: rgba(232, 122, 136, 0.28);
+  border-color: rgba(201, 125, 131, 0.28);
 }
 
 /* Pillar Tabs */
@@ -1246,9 +1246,15 @@ h3 {
 }
 
 .filter-btn.is-active {
-  background: var(--ink);
+  background: var(--gold-bright);
   color: var(--bg-deep);
-  border-color: var(--ink);
+  border-color: var(--gold-bright);
+}
+
+.filter-btn.is-active:hover {
+  background: var(--gold);
+  color: var(--bg-deep);
+  border-color: var(--gold);
 }
 
 .table-scroll {
