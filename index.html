@@ -611,19 +611,19 @@ python3 scripts/verify_fndsa_e2e_oracle.py</code></pre>
             <div class="agility-mode">
               <div class="agility-mode-head">
                 <span class="agility-mode-num">01 · Nominal Performance Regime</span>
-                <span class="agility-pill">Hybrid Lattice + Hash</span>
+                <span class="agility-pill">Lattice + Code-Based IOPP</span>
               </div>
               <p>
-                Combines <code>ArcheFN</code> (<code>666 B</code> FIPS 206 signatures), <code>ArcheLat</code> (high-throughput cyclotomic folding &amp; verifiable FHE), and <code>ArcheFold</code> (conjecture-free outer hash IOPP) to capture maximum bandwidth and latency efficiency.
+                Combines <code>ArcheFN</code> (<code>666 B</code> FIPS 206 lattice signatures), <code>ArcheLat</code> (high-throughput cyclotomic lattice folding &amp; verifiable FHE), and <code>ArcheFold</code> (information-theoretic, code-based IOPP) to capture maximum bandwidth and latency efficiency.
               </p>
             </div>
             <div class="agility-mode is-fallback">
               <div class="agility-mode-head">
                 <span class="agility-mode-num is-verified">02 · Lattice-Fallback Regime</span>
-                <span class="agility-pill is-verified">Pure Hash-Only</span>
+                <span class="agility-pill is-verified">Lattice-Free (Code + Hash)</span>
               </div>
               <p>
-                Because <code>ArcheFold</code> carries <strong>zero lattice or NTRU assumptions</strong>, systems facing a future lattice break can decouple lattice modules without rebuilding their formal trust base—retaining hash-based <code>ArcheFold</code> for outer proof compression while rotating identity signatures to conservative hash-based standards (<strong>NIST FIPS 205 <code>SLH-DSA</code> / <code>XMSS</code></strong>).
+                <code>ArcheFold</code> itself is <strong>information-theoretically sound</strong>—its core proof assumes <strong>neither lattices nor hashes</strong> (symmetric hashing enters only via Merkle/Fiat–Shamir SNARK compilation). If lattices weaken, systems can decouple <code>ArcheLat</code> and <code>ArcheFN</code> while keeping the same Lean 4 trust base: pairing <code>ArcheFold</code> with hash-based signatures (<strong>NIST FIPS 205 <code>SLH-DSA</code> / <code>XMSS</code></strong>).
               </p>
             </div>
           </div>
