@@ -6,7 +6,7 @@
   <title>Arche Research — Machine-Verified Post-Quantum Cryptography &amp; Zero-Float Formal Verification</title>
   <meta name="description" content="Arche Research builds machine-verified post-quantum cryptography in Lean 4.36.0 and #![no_std] Rust: ArcheFold (Folded-RS IOPP), ArcheLat (cyclotomic lattice folding &amp; verifiable FHE), and ArcheFN (zero-float NIST FIPS 206 FN-DSA).">
   <meta name="author" content="Stella Tingjin Dong">
-  <meta name="theme-color" content="#1B365D">
+  <meta name="theme-color" content="#0F0A18">
   <link rel="canonical" href="https://arche-research.org/">
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
 
@@ -56,14 +56,9 @@
   <header class="site-header">
     <div class="container header-inner">
       <a class="brand" href="#top" aria-label="Arche Research Home">
-        <svg class="brand-mark" viewBox="0 0 64 64" width="34" height="34" aria-hidden="true">
-          <rect width="64" height="64" rx="10" fill="#1B365D"/>
-          <rect x="4" y="4" width="56" height="56" rx="7" fill="none" stroke="#CCD6E4" stroke-opacity="0.25" stroke-width="1"/>
-          <path d="M32 12 L50 24 L50 50 L44 50 L44 27.2 L32 19.2 L20 27.2 L20 50 L14 50 L14 24 Z" fill="#FFFFFF"/>
-          <rect x="29" y="29" width="6" height="21" fill="#5EEAD4"/>
-          <path d="M20 39 L44 39" stroke="#185CA8" stroke-width="3"/>
-          <circle cx="32" cy="19.2" r="2.6" fill="#5EEAD4"/>
-        </svg>
+        <span class="brand-crest">
+          <img class="brand-logo" src="assets/arche-logo-gold.png" alt="Arche Research Logo" width="32" height="32">
+        </span>
         <span class="brand-text">
           <span class="brand-name">Arche Research</span>
           <span class="brand-sub">Formal Post-Quantum Cryptography</span>
@@ -90,7 +85,8 @@
          SECTION 1 — HERO
          ==================================================================== -->
     <section class="hero" aria-labelledby="hero-heading">
-      <div class="container">
+      <div class="container hero-inner">
+        <img class="hero-watermark" src="assets/arche-logo-gold.png" alt="" aria-hidden="true" width="310" height="310">
         <div class="hero-eyebrow">
           <span class="dot" aria-hidden="true"></span>
           <span>Lean 4.36.0 Foundational Kernel</span>
@@ -165,80 +161,84 @@
               <title id="arch-svg-title">Arche Post-Quantum Verification Trilogy Architecture</title>
               <desc id="arch-svg-desc">Unified Arche zero-float Lean 4.36.0 verification discipline over foundational axioms propext, Classical.choice, and Quot.sound branching into Pillar I ArcheFold, Pillar II ArcheLat, and Pillar III ArcheFN, connected horizontally by the Northstar F_{p^12} bridge and Pure-Q Renyi-2 calculus.</desc>
               <defs>
-                <marker id="arrow-navy" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#1B365D"/>
+                <marker id="arrow-gold" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#DEC38C"/>
                 </marker>
-                <marker id="arrow-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#006D77"/>
+                <marker id="arrow-mint" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#6DD3B3"/>
                 </marker>
+                <linearGradient id="apex-fill" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#2E1C4B"/>
+                  <stop offset="100%" stop-color="#190F2C"/>
+                </linearGradient>
               </defs>
 
               <!-- Background Canvas -->
-              <rect x="0" y="0" width="1160" height="412" rx="6" fill="#FFFFFF"/>
+              <rect x="0" y="0" width="1160" height="412" rx="6" fill="#110A1D" stroke="#2D2045" stroke-width="1"/>
 
               <!-- Apex Node: Arche Unified Discipline -->
-              <rect x="200" y="16" width="760" height="88" rx="6" fill="#1B365D"/>
-              <rect x="205" y="21" width="750" height="78" rx="4" fill="none" stroke="#5EEAD4" stroke-opacity="0.32" stroke-width="1"/>
-              <text x="580" y="46" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="20" font-weight="700" fill="#FFFFFF">Arche — Unified Zero-Float Lean 4.36.0 Verification Discipline</text>
-              <text x="580" y="70" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="12.5" fill="#5EEAD4">Foundational Axioms Only: {propext, Classical.choice, Quot.sound}</text>
-              <text x="580" y="90" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="11.5" fill="#C7D6EA">17,577 LOC Lean 4 · 181/181 Audited Declarations · 0 sorry · 0 Float/Real · 0 native_decide</text>
+              <rect x="200" y="16" width="760" height="88" rx="6" fill="url(#apex-fill)" stroke="#DEC38C" stroke-opacity="0.65" stroke-width="1.3"/>
+              <rect x="205" y="21" width="750" height="78" rx="4" fill="none" stroke="#DEC38C" stroke-opacity="0.22" stroke-width="1"/>
+              <text x="580" y="46" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="20" font-weight="700" fill="#F5F1E9">Arche — Unified Zero-Float Lean 4.36.0 Verification Discipline</text>
+              <text x="580" y="70" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="12.5" fill="#DEC38C">Foundational Axioms Only: {propext, Classical.choice, Quot.sound}</text>
+              <text x="580" y="90" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="11.5" fill="#C4BACF">17,577 LOC Lean 4 · 181/181 Audited Declarations · 0 sorry · 0 Float/Real · 0 native_decide</text>
 
               <!-- Vertical Trunk & Orthogonal Branching Lines -->
-              <line x1="580" y1="104" x2="580" y2="134" stroke="#1B365D" stroke-width="2"/>
-              <line x1="186" y1="134" x2="974" y2="134" stroke="#1B365D" stroke-width="2"/>
-              <line x1="186" y1="134" x2="186" y2="162" stroke="#1B365D" stroke-width="2" marker-end="url(#arrow-navy)"/>
-              <line x1="580" y1="134" x2="580" y2="162" stroke="#1B365D" stroke-width="2" marker-end="url(#arrow-navy)"/>
-              <line x1="974" y1="134" x2="974" y2="162" stroke="#1B365D" stroke-width="2" marker-end="url(#arrow-navy)"/>
+              <line x1="580" y1="104" x2="580" y2="134" stroke="#DEC38C" stroke-opacity="0.85" stroke-width="1.8"/>
+              <line x1="186" y1="134" x2="974" y2="134" stroke="#DEC38C" stroke-opacity="0.85" stroke-width="1.8"/>
+              <line x1="186" y1="134" x2="186" y2="162" stroke="#DEC38C" stroke-opacity="0.85" stroke-width="1.8" marker-end="url(#arrow-gold)"/>
+              <line x1="580" y1="134" x2="580" y2="162" stroke="#DEC38C" stroke-opacity="0.85" stroke-width="1.8" marker-end="url(#arrow-gold)"/>
+              <line x1="974" y1="134" x2="974" y2="162" stroke="#DEC38C" stroke-opacity="0.85" stroke-width="1.8" marker-end="url(#arrow-gold)"/>
 
               <!-- Pillar I Box (x=16..356, w=340) -->
-              <rect x="16" y="170" width="340" height="164" rx="6" fill="#F4F7FC" stroke="#1B365D" stroke-width="1.5"/>
-              <rect x="16" y="170" width="340" height="6" rx="3" fill="#1B365D"/>
-              <text x="34" y="198" font-family="ui-monospace, Menlo, monospace" font-size="10.8" font-weight="700" fill="#4A5568">PILLAR I · CODE-BASED IOPP</text>
-              <text x="338" y="198" text-anchor="end" font-family="ui-monospace, Menlo, monospace" font-size="10.8" font-weight="700" fill="#006D77">v1.1.0</text>
-              <text x="34" y="224" font-family="Georgia, 'Times New Roman', serif" font-size="21" font-weight="700" fill="#1B365D">ArcheFold</text>
-              <text x="34" y="244" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12.5" font-weight="600" fill="#185CA8">Folded-RS over KoalaBear F_(p^12)</text>
-              <line x1="34" y1="256" x2="338" y2="256" stroke="#CCD6E4" stroke-width="1"/>
-              <text x="34" y="276" font-family="ui-monospace, Menlo, monospace" font-size="10.6" fill="#141E2E">5,465 LOC Lean 4 · 37/37 audited thms</text>
-              <text x="34" y="296" font-family="ui-monospace, Menlo, monospace" font-size="10.6" fill="#006D77">MCA &lt;2^-267 (91.96b) · &lt;2^-217 (100.65b)</text>
-              <text x="34" y="316" font-family="ui-monospace, Menlo, monospace" font-size="10.4" fill="#4A5568">Zenodo DOI: 10.5281/zenodo.25282851</text>
+              <rect x="16" y="170" width="340" height="164" rx="6" fill="#1B132B" stroke="#DEC38C" stroke-opacity="0.55" stroke-width="1.4"/>
+              <rect x="16" y="170" width="340" height="5" rx="2.5" fill="#DEC38C"/>
+              <text x="34" y="198" font-family="ui-monospace, Menlo, monospace" font-size="10.8" font-weight="700" fill="#9588A8">PILLAR I · CODE-BASED IOPP</text>
+              <text x="338" y="198" text-anchor="end" font-family="ui-monospace, Menlo, monospace" font-size="10.8" font-weight="700" fill="#DEC38C">v1.1.0</text>
+              <text x="34" y="224" font-family="Georgia, 'Times New Roman', serif" font-size="21" font-weight="700" fill="#F5F1E9">ArcheFold</text>
+              <text x="34" y="244" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12.5" font-weight="600" fill="#DEC38C">Folded-RS over KoalaBear F_(p^12)</text>
+              <line x1="34" y1="256" x2="338" y2="256" stroke="#33254B" stroke-width="1"/>
+              <text x="34" y="276" font-family="ui-monospace, Menlo, monospace" font-size="10.6" fill="#F5F1E9">5,465 LOC Lean 4 · 37/37 audited thms</text>
+              <text x="34" y="296" font-family="ui-monospace, Menlo, monospace" font-size="10.6" fill="#6DD3B3">MCA &lt;2^-267 (91.96b) · &lt;2^-217 (100.65b)</text>
+              <text x="34" y="316" font-family="ui-monospace, Menlo, monospace" font-size="10.4" fill="#C4BACF">Zenodo DOI: 10.5281/zenodo.25282851</text>
 
               <!-- Pillar II Box (x=410..750, w=340) -->
-              <rect x="410" y="170" width="340" height="164" rx="6" fill="#F4F7FC" stroke="#185CA8" stroke-width="1.5"/>
-              <rect x="410" y="170" width="340" height="6" rx="3" fill="#185CA8"/>
-              <text x="428" y="198" font-family="ui-monospace, Menlo, monospace" font-size="10.8" font-weight="700" fill="#4A5568">PILLAR II · LATTICE &amp; FHE</text>
-              <text x="732" y="198" text-anchor="end" font-family="ui-monospace, Menlo, monospace" font-size="10.8" font-weight="700" fill="#006D77">v1.0.0</text>
-              <text x="428" y="224" font-family="Georgia, 'Times New Roman', serif" font-size="21" font-weight="700" fill="#1B365D">ArcheLat</text>
-              <text x="428" y="244" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12.5" font-weight="600" fill="#185CA8">Cyclotomic R_q &amp; Verifiable FHE</text>
-              <line x1="428" y1="256" x2="732" y2="256" stroke="#CCD6E4" stroke-width="1"/>
-              <text x="428" y="276" font-family="ui-monospace, Menlo, monospace" font-size="10.6" fill="#141E2E">6,037 LOC Lean 4 · 68/68 audited decls</text>
-              <text x="428" y="296" font-family="ui-monospace, Menlo, monospace" font-size="10.6" fill="#006D77">C_(64,47) 2.72x · C_(128,31) 4.13x</text>
-              <text x="428" y="316" font-family="ui-monospace, Menlo, monospace" font-size="10.4" fill="#4A5568">4,191 LOC no_std Rust · 5.86x blind fold</text>
+              <rect x="410" y="170" width="340" height="164" rx="6" fill="#1B132B" stroke="#B396E6" stroke-opacity="0.55" stroke-width="1.4"/>
+              <rect x="410" y="170" width="340" height="5" rx="2.5" fill="#B396E6"/>
+              <text x="428" y="198" font-family="ui-monospace, Menlo, monospace" font-size="10.8" font-weight="700" fill="#9588A8">PILLAR II · LATTICE &amp; FHE</text>
+              <text x="732" y="198" text-anchor="end" font-family="ui-monospace, Menlo, monospace" font-size="10.8" font-weight="700" fill="#DEC38C">v1.0.0</text>
+              <text x="428" y="224" font-family="Georgia, 'Times New Roman', serif" font-size="21" font-weight="700" fill="#F5F1E9">ArcheLat</text>
+              <text x="428" y="244" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12.5" font-weight="600" fill="#DEC38C">Cyclotomic R_q &amp; Verifiable FHE</text>
+              <line x1="428" y1="256" x2="732" y2="256" stroke="#33254B" stroke-width="1"/>
+              <text x="428" y="276" font-family="ui-monospace, Menlo, monospace" font-size="10.6" fill="#F5F1E9">6,037 LOC Lean 4 · 68/68 audited decls</text>
+              <text x="428" y="296" font-family="ui-monospace, Menlo, monospace" font-size="10.6" fill="#6DD3B3">C_(64,47) 2.72x · C_(128,31) 4.13x</text>
+              <text x="428" y="316" font-family="ui-monospace, Menlo, monospace" font-size="10.4" fill="#C4BACF">4,191 LOC no_std Rust · 5.86x blind fold</text>
 
               <!-- Pillar III Box (x=804..1144, w=340) -->
-              <rect x="804" y="170" width="340" height="164" rx="6" fill="#F4F7FC" stroke="#006D77" stroke-width="1.5"/>
-              <rect x="804" y="170" width="340" height="6" rx="3" fill="#006D77"/>
-              <text x="822" y="198" font-family="ui-monospace, Menlo, monospace" font-size="10.8" font-weight="700" fill="#4A5568">PILLAR III · NIST FIPS 206</text>
-              <text x="1126" y="198" text-anchor="end" font-family="ui-monospace, Menlo, monospace" font-size="10.8" font-weight="700" fill="#006D77">v1.0.0</text>
-              <text x="822" y="224" font-family="Georgia, 'Times New Roman', serif" font-size="21" font-weight="700" fill="#1B365D">ArcheFN</text>
-              <text x="822" y="244" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12.5" font-weight="600" fill="#185CA8">Zero-Float FN-DSA-512 &amp; FN-DSA-1024</text>
-              <line x1="822" y1="256" x2="1126" y2="256" stroke="#CCD6E4" stroke-width="1"/>
-              <text x="822" y="276" font-family="ui-monospace, Menlo, monospace" font-size="10.6" fill="#141E2E">6,075 LOC Lean 4 · 76/76 audited thms</text>
-              <text x="822" y="296" font-family="ui-monospace, Menlo, monospace" font-size="10.6" fill="#006D77">563.38 us sign · 27.50 us verify</text>
-              <text x="822" y="316" font-family="ui-monospace, Menlo, monospace" font-size="10.4" fill="#4A5568">4,478 LOC Rust (0 B heap) · 54/54 KATs</text>
+              <rect x="804" y="170" width="340" height="164" rx="6" fill="#1B132B" stroke="#6DD3B3" stroke-opacity="0.52" stroke-width="1.4"/>
+              <rect x="804" y="170" width="340" height="5" rx="2.5" fill="#6DD3B3"/>
+              <text x="822" y="198" font-family="ui-monospace, Menlo, monospace" font-size="10.8" font-weight="700" fill="#9588A8">PILLAR III · NIST FIPS 206</text>
+              <text x="1126" y="198" text-anchor="end" font-family="ui-monospace, Menlo, monospace" font-size="10.8" font-weight="700" fill="#DEC38C">v1.0.0</text>
+              <text x="822" y="224" font-family="Georgia, 'Times New Roman', serif" font-size="21" font-weight="700" fill="#F5F1E9">ArcheFN</text>
+              <text x="822" y="244" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12.5" font-weight="600" fill="#DEC38C">Zero-Float FN-DSA-512 &amp; FN-DSA-1024</text>
+              <line x1="822" y1="256" x2="1126" y2="256" stroke="#33254B" stroke-width="1"/>
+              <text x="822" y="276" font-family="ui-monospace, Menlo, monospace" font-size="10.6" fill="#F5F1E9">6,075 LOC Lean 4 · 76/76 audited thms</text>
+              <text x="822" y="296" font-family="ui-monospace, Menlo, monospace" font-size="10.6" fill="#6DD3B3">563.38 us sign · 27.50 us verify</text>
+              <text x="822" y="316" font-family="ui-monospace, Menlo, monospace" font-size="10.4" fill="#C4BACF">4,478 LOC Rust (0 B heap) · 54/54 KATs</text>
 
               <!-- Horizontal Bridge 1: Pillar I <-> Pillar II (center x=383) -->
-              <line x1="362" y1="254" x2="404" y2="254" stroke="#006D77" stroke-width="2" stroke-dasharray="4 3" marker-start="url(#arrow-teal)" marker-end="url(#arrow-teal)"/>
-              <rect x="288" y="352" width="190" height="44" rx="4" fill="#E6F4F5" stroke="#006D77" stroke-width="1.2"/>
-              <text x="383" y="370" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="11" font-weight="700" fill="#006D77">Northstar F_(p^12) Bridge</text>
-              <text x="383" y="386" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="10" fill="#1B365D">Rabin tower · &gt;348b margin</text>
-              <line x1="383" y1="352" x2="383" y2="260" stroke="#006D77" stroke-width="1.2" stroke-dasharray="3 3"/>
+              <line x1="362" y1="254" x2="404" y2="254" stroke="#6DD3B3" stroke-width="1.8" stroke-dasharray="4 3" marker-start="url(#arrow-mint)" marker-end="url(#arrow-mint)"/>
+              <rect x="288" y="352" width="190" height="44" rx="4" fill="#211636" stroke="#DEC38C" stroke-opacity="0.55" stroke-width="1.1"/>
+              <text x="383" y="370" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="11" font-weight="700" fill="#F2E1BA">Northstar F_(p^12) Bridge</text>
+              <text x="383" y="386" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="10" fill="#6DD3B3">Rabin tower · &gt;348b margin</text>
+              <line x1="383" y1="352" x2="383" y2="260" stroke="#6DD3B3" stroke-opacity="0.7" stroke-width="1.2" stroke-dasharray="3 3"/>
 
               <!-- Horizontal Bridge 2: Pillar II <-> Pillar III (center x=777) -->
-              <line x1="756" y1="254" x2="798" y2="254" stroke="#006D77" stroke-width="2" stroke-dasharray="4 3" marker-start="url(#arrow-teal)" marker-end="url(#arrow-teal)"/>
-              <rect x="682" y="352" width="190" height="44" rx="4" fill="#E6F4F5" stroke="#006D77" stroke-width="1.2"/>
-              <text x="777" y="370" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="11" font-weight="700" fill="#006D77">Pure-Q Renyi-2 Calculus</text>
-              <text x="777" y="386" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="10" fill="#1B365D">k=28→5 blind · 2^96 sigs</text>
-              <line x1="777" y1="352" x2="777" y2="260" stroke="#006D77" stroke-width="1.2" stroke-dasharray="3 3"/>
+              <line x1="756" y1="254" x2="798" y2="254" stroke="#6DD3B3" stroke-width="1.8" stroke-dasharray="4 3" marker-start="url(#arrow-mint)" marker-end="url(#arrow-mint)"/>
+              <rect x="682" y="352" width="190" height="44" rx="4" fill="#211636" stroke="#DEC38C" stroke-opacity="0.55" stroke-width="1.1"/>
+              <text x="777" y="370" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="11" font-weight="700" fill="#F2E1BA">Pure-Q Renyi-2 Calculus</text>
+              <text x="777" y="386" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="10" fill="#6DD3B3">k=28→5 blind · 2^96 sigs</text>
+              <line x1="777" y1="352" x2="777" y2="260" stroke="#6DD3B3" stroke-opacity="0.7" stroke-width="1.2" stroke-dasharray="3 3"/>
             </svg>
           </div>
           <figcaption class="arch-caption">
@@ -488,7 +488,12 @@ python3 scripts/verify_fndsa_e2e_oracle.py</code></pre>
         <div class="arche-layout">
           <div>
             <span class="section-kicker">Section 02 · Forthcoming Core Engine</span>
-            <h2 id="arche-heading"><code>Arche</code> — Unified Zero-Float Verification &amp; Proof-Discovery Engine</h2>
+            <div class="arche-heading-row">
+              <span class="arche-crest-lg" aria-hidden="true">
+                <img src="assets/arche-logo-gold.png" alt="" width="40" height="40">
+              </span>
+              <h2 id="arche-heading"><code>Arche</code> — Unified Zero-Float Verification &amp; Proof-Discovery Engine</h2>
+            </div>
             <p class="section-lead">
               All three public repositories—<code>ArcheFold</code>, <code>ArcheLat</code>, and <code>ArcheFN</code>—are powered by <strong>Arche</strong>, our forthcoming zero-float Lean 4.36.0 formal-verification framework and automated proof-discovery engine.
             </p>
@@ -966,9 +971,12 @@ python3 scripts/verify_fndsa_e2e_oracle.py</code></pre>
   <!-- Footer -->
   <footer class="site-footer">
     <div class="container footer-inner">
-      <div class="footer-brand">
-        <strong>Arche Research</strong>
-        <span>© 2026 Arche Research · Reference Lean 4 &amp; Rust artifacts dual-licensed Apache-2.0 OR MIT.</span>
+      <div class="footer-brand-wrap">
+        <img class="footer-logo" src="assets/arche-logo-gold.png" alt="Arche Research Logo" width="32" height="32">
+        <div class="footer-brand">
+          <strong>Arche Research</strong>
+          <span>© 2026 Arche Research · Reference Lean 4 &amp; Rust artifacts dual-licensed Apache-2.0 OR MIT.</span>
+        </div>
       </div>
       <nav class="footer-links" aria-label="Footer">
         <a href="https://github.com/arche-research/arche-fold" target="_blank" rel="noopener noreferrer">arche-fold</a>
