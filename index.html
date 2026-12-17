@@ -1,0 +1,985 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Arche Research — Machine-Verified Post-Quantum Cryptography &amp; Zero-Float Formal Verification</title>
+  <meta name="description" content="Arche Research builds machine-verified post-quantum cryptography in Lean 4.36.0 and #![no_std] Rust: ArcheFold (Folded-RS IOPP), ArcheLat (cyclotomic lattice folding &amp; verifiable FHE), and ArcheFN (zero-float NIST FIPS 206 FN-DSA).">
+  <meta name="author" content="Stella Tingjin Dong">
+  <meta name="theme-color" content="#1B365D">
+  <link rel="canonical" href="https://arche-research.org/">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+
+  <!-- Open Graph / Social -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Arche Research">
+  <meta property="og:title" content="Arche Research — Machine-Verified Post-Quantum Cryptography">
+  <meta property="og:description" content="17,577 LOC Lean 4.36.0 · 181/181 foundationally audited declarations · 0 sorry / 0 Float / 0 native_decide · 8,669 LOC #![no_std] Rust · 54/54 double-blind FIPS 206 KATs.">
+  <meta property="og:url" content="https://arche-research.org/">
+  <meta property="og:image" content="https://arche-research.org/assets/og-card.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Arche Research — Machine-Verified Post-Quantum Cryptography">
+  <meta name="twitter:description" content="Zero-float Lean 4.36.0 formal verification and #![no_std] Rust implementations across Folded-RS IOPPs, cyclotomic lattice folding, and NIST FIPS 206 (FN-DSA).">
+
+  <!-- Typography with graceful system fallbacks -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="assets/styles.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ResearchOrganization",
+    "name": "Arche Research",
+    "url": "https://arche-research.org",
+    "email": "enterprise@arche-research.org",
+    "description": "Machine-verified post-quantum cryptography and zero-float Lean 4 formal verification.",
+    "sameAs": [
+      "https://github.com/arche-research",
+      "https://orcid.org/0009-0003-0636-4761",
+      "https://doi.org/10.5281/zenodo.25282851"
+    ],
+    "founder": {
+      "@type": "Person",
+      "name": "Stella Tingjin Dong",
+      "sameAs": "https://orcid.org/0009-0003-0636-4761"
+    }
+  }
+  </script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="Arche Research Home">
+        <svg class="brand-mark" viewBox="0 0 64 64" width="34" height="34" aria-hidden="true">
+          <rect width="64" height="64" rx="10" fill="#1B365D"/>
+          <rect x="4" y="4" width="56" height="56" rx="7" fill="none" stroke="#CCD6E4" stroke-opacity="0.25" stroke-width="1"/>
+          <path d="M32 12 L50 24 L50 50 L44 50 L44 27.2 L32 19.2 L20 27.2 L20 50 L14 50 L14 24 Z" fill="#FFFFFF"/>
+          <rect x="29" y="29" width="6" height="21" fill="#5EEAD4"/>
+          <path d="M20 39 L44 39" stroke="#185CA8" stroke-width="3"/>
+          <circle cx="32" cy="19.2" r="2.6" fill="#5EEAD4"/>
+        </svg>
+        <span class="brand-text">
+          <span class="brand-name">Arche Research</span>
+          <span class="brand-sub">Formal Post-Quantum Cryptography</span>
+        </span>
+      </a>
+
+      <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="primary-nav">
+        Menu
+      </button>
+
+      <nav id="primary-nav" class="site-nav" data-site-nav aria-label="Primary">
+        <a href="#trilogy">Trilogy</a>
+        <a href="#arche">Arche Engine</a>
+        <a href="#engage">Engage &amp; Grants</a>
+        <a href="#publications">Publications</a>
+        <a href="#contact">Contact</a>
+        <a class="nav-external" href="https://github.com/arche-research" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ====================================================================
+         SECTION 1 — HERO
+         ==================================================================== -->
+    <section class="hero" aria-labelledby="hero-heading">
+      <div class="container">
+        <div class="hero-eyebrow">
+          <span class="dot" aria-hidden="true"></span>
+          <span>Lean 4.36.0 Foundational Kernel</span>
+          <span aria-hidden="true">·</span>
+          <span>Zero-Float Pure Algebra</span>
+          <span aria-hidden="true">·</span>
+          <span>Apache-2.0 OR MIT Reference Suite</span>
+        </div>
+
+        <h1 id="hero-heading" class="hero-title">
+          Arche Research — <span class="accent">Machine-Verified Post-Quantum Cryptography</span> &amp; Zero-Float Formal Verification
+        </h1>
+
+        <p class="hero-subtitle">
+          We build end-to-end, conjecture-free Lean 4.36.0 proofs and bit-exact <code>#![no_std]</code> Rust reference engines across code-based IOPPs, cyclotomic lattice folding &amp; verifiable FHE, and NIST FIPS 206 (<code>FN-DSA</code>) signatures. Every public declaration audits strictly against Lean 4's foundational axioms <code>{propext, Classical.choice, Quot.sound}</code>.
+        </p>
+
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#trilogy">Explore the Trilogy</a>
+          <a class="btn btn-secondary" href="#engage">Enterprise &amp; Grant Inquiries</a>
+          <a class="btn btn-ghost" href="#publications">Read Technical Notes →</a>
+        </div>
+
+        <!-- Verified KPI Strip -->
+        <div class="kpi-strip" role="region" aria-label="Verified Quantitative Footprint">
+          <div class="kpi-item">
+            <span class="kpi-value">17,577 LOC</span>
+            <span class="kpi-label">Lean 4.36.0 Proofs</span>
+            <span class="kpi-note">Warning-as-error clean</span>
+          </div>
+          <div class="kpi-item">
+            <span class="kpi-value verified">181 / 181</span>
+            <span class="kpi-label">Audited Declarations</span>
+            <span class="kpi-note">Standard axioms only</span>
+          </div>
+          <div class="kpi-item">
+            <span class="kpi-value verified">0 / 0 / 0</span>
+            <span class="kpi-label">sorry · Float · native_decide</span>
+            <span class="kpi-note">Pure ℕ, ℤ, ℚ &amp; towers</span>
+          </div>
+          <div class="kpi-item">
+            <span class="kpi-value">8,669 LOC</span>
+            <span class="kpi-label">#![no_std] Rust Cores</span>
+            <span class="kpi-note">#![forbid(unsafe_code)]</span>
+          </div>
+          <div class="kpi-item">
+            <span class="kpi-value verified">54 / 54</span>
+            <span class="kpi-label">Double-Blind KATs</span>
+            <span class="kpi-note">Independent Python oracle</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SECTION 2 — THE THREE ORTHOGONAL PILLARS
+         ==================================================================== -->
+    <section id="trilogy" class="section" aria-labelledby="trilogy-heading">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">Section 01 · Verification Trilogy</span>
+          <h2 id="trilogy-heading">The Three Orthogonal Pillars</h2>
+          <p class="section-lead">
+            Three independent cryptographic domains verified under one unified zero-float Lean 4.36.0 discipline, coupled horizontally by our Rabin-certified <em>Northstar</em> KoalaBear F<sub>p<sup>12</sup></sub> sumcheck bridge and shared pure-ℚ Rényi-2 quadratic-cancellation calculus.
+          </p>
+        </div>
+
+        <!-- Clean Inline SVG Architecture Diagram -->
+        <figure class="arch-figure">
+          <div class="arch-svg-wrap">
+            <svg class="arch-svg" viewBox="0 0 1160 412" role="img" aria-labelledby="arch-svg-title arch-svg-desc">
+              <title id="arch-svg-title">Arche Post-Quantum Verification Trilogy Architecture</title>
+              <desc id="arch-svg-desc">Unified Arche zero-float Lean 4.36.0 verification discipline over foundational axioms propext, Classical.choice, and Quot.sound branching into Pillar I ArcheFold, Pillar II ArcheLat, and Pillar III ArcheFN, connected horizontally by the Northstar F_{p^12} bridge and Pure-Q Renyi-2 calculus.</desc>
+              <defs>
+                <marker id="arrow-navy" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#1B365D"/>
+                </marker>
+                <marker id="arrow-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#006D77"/>
+                </marker>
+              </defs>
+
+              <!-- Background Canvas -->
+              <rect x="0" y="0" width="1160" height="412" rx="6" fill="#FFFFFF"/>
+
+              <!-- Apex Node: Arche Unified Discipline -->
+              <rect x="200" y="16" width="760" height="88" rx="6" fill="#1B365D"/>
+              <rect x="205" y="21" width="750" height="78" rx="4" fill="none" stroke="#5EEAD4" stroke-opacity="0.32" stroke-width="1"/>
+              <text x="580" y="46" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="20" font-weight="700" fill="#FFFFFF">Arche — Unified Zero-Float Lean 4.36.0 Verification Discipline</text>
+              <text x="580" y="70" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="12.5" fill="#5EEAD4">Foundational Axioms Only: {propext, Classical.choice, Quot.sound}</text>
+              <text x="580" y="90" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="11.5" fill="#C7D6EA">17,577 LOC Lean 4 · 181/181 Audited Declarations · 0 sorry · 0 Float/Real · 0 native_decide</text>
+
+              <!-- Vertical Trunk & Orthogonal Branching Lines -->
+              <line x1="580" y1="104" x2="580" y2="134" stroke="#1B365D" stroke-width="2"/>
+              <line x1="186" y1="134" x2="974" y2="134" stroke="#1B365D" stroke-width="2"/>
+              <line x1="186" y1="134" x2="186" y2="162" stroke="#1B365D" stroke-width="2" marker-end="url(#arrow-navy)"/>
+              <line x1="580" y1="134" x2="580" y2="162" stroke="#1B365D" stroke-width="2" marker-end="url(#arrow-navy)"/>
+              <line x1="974" y1="134" x2="974" y2="162" stroke="#1B365D" stroke-width="2" marker-end="url(#arrow-navy)"/>
+
+              <!-- Pillar I Box (x=16..356, w=340) -->
+              <rect x="16" y="170" width="340" height="164" rx="6" fill="#F4F7FC" stroke="#1B365D" stroke-width="1.5"/>
+              <rect x="16" y="170" width="340" height="6" rx="3" fill="#1B365D"/>
+              <text x="34" y="198" font-family="ui-monospace, Menlo, monospace" font-size="10.8" font-weight="700" fill="#4A5568">PILLAR I · CODE-BASED IOPP</text>
+              <text x="338" y="198" text-anchor="end" font-family="ui-monospace, Menlo, monospace" font-size="10.8" font-weight="700" fill="#006D77">v1.1.0</text>
+              <text x="34" y="224" font-family="Georgia, 'Times New Roman', serif" font-size="21" font-weight="700" fill="#1B365D">ArcheFold</text>
+              <text x="34" y="244" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12.5" font-weight="600" fill="#185CA8">Folded-RS over KoalaBear F_(p^12)</text>
+              <line x1="34" y1="256" x2="338" y2="256" stroke="#CCD6E4" stroke-width="1"/>
+              <text x="34" y="276" font-family="ui-monospace, Menlo, monospace" font-size="10.6" fill="#141E2E">5,465 LOC Lean 4 · 37/37 audited thms</text>
+              <text x="34" y="296" font-family="ui-monospace, Menlo, monospace" font-size="10.6" fill="#006D77">MCA &lt;2^-267 (91.96b) · &lt;2^-217 (100.65b)</text>
+              <text x="34" y="316" font-family="ui-monospace, Menlo, monospace" font-size="10.4" fill="#4A5568">Zenodo DOI: 10.5281/zenodo.25282851</text>
+
+              <!-- Pillar II Box (x=410..750, w=340) -->
+              <rect x="410" y="170" width="340" height="164" rx="6" fill="#F4F7FC" stroke="#185CA8" stroke-width="1.5"/>
+              <rect x="410" y="170" width="340" height="6" rx="3" fill="#185CA8"/>
+              <text x="428" y="198" font-family="ui-monospace, Menlo, monospace" font-size="10.8" font-weight="700" fill="#4A5568">PILLAR II · LATTICE &amp; FHE</text>
+              <text x="732" y="198" text-anchor="end" font-family="ui-monospace, Menlo, monospace" font-size="10.8" font-weight="700" fill="#006D77">v1.0.0</text>
+              <text x="428" y="224" font-family="Georgia, 'Times New Roman', serif" font-size="21" font-weight="700" fill="#1B365D">ArcheLat</text>
+              <text x="428" y="244" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12.5" font-weight="600" fill="#185CA8">Cyclotomic R_q &amp; Verifiable FHE</text>
+              <line x1="428" y1="256" x2="732" y2="256" stroke="#CCD6E4" stroke-width="1"/>
+              <text x="428" y="276" font-family="ui-monospace, Menlo, monospace" font-size="10.6" fill="#141E2E">6,037 LOC Lean 4 · 68/68 audited decls</text>
+              <text x="428" y="296" font-family="ui-monospace, Menlo, monospace" font-size="10.6" fill="#006D77">C_(64,47) 2.72x · C_(128,31) 4.13x</text>
+              <text x="428" y="316" font-family="ui-monospace, Menlo, monospace" font-size="10.4" fill="#4A5568">4,191 LOC no_std Rust · 5.86x blind fold</text>
+
+              <!-- Pillar III Box (x=804..1144, w=340) -->
+              <rect x="804" y="170" width="340" height="164" rx="6" fill="#F4F7FC" stroke="#006D77" stroke-width="1.5"/>
+              <rect x="804" y="170" width="340" height="6" rx="3" fill="#006D77"/>
+              <text x="822" y="198" font-family="ui-monospace, Menlo, monospace" font-size="10.8" font-weight="700" fill="#4A5568">PILLAR III · NIST FIPS 206</text>
+              <text x="1126" y="198" text-anchor="end" font-family="ui-monospace, Menlo, monospace" font-size="10.8" font-weight="700" fill="#006D77">v1.0.0</text>
+              <text x="822" y="224" font-family="Georgia, 'Times New Roman', serif" font-size="21" font-weight="700" fill="#1B365D">ArcheFN</text>
+              <text x="822" y="244" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12.5" font-weight="600" fill="#185CA8">Zero-Float FN-DSA-512 &amp; FN-DSA-1024</text>
+              <line x1="822" y1="256" x2="1126" y2="256" stroke="#CCD6E4" stroke-width="1"/>
+              <text x="822" y="276" font-family="ui-monospace, Menlo, monospace" font-size="10.6" fill="#141E2E">6,075 LOC Lean 4 · 76/76 audited thms</text>
+              <text x="822" y="296" font-family="ui-monospace, Menlo, monospace" font-size="10.6" fill="#006D77">563.38 us sign · 27.50 us verify</text>
+              <text x="822" y="316" font-family="ui-monospace, Menlo, monospace" font-size="10.4" fill="#4A5568">4,478 LOC Rust (0 B heap) · 54/54 KATs</text>
+
+              <!-- Horizontal Bridge 1: Pillar I <-> Pillar II (center x=383) -->
+              <line x1="362" y1="254" x2="404" y2="254" stroke="#006D77" stroke-width="2" stroke-dasharray="4 3" marker-start="url(#arrow-teal)" marker-end="url(#arrow-teal)"/>
+              <rect x="288" y="352" width="190" height="44" rx="4" fill="#E6F4F5" stroke="#006D77" stroke-width="1.2"/>
+              <text x="383" y="370" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="11" font-weight="700" fill="#006D77">Northstar F_(p^12) Bridge</text>
+              <text x="383" y="386" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="10" fill="#1B365D">Rabin tower · &gt;348b margin</text>
+              <line x1="383" y1="352" x2="383" y2="260" stroke="#006D77" stroke-width="1.2" stroke-dasharray="3 3"/>
+
+              <!-- Horizontal Bridge 2: Pillar II <-> Pillar III (center x=777) -->
+              <line x1="756" y1="254" x2="798" y2="254" stroke="#006D77" stroke-width="2" stroke-dasharray="4 3" marker-start="url(#arrow-teal)" marker-end="url(#arrow-teal)"/>
+              <rect x="682" y="352" width="190" height="44" rx="4" fill="#E6F4F5" stroke="#006D77" stroke-width="1.2"/>
+              <text x="777" y="370" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="11" font-weight="700" fill="#006D77">Pure-Q Renyi-2 Calculus</text>
+              <text x="777" y="386" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="10" fill="#1B365D">k=28→5 blind · 2^96 sigs</text>
+              <line x1="777" y1="352" x2="777" y2="260" stroke="#006D77" stroke-width="1.2" stroke-dasharray="3 3"/>
+            </svg>
+          </div>
+          <figcaption class="arch-caption">
+            <span><strong>Figure 1.</strong> Orthogonal verification topology of the <code>Arche</code> suite across code-based IOPPs, cyclotomic lattice folding, and NTRU lattice signatures.</span>
+            <span><strong>Trust Base:</strong> <code>{propext, Classical.choice, Quot.sound}</code> · Dual-licensed <code>Apache-2.0 OR MIT</code></span>
+          </figcaption>
+        </figure>
+
+        <!-- Three Detailed Interactive Pillar Cards -->
+        <div class="pillars-grid">
+
+          <!-- PILLAR I: ArcheFold -->
+          <article class="pillar-card pillar-card--p1" data-pillar-card aria-labelledby="p1-title">
+            <div class="pillar-head">
+              <div class="pillar-meta-row">
+                <span class="pillar-tag">Pillar I · Code-Based IOPP</span>
+                <span class="version-pill">v1.1.0</span>
+              </div>
+              <h3 id="p1-title" class="pillar-title">ArcheFold</h3>
+              <p class="pillar-domain">Folded-RS Proximity over KoalaBear F<sub>p<sup>12</sup></sub></p>
+              <div class="badge-row">
+                <span class="stat-badge">5,465 LOC Lean 4</span>
+                <span class="stat-badge is-teal">37/37 Audited Thms</span>
+                <span class="stat-badge">Zenodo DOI</span>
+              </div>
+            </div>
+
+            <div class="pillar-tabs" role="tablist" aria-label="ArcheFold detail tabs">
+              <button class="pillar-tab is-active" type="button" role="tab" aria-selected="true" data-tab-target="overview">Breakthroughs</button>
+              <button class="pillar-tab" type="button" role="tab" aria-selected="false" data-tab-target="metrics">Benchmarks</button>
+              <button class="pillar-tab" type="button" role="tab" aria-selected="false" data-tab-target="verify">Audit CLI</button>
+            </div>
+
+            <div class="pillar-body">
+              <div class="pillar-panel is-active" data-tab-panel="overview">
+                <p class="pillar-summary">
+                  First unconditional, conjecture-free Lean 4.36.0 proof of two-word Folded-RS Affine-Line Mutual Correlated Agreement (MCA) via elementary parametric linear algebra over F[Z] ↪ RatFunc(F).
+                </p>
+                <ul class="pillar-list">
+                  <li><strong>Unconditional Affine-Line MCA:</strong> Kernel-checked error <code>&lt; 2<sup>-267</sup></code> at <code>91.96b</code> (<code>131.74 KB</code>) and <code>&lt; 2<sup>-217</sup></code> at <code>100.65b</code> (<code>156.48 KB</code>), with zero proximity-gap conjectures.</li>
+                  <li class="is-refute"><strong>Weil-6 F<sub>p<sup>6</sup></sub> Obstruction &amp; Three-Tier Walls:</strong> Mechanizes exact 6×6 Weil block-Hankel subfield rank reduction (<code>74.88b</code> / <code>86.79b</code>) and clears Tier III universal impossibility walls (<code>116.13b</code> / <code>106.24b</code>).</li>
+                  <li><strong>Unobstructed Upper Corridor:</strong> Ascends monotonically to <code>125.14b</code> (N=2<sup>21</sup>) and <code>126.56b</code> (N=2<sup>24</sup>) toward <code>128.00b</code> capacity, with <code>24×–140×</code> formal proof compression vs. <code>bo8</code>.</li>
+                </ul>
+              </div>
+
+              <div class="pillar-panel" data-tab-panel="metrics">
+                <table class="mini-metrics">
+                  <thead>
+                    <tr><th>Metric (KoalaBear, ρ=1/2)</th><th>ArcheFold</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><td>Tier 1 Soundness (m<sub>0</sub>=64, s=6)</td><td class="is-teal">91.96b (&lt;2<sup>-267</sup>)</td></tr>
+                    <tr><td>Tier 1 Round-0 Proof / Path Hashes</td><td>131.74 KB (-35.7%)</td></tr>
+                    <tr><td>Tier 2 Soundness (m<sub>0</sub>=128, s=10)</td><td class="is-teal">100.65b (&lt;2<sup>-217</sup>)</td></tr>
+                    <tr><td>Tier 2 Round-0 Proof / Path Hashes</td><td>156.48 KB (-45.4%)</td></tr>
+                    <tr><td>Upper Corridor (N=2<sup>21</sup> / 2<sup>24</sup>)</td><td>125.14b / 126.56b</td></tr>
+                    <tr><td>Prover Internal Merkle Nodes</td><td>8×–16× fewer</td></tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <div class="pillar-panel" data-tab-panel="verify">
+                <button class="copy-mini-btn" type="button" data-copy-target="cli-fold">Copy Commands</button>
+                <pre id="cli-fold" class="audit-block"><code>git clone --branch v1.1.0 \
+  https://github.com/arche-research/arche-fold.git
+cd arche-fold
+lake build
+lake env lean -DwarningAsError=true \
+  Arche/AxiomAudit.lean</code></pre>
+                <p class="audit-meta">
+                  Pinned to <code>leanprover/lean4:v4.36.0</code> and <code>Verified-zkEVM/ArkLib</code> rev <code>151fd294</code>. All <code>37/37</code> theorems depend strictly on standard axioms.
+                </p>
+              </div>
+            </div>
+
+            <div class="pillar-foot">
+              <div class="pillar-links">
+                <a href="https://github.com/arche-research/arche-fold" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+                <a href="https://github.com/arche-research/arche-fold/releases/tag/v1.1.0" target="_blank" rel="noopener noreferrer">Release</a>
+                <a href="https://github.com/arche-research/arche-fold/blob/main/docs/SPEC_AND_BANDWIDTH.md" target="_blank" rel="noopener noreferrer">Spec</a>
+              </div>
+              <a class="doi-badge" href="https://doi.org/10.5281/zenodo.25282851" target="_blank" rel="noopener noreferrer">DOI 10.5281/zenodo.25282851</a>
+            </div>
+          </article>
+
+          <!-- PILLAR II: ArcheLat -->
+          <article class="pillar-card pillar-card--p2" data-pillar-card aria-labelledby="p2-title">
+            <div class="pillar-head">
+              <div class="pillar-meta-row">
+                <span class="pillar-tag">Pillar II · Lattice &amp; FHE</span>
+                <span class="version-pill">v1.0.0</span>
+              </div>
+              <h3 id="p2-title" class="pillar-title">ArcheLat</h3>
+              <p class="pillar-domain">Cyclotomic Lattice Folding &amp; Verifiable FHE</p>
+              <div class="badge-row">
+                <span class="stat-badge">6,037 LOC Lean 4</span>
+                <span class="stat-badge is-teal">68/68 Decls</span>
+                <span class="stat-badge">4,191 LOC Rust</span>
+              </div>
+            </div>
+
+            <div class="pillar-tabs" role="tablist" aria-label="ArcheLat detail tabs">
+              <button class="pillar-tab is-active" type="button" role="tab" aria-selected="true" data-tab-target="overview">Breakthroughs</button>
+              <button class="pillar-tab" type="button" role="tab" aria-selected="false" data-tab-target="metrics">Benchmarks</button>
+              <button class="pillar-tab" type="button" role="tab" aria-selected="false" data-tab-target="verify">Audit CLI</button>
+            </div>
+
+            <div class="pillar-body">
+              <div class="pillar-panel is-active" data-tab-panel="overview">
+                <p class="pillar-summary">
+                  Pure-integer Lean 4 verification and zero-dependency <code>#![no_std]</code> Rust reference engine resolving four cyclotomic folding and verifiable FHE bottlenecks over R<sub>q</sub> = ℤ<sub>q</sub>[X]/(X<sup>d</sup>+1).
+                </p>
+                <ul class="pillar-list">
+                  <li><strong>Tight &gt;128b Challenge Sets:</strong> Certifies <code>C<sub>64,47</sub></code> (<code>2.72×</code> mul / <code>2.04×</code> diff slack, uniform DP sampler) and <code>C<sub>128,31</sub></code> (<code>4.13×</code> mul, <em>Symphony</em> <code>k=3</code> vs. <code>4</code>).</li>
+                  <li><strong>Pure-ℚ Rényi-2 Blind Folding:</strong> Compresses base-32 witness decomposition from <code>k=28 → 5</code> (<code>5.60×</code> fewer commits, <code>5.86×</code> faster: <code>2,162 μs</code> vs. <code>12,668 μs</code>) with <code>R<sub>2</sub> &lt; 2</code> across 2<sup>20</sup> rounds.</li>
+                  <li class="is-refute"><strong>KoalaBear Obstruction &amp; Northstar Bridge:</strong> Exhibits wt-4 binary zero-divisor witness on KoalaBear (d=64) and verifies Rabin-certified <em>Northstar</em> F<sub>p<sup>12</sup></sub> sumcheck (<code>&gt;348b</code> margin).</li>
+                </ul>
+              </div>
+
+              <div class="pillar-panel" data-tab-panel="metrics">
+                <table class="mini-metrics">
+                  <thead>
+                    <tr><th>Benchmark (rustc --release)</th><th>Measured</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><td>C<sub>64,47</sub> Op / Diff Tightening</td><td class="is-teal">2.72× / 2.04×</td></tr>
+                    <tr><td>C<sub>128,31</sub> Op / Diff Tightening</td><td class="is-teal">4.13× / 3.10×</td></tr>
+                    <tr><td>Rényi-2 Blind Fold (k=5 vs 28)</td><td class="is-teal">2,162 μs (5.86×)</td></tr>
+                    <tr><td>Statistical Flooding Baseline</td><td class="is-crimson">12,668 μs (k=28)</td></tr>
+                    <tr><td>Symphony L=16 High-Arity Fold</td><td>397 μs (k=3)</td></tr>
+                    <tr><td>Northstar Sumcheck (N=64..4096)</td><td>178 μs .. 13.4 ms</td></tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <div class="pillar-panel" data-tab-panel="verify">
+                <button class="copy-mini-btn" type="button" data-copy-target="cli-lat">Copy Commands</button>
+                <pre id="cli-lat" class="audit-block"><code>git clone --branch v1.0.0 \
+  https://github.com/arche-research/arche-lat.git
+cd arche-lat
+lake build
+lake env lean -DwarningAsError=true \
+  ArcheLat/AxiomAudit.lean
+cargo test --manifest-path \
+  rust/arche-lat-core/Cargo.toml --offline --release</code></pre>
+                <p class="audit-meta">
+                  Zero external Rust crate dependencies, <code>#![no_std]</code>, <code>#![forbid(unsafe_code)]</code>, Lean parity suite, and <code>12/12</code> adversarial forgery probes rejected.
+                </p>
+              </div>
+            </div>
+
+            <div class="pillar-foot">
+              <div class="pillar-links">
+                <a href="https://github.com/arche-research/arche-lat" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+                <a href="https://github.com/arche-research/arche-lat/releases/tag/v1.0.0" target="_blank" rel="noopener noreferrer">Release</a>
+                <a href="https://github.com/arche-research/arche-lat/blob/main/docs/ARCHELAT_TECHNICAL_NOTE.md" target="_blank" rel="noopener noreferrer">Tech Note</a>
+              </div>
+              <span class="doi-badge">12/12 Probes Rejected</span>
+            </div>
+          </article>
+
+          <!-- PILLAR III: ArcheFN -->
+          <article class="pillar-card pillar-card--p3" data-pillar-card aria-labelledby="p3-title">
+            <div class="pillar-head">
+              <div class="pillar-meta-row">
+                <span class="pillar-tag">Pillar III · NIST FIPS 206</span>
+                <span class="version-pill">v1.0.0</span>
+              </div>
+              <h3 id="p3-title" class="pillar-title">ArcheFN</h3>
+              <p class="pillar-domain">Zero-Float FN-DSA-512 &amp; FN-DSA-1024</p>
+              <div class="badge-row">
+                <span class="stat-badge">6,075 LOC Lean 4</span>
+                <span class="stat-badge is-teal">76/76 Thms</span>
+                <span class="stat-badge">4,478 LOC Rust (0 B)</span>
+              </div>
+            </div>
+
+            <div class="pillar-tabs" role="tablist" aria-label="ArcheFN detail tabs">
+              <button class="pillar-tab is-active" type="button" role="tab" aria-selected="true" data-tab-target="overview">Breakthroughs</button>
+              <button class="pillar-tab" type="button" role="tab" aria-selected="false" data-tab-target="metrics">Benchmarks</button>
+              <button class="pillar-tab" type="button" role="tab" aria-selected="false" data-tab-target="verify">Audit CLI</button>
+            </div>
+
+            <div class="pillar-body">
+              <div class="pillar-panel is-active" data-tab-panel="overview">
+                <p class="pillar-summary">
+                  Complete zero-float Lean 4 formalization, constant-time <code>#![no_std]</code> Rust engine (<code>0 B</code> heap), and <code>821</code> LOC zero-shared-code Python 3 oracle for NIST FIPS 206.
+                </p>
+                <ul class="pillar-list">
+                  <li class="is-refute"><strong>Refutes CVE-2026-77382 &amp; BerExp Cliff:</strong> Proves <code>Q32.32</code> explodes R<sub>2</sub> &gt; 2<sup>19</sup>–2<sup>39</sup> and <code>s≥64→63</code> shift clamping drives single-sample R<sub>2</sub> &gt; 1000; verifies strict branchless <code>s≥64→0</code> masking.</li>
+                  <li><strong>1/q-First Parity &amp; 2<sup>96</sup> Sig Rescue:</strong> Proves <code>1/q</code>-first scaling gives bit-exact <code>Q32.64 == Q64.64</code> parity, while analytic fused <code>ffLDL</code> preserves R<sub>2</sub> ≤ 2 across <code>2<sup>96</sup></code> signatures.</li>
+                  <li><strong>Collapsed-Tail Rényi &amp; 54 Blind KATs:</strong> Eliminates infinite-series summability axioms via finite <code>Option ι</code> tail splitting; <code>54/54</code> blind KATs PASS and <code>24/24</code> tamper probes rejected.</li>
+                </ul>
+              </div>
+
+              <div class="pillar-panel" data-tab-panel="metrics">
+                <table class="mini-metrics">
+                  <thead>
+                    <tr><th>End-to-End FIPS 206 Op</th><th>Latency / Result</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><td>FN-DSA-512 Sign (666 B sig)</td><td class="is-teal">563.38 μs</td></tr>
+                    <tr><td>FN-DSA-512 Verify (897 B PK)</td><td class="is-teal">27.50 μs</td></tr>
+                    <tr><td>FN-DSA-1024 Sign (1,280 B sig)</td><td class="is-teal">1,185.65 μs</td></tr>
+                    <tr><td>FN-DSA-1024 Verify (1,793 B PK)</td><td class="is-teal">59.32 μs</td></tr>
+                    <tr><td>Double-Blind KATs / Tamper</td><td class="is-teal">54/54 · 24/24</td></tr>
+                    <tr><td>Heap Alloc / Crate Deps</td><td>0 B / 0 crates</td></tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <div class="pillar-panel" data-tab-panel="verify">
+                <button class="copy-mini-btn" type="button" data-copy-target="cli-fn">Copy Commands</button>
+                <pre id="cli-fn" class="audit-block"><code>git clone --branch v1.0.0 \
+  https://github.com/arche-research/arche-fn.git
+cd arche-fn
+lake build
+lake env lean -DwarningAsError=true \
+  ArcheFN/AxiomAudit.lean
+cargo test --manifest-path \
+  rust/arche-fn-core/Cargo.toml --offline --release
+python3 scripts/verify_fndsa_e2e_oracle.py</code></pre>
+                <p class="audit-meta">
+                  Cross-verified against real Pornin–Prest NTRU keypairs by an independent <code>821</code> LOC Python 3 stdlib oracle with zero shared code.
+                </p>
+              </div>
+            </div>
+
+            <div class="pillar-foot">
+              <div class="pillar-links">
+                <a href="https://github.com/arche-research/arche-fn" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+                <a href="https://github.com/arche-research/arche-fn/releases/tag/v1.0.0" target="_blank" rel="noopener noreferrer">Release</a>
+                <a href="https://github.com/arche-research/arche-fn/blob/main/docs/FIPS206_TECHNICAL_NOTE.md" target="_blank" rel="noopener noreferrer">FIPS 206 Note</a>
+              </div>
+              <span class="doi-badge">54/54 Blind KATs PASS</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SECTION 3 — FORTHCOMING CORE ENGINE: ARCHE
+         ==================================================================== -->
+    <section id="arche" class="section section-arche" aria-labelledby="arche-heading">
+      <div class="container">
+        <div class="arche-layout">
+          <div>
+            <span class="section-kicker">Section 02 · Forthcoming Core Engine</span>
+            <h2 id="arche-heading"><code>Arche</code> — Unified Zero-Float Verification &amp; Proof-Discovery Engine</h2>
+            <p class="section-lead">
+              All three public repositories—<code>ArcheFold</code>, <code>ArcheLat</code>, and <code>ArcheFN</code>—are powered by <strong>Arche</strong>, our forthcoming zero-float Lean 4.36.0 formal-verification framework and automated proof-discovery engine.
+            </p>
+
+            <div class="arche-axiom-box">
+              <span class="arche-axiom-label">Immutable Foundational Kernel Contract</span>
+              <p class="arche-axiom-code">
+                #print axioms &lt;decl&gt; ⊆ {propext, Classical.choice, Quot.sound}
+              </p>
+              <p class="arche-axiom-desc">
+                Every proof synthesized or checked within <strong>Arche</strong> is discharged directly inside Lean 4's small foundational type-checking kernel—strictly excluding custom axioms, <code>sorryAx</code>, external SMT oracles, floating-point approximations, and <code>Lean.ofReduceBool</code> / <code>native_decide</code> compiler-evaluation escape hatches.
+              </p>
+            </div>
+
+            <div class="status-pill-dark">
+              <span>Status:</span>
+              <strong>Architecture &amp; kernel specification forthcoming</strong>
+            </div>
+          </div>
+
+          <div class="arche-invariants">
+            <div class="invariant-card">
+              <span class="invariant-num">DISCIPLINE 01 · ELEMENTARY ALGEBRAIC COMPRESSION</span>
+              <h3>Eliminating Heavy Non-Constructive Detours</h3>
+              <p>
+                Replaces brittle analytic or algebraic-geometry proof burdens with self-contained elementary invariants—such as parametric <code>F[Z] ↪ RatFunc(F)</code> Cramer specialization and pure-ℚ quadratic cancellation—yielding order-of-magnitude smaller, auditable proof terms.
+              </p>
+            </div>
+
+            <div class="invariant-card">
+              <span class="invariant-num">DISCIPLINE 02 · EXACT INTEGER &amp; RATIONAL ARITHMETIC</span>
+              <h3>Zero IEEE-754 Ambiguity Across Targets</h3>
+              <p>
+                Every soundness radius, operator norm, Newton contraction step, and Rényi divergence bound is formulated strictly over exact <code>ℕ</code>, <code>ℤ</code>, <code>ℚ</code>, <code>ZMod</code>, and explicit tower extensions so formal statements remain bit-exact from proof to silicon.
+              </p>
+            </div>
+
+            <div class="invariant-card">
+              <span class="invariant-num">DISCIPLINE 03 · EXECUTABLE PARITY &amp; DOUBLE-BLIND ORACLES</span>
+              <h3>Formal Spec Coupled to #![no_std] Implementations</h3>
+              <p>
+                Each verified specification pairs with a zero-dependency <code>#![forbid(unsafe_code)]</code> Rust reference engine, adversarial forgery probes, and zero-shared-code external test oracles before release.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SECTION 4 — ENTERPRISE ENGAGEMENTS, LICENSING & GRANTS
+         ==================================================================== -->
+    <section id="engage" class="section section-surface" aria-labelledby="engage-heading">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">Section 03 · Engagements, Licensing &amp; Public Goods</span>
+          <h2 id="engage-heading">Enterprise Engagements, Licensing &amp; Public-Goods Grants</h2>
+          <p class="section-lead">
+            Arche Research partners directly with protocol engineering teams, silicon and HSM vendors, enterprise security groups, and public-goods foundations to transition machine-verified post-quantum cryptography into production.
+          </p>
+        </div>
+
+        <!-- Dual-Track Licensing Policy -->
+        <div class="policy-banner" role="note" aria-label="Dual-Track Licensing Policy">
+          <div class="policy-banner-text">
+            <h3>Dual-Track Open Public Goods &amp; Commercial Engineering Policy</h3>
+            <p>
+              Our public reference Lean 4 formalizations and portable scalar <code>#![no_std]</code> Rust reference cores remain <strong>permanently dual-licensed under Apache-2.0 OR MIT</strong> as open, patent-free cryptographic public goods. Commercial engagements cover bespoke formal audits, hardware-hardened/masked deployments, accelerated SIMD/GPU backends, compiler translation validation, and enterprise SLAs.
+            </p>
+          </div>
+          <span class="license-chip">Reference Cores: Apache-2.0 OR MIT</span>
+        </div>
+
+        <!-- 4 Engagement Tracks -->
+        <div class="tracks-grid">
+          <article class="track-card">
+            <div>
+              <div class="track-num">TRACK 01 · FORMAL VERIFICATION</div>
+              <h3>Bespoke Lean 4 Formal Verification &amp; Security Audits</h3>
+              <p>
+                End-to-end zero-<code>sorry</code> Lean 4.36.0 mechanization and adversarial soundness auditing for zkVM IOPPs (FRI, STIR, WHIR, Folded-RS), cyclotomic lattice folding circuits, FHE noise/relinearization modules, and custom post-quantum primitives.
+              </p>
+            </div>
+            <div class="track-meta">
+              <span><strong>Partners:</strong> zkVMs, L1/L2 rollups, FHE &amp; ZKP teams</span>
+              <a class="track-cta" href="#contact" data-select-track="Bespoke Lean 4 Formal Verification &amp; Audits">Scope an Audit →</a>
+            </div>
+          </article>
+
+          <article class="track-card">
+            <div>
+              <div class="track-num">TRACK 02 · EMBEDDED &amp; STANDARDS</div>
+              <h3>NIST FIPS 206 (FN-DSA) Production Migration &amp; Embedded Hardening</h3>
+              <p>
+                Zero-float fixed-point integration for HSMs, hardware wallets, ARM Cortex-M4, RISC-V, SGX/TDX enclaves, and <code>wasm32</code>—including higher-order Boolean/arithmetic side-channel masking, empirical <code>dudect</code>/TVLA leakage audits, and official FIPS 206 CAVP vector alignment.
+              </p>
+            </div>
+            <div class="track-meta">
+              <span><strong>Partners:</strong> Silicon/HSM vendors, wallets, PKI &amp; custody</span>
+              <a class="track-cta" href="#contact" data-select-track="NIST FIPS 206 (FN-DSA) Production Migration &amp; Hardening">Plan Migration →</a>
+            </div>
+          </article>
+
+          <article class="track-card">
+            <div>
+              <div class="track-num">TRACK 03 · PRODUCTION PERFORMANCE</div>
+              <h3>Commercial Accelerated Backends &amp; Enterprise SLAs</h3>
+              <p>
+                Production-hardened <code>AVX-512</code>, <code>NEON</code>, <code>Metal</code>, and <code>CUDA</code> SIMD/GPU backends equivalence-verified against our Lean-backed scalar cores, paired with compiler translation validation (<code>Rust MIR / LLVM IR ↔ Lean 4</code>), commercial licensing, and dedicated enterprise SLAs.
+              </p>
+            </div>
+            <div class="track-meta">
+              <span><strong>Partners:</strong> Enterprise engineering deploying PQ at scale</span>
+              <a class="track-cta" href="#contact" data-select-track="Commercial Accelerated Backends &amp; Enterprise SLAs">Request Commercial Brief →</a>
+            </div>
+          </article>
+
+          <article class="track-card">
+            <div>
+              <div class="track-num">TRACK 04 · OPEN STANDARDIZATION</div>
+              <h3>Public-Goods Ecosystem Grants (M1–M4)</h3>
+              <p>
+                Direct milestone-based co-funding for open-source standardization deliverables documented across <code>ArcheFold</code>, <code>ArcheLat</code>, and <code>ArcheFN</code>—all released openly under <code>Apache-2.0 OR MIT</code> with reproducible verification scripts and public audit logs.
+              </p>
+            </div>
+            <div class="track-meta">
+              <span><strong>Partners:</strong> Ecosystem foundations &amp; standards bodies</span>
+              <a class="track-cta" href="#contact" data-select-track="Public-Goods Ecosystem Grants (M1-M4)">Co-Fund Milestones →</a>
+            </div>
+          </article>
+        </div>
+
+        <!-- Public-Goods M1-M4 Milestone Table -->
+        <div class="milestones-box">
+          <div class="milestones-bar">
+            <h3>Public-Goods Standardization Milestones (M1–M4)</h3>
+            <div class="filter-group" role="group" aria-label="Filter milestones by pillar">
+              <button class="filter-btn is-active" type="button" aria-pressed="true" data-milestone-filter="all">All (12)</button>
+              <button class="filter-btn" type="button" aria-pressed="false" data-milestone-filter="fold">ArcheFold</button>
+              <button class="filter-btn" type="button" aria-pressed="false" data-milestone-filter="lat">ArcheLat</button>
+              <button class="filter-btn" type="button" aria-pressed="false" data-milestone-filter="fn">ArcheFN</button>
+            </div>
+          </div>
+
+          <div class="table-scroll">
+            <table class="milestone-table">
+              <thead>
+                <tr>
+                  <th>Pillar</th>
+                  <th>ID</th>
+                  <th>Open Public-Goods Deliverable</th>
+                  <th>Reference Artifact</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr data-milestone-row="fold">
+                  <td><span class="m-pillar-badge m-pillar-badge--fold">ArcheFold</span></td>
+                  <td class="m-code">M1</td>
+                  <td>Multi-word L-batch curve correlated agreement &amp; end-to-end <code>ArkLib</code> <code>ProtocolClaim</code> composition.</td>
+                  <td><a href="https://github.com/arche-research/arche-fold#research-roadmap" target="_blank" rel="noopener noreferrer">arche-fold ↗</a></td>
+                </tr>
+                <tr data-milestone-row="fold">
+                  <td><span class="m-pillar-badge m-pillar-badge--fold">ArcheFold</span></td>
+                  <td class="m-code">M2</td>
+                  <td>Multi-round folding composition (antipodal radix-2 arc folding / DEEP-STIR / WHIR inner rounds) preserving F<sub>p</sub>-native Round-0 NTTs.</td>
+                  <td><a href="https://github.com/arche-research/arche-fold#research-roadmap" target="_blank" rel="noopener noreferrer">arche-fold ↗</a></td>
+                </tr>
+                <tr data-milestone-row="fold">
+                  <td><span class="m-pillar-badge m-pillar-badge--fold">ArcheFold</span></td>
+                  <td class="m-code">M3</td>
+                  <td>Vectorized SIMD Rust reference prover &amp; verifier (KoalaBear F<sub>p<sup>12</sup></sub> tower, 256/512 B Merkle trees) and F<sub>p<sup>6</sup></sub> → F<sub>p<sup>12</sup></sub> migration tooling.</td>
+                  <td><a href="https://github.com/arche-research/arche-fold#research-roadmap" target="_blank" rel="noopener noreferrer">arche-fold ↗</a></td>
+                </tr>
+                <tr data-milestone-row="fold">
+                  <td><span class="m-pillar-badge m-pillar-badge--fold">ArcheFold</span></td>
+                  <td class="m-code">M4</td>
+                  <td>Characteristic-2 binary-tower extension (<code>ArcheSub</code> over F<sub>2<sup>64</sup></sub> degree-6 tower) clearing the <code>64.39b</code> and <code>106.24b</code> binary walls.</td>
+                  <td><a href="https://github.com/arche-research/arche-fold#research-roadmap" target="_blank" rel="noopener noreferrer">arche-fold ↗</a></td>
+                </tr>
+
+                <tr data-milestone-row="lat">
+                  <td><span class="m-pillar-badge m-pillar-badge--lat">ArcheLat</span></td>
+                  <td class="m-code">M1</td>
+                  <td>Production high-arity ZK-IVC/PCD prover (CCS/R1CS frontend, <code>L=16..64</code>) with outer PQ SNARK compression (<code>LaBRADOR</code> / <code>ArcheFold</code>).</td>
+                  <td><a href="https://github.com/arche-research/arche-lat/blob/main/docs/ARCHELAT_TECHNICAL_NOTE.md" target="_blank" rel="noopener noreferrer">arche-lat ↗</a></td>
+                </tr>
+                <tr data-milestone-row="lat">
+                  <td><span class="m-pillar-badge m-pillar-badge--lat">ArcheLat</span></td>
+                  <td class="m-code">M2</td>
+                  <td>Lean 4 QROM Fiat–Shamir special-soundness extractor, first-principles discrete-Gaussian smoothing proof, and audited BKZ core-SVP estimator.</td>
+                  <td><a href="https://github.com/arche-research/arche-lat/blob/main/docs/ARCHELAT_TECHNICAL_NOTE.md" target="_blank" rel="noopener noreferrer">arche-lat ↗</a></td>
+                </tr>
+                <tr data-milestone-row="lat">
+                  <td><span class="m-pillar-badge m-pillar-badge--lat">ArcheLat</span></td>
+                  <td class="m-code">M3</td>
+                  <td>End-to-end verifiable FHE (BFV/BGV/TFHE key-switching &amp; relinearization noise verification) and confidential multi-asset ERC-20 circuits.</td>
+                  <td><a href="https://github.com/arche-research/arche-lat/blob/main/docs/ARCHELAT_TECHNICAL_NOTE.md" target="_blank" rel="noopener noreferrer">arche-lat ↗</a></td>
+                </tr>
+                <tr data-milestone-row="lat">
+                  <td><span class="m-pillar-badge m-pillar-badge--lat">ArcheLat</span></td>
+                  <td class="m-code">M4</td>
+                  <td>Equivalence-audited <code>AVX-512</code>/<code>NEON</code>/<code>Metal</code>/<code>CUDA</code> backends, <code>&lt;10 ms</code> <code>wasm32</code> client verifier, and <code>ArcheLat-CAVP</code> conformance suite.</td>
+                  <td><a href="https://github.com/arche-research/arche-lat/blob/main/docs/ARCHELAT_TECHNICAL_NOTE.md" target="_blank" rel="noopener noreferrer">arche-lat ↗</a></td>
+                </tr>
+
+                <tr data-milestone-row="fn">
+                  <td><span class="m-pillar-badge m-pillar-badge--fn">ArcheFN</span></td>
+                  <td class="m-code">M1</td>
+                  <td>On-device constant-time <code>Q32.32</code> <code>NTRUSolve</code> key generation (with FN-DSA-1024 γ-filter) &amp; official NIST FIPS 206 final-draft CAVP alignment.</td>
+                  <td><a href="https://github.com/arche-research/arche-fn/blob/main/docs/FIPS206_TECHNICAL_NOTE.md" target="_blank" rel="noopener noreferrer">arche-fn ↗</a></td>
+                </tr>
+                <tr data-milestone-row="fn">
+                  <td><span class="m-pillar-badge m-pillar-badge--fn">ArcheFN</span></td>
+                  <td class="m-code">M2</td>
+                  <td>First- and higher-order Boolean/arithmetic side-channel masking for <code>BerExp</code>, <code>BaseSampler</code> &amp; <code>ffSampling</code> audited on Cortex-M4 / RISC-V.</td>
+                  <td><a href="https://github.com/arche-research/arche-fn/blob/main/docs/FIPS206_TECHNICAL_NOTE.md" target="_blank" rel="noopener noreferrer">arche-fn ↗</a></td>
+                </tr>
+                <tr data-milestone-row="fn">
+                  <td><span class="m-pillar-badge m-pillar-badge--fn">ArcheFN</span></td>
+                  <td class="m-code">M3</td>
+                  <td>Automated compiler translation validation linking <code>Rust MIR / LLVM IR / ARMv7E-M</code> machine code directly to <code>ArcheFN</code> Lean 4 definitions.</td>
+                  <td><a href="https://github.com/arche-research/arche-fn/blob/main/docs/FIPS206_TECHNICAL_NOTE.md" target="_blank" rel="noopener noreferrer">arche-fn ↗</a></td>
+                </tr>
+                <tr data-milestone-row="fn">
+                  <td><span class="m-pillar-badge m-pillar-badge--fn">ArcheFN</span></td>
+                  <td class="m-code">M4</td>
+                  <td>Production ecosystem SDK: <code>RustCrypto</code> <code>signature</code> bindings, audited C ABI <code>libarchefn</code>, TLS 1.3 / X.509 / OpenSSH, and <code>wasm32</code> enclave builds.</td>
+                  <td><a href="https://github.com/arche-research/arche-fn/blob/main/docs/FIPS206_TECHNICAL_NOTE.md" target="_blank" rel="noopener noreferrer">arche-fn ↗</a></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SECTION 5 — FRICTIONLESS INQUIRY INTAKE
+         ==================================================================== -->
+    <section id="contact" class="section" aria-labelledby="contact-heading">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">Section 04 · Direct Inquiry Intake</span>
+          <h2 id="contact-heading">Initiate a Technical Discussion</h2>
+          <p class="section-lead">
+            Reach our research and engineering team directly by email or compose a structured technical brief below. No sales intermediaries—inquiries route directly to the lead researcher.
+          </p>
+        </div>
+
+        <div class="contact-grid">
+          <!-- Direct Email Channels + PGP Slot -->
+          <aside class="channels-card" aria-label="Direct Contact Channels">
+            <h3>Direct Channels</h3>
+            <div class="channel-list">
+              <div class="channel-row">
+                <span class="channel-label">Enterprise Licensing, Audits &amp; PQ Migration</span>
+                <div class="channel-email-line">
+                  <a class="channel-email" href="mailto:enterprise@arche-research.org">enterprise@arche-research.org</a>
+                  <button class="copy-mini-btn" type="button" data-copy-text="enterprise@arche-research.org" style="margin-bottom:0">Copy</button>
+                </div>
+              </div>
+
+              <div class="channel-row">
+                <span class="channel-label">Public-Goods Grants &amp; Academic Collaboration</span>
+                <div class="channel-email-line">
+                  <a class="channel-email" href="mailto:grants@arche-research.org">grants@arche-research.org</a>
+                  <button class="copy-mini-btn" type="button" data-copy-text="grants@arche-research.org" style="margin-bottom:0">Copy</button>
+                </div>
+              </div>
+
+              <div class="channel-row">
+                <span class="channel-label">Security Disclosures &amp; NIST FIPS 206 Standards</span>
+                <div class="channel-email-line">
+                  <a class="channel-email" href="mailto:security@arche-research.org">security@arche-research.org</a>
+                  <button class="copy-mini-btn" type="button" data-copy-text="security@arche-research.org" style="margin-bottom:0">Copy</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="pgp-slot">
+              <h4>PGP Key &amp; Encrypted Disclosures</h4>
+              <p>
+                <strong>PGP Fingerprint:</strong> <code>Pending publication at arche-research.org/pgp.asc</code>.<br>
+                For sensitive vulnerability disclosures or NDA-protected protocol specifications, email <a href="mailto:security@arche-research.org">security@arche-research.org</a> to request a current public encryption key and coordinated disclosure window.
+              </p>
+            </div>
+          </aside>
+
+          <!-- 5-Field Structured Inquiry Form -->
+          <div class="intake-card">
+            <h3>Structured Inquiry Brief</h3>
+            <form id="inquiry-form" novalidate>
+              <div class="form-grid">
+                <div class="form-field">
+                  <label for="inquiry-name">Name &amp; Organization</label>
+                  <input id="inquiry-name" name="nameOrg" type="text" required placeholder="e.g. Alex Chen, Protocol Security Lab" autocomplete="organization">
+                </div>
+
+                <div class="form-field">
+                  <label for="inquiry-email">Work Email</label>
+                  <input id="inquiry-email" name="email" type="email" required placeholder="name@organization.org" autocomplete="email">
+                </div>
+
+                <div class="form-field">
+                  <label for="inquiry-track">Engagement Track</label>
+                  <select id="inquiry-track" name="track">
+                    <option value="Bespoke Lean 4 Formal Verification &amp; Audits">Bespoke Lean 4 Formal Verification &amp; Audits</option>
+                    <option value="NIST FIPS 206 (FN-DSA) Production Migration &amp; Hardening">NIST FIPS 206 (FN-DSA) Production Migration &amp; Hardening</option>
+                    <option value="Commercial Accelerated Backends &amp; Enterprise SLAs">Commercial Accelerated Backends &amp; Enterprise SLAs</option>
+                    <option value="Public-Goods Ecosystem Grants (M1-M4)">Public-Goods Ecosystem Grants (M1–M4)</option>
+                    <option value="Security Disclosure / FIPS 206 Standards">Security Disclosure / FIPS 206 Standards</option>
+                  </select>
+                </div>
+
+                <div class="form-field">
+                  <label for="inquiry-timeline">Target Timeline</label>
+                  <select id="inquiry-timeline" name="timeline">
+                    <option value="Immediate (0-30 days)">Immediate (0–30 days)</option>
+                    <option value="Current Quarter (1-3 months)" selected>Current Quarter (1–3 months)</option>
+                    <option value="Upcoming Roadmap (3-6 months)">Upcoming Roadmap (3–6 months)</option>
+                    <option value="Exploratory / Grant Cycle">Exploratory / Grant Cycle</option>
+                  </select>
+                </div>
+
+                <div class="form-field is-full">
+                  <label for="inquiry-scope">Brief Technical Scope</label>
+                  <textarea id="inquiry-scope" name="scope" required placeholder="Describe target primitives (e.g., Folded-RS IOPP, cyclotomic folding / FHE, FN-DSA embedded target), security goals, or milestone IDs (M1–M4)."></textarea>
+                </div>
+              </div>
+
+              <div class="routing-bar">
+                <span>Routed automatically to: <strong id="routing-target">enterprise@arche-research.org</strong></span>
+                <span>Client-side only · Zero trackers</span>
+              </div>
+
+              <div class="form-actions">
+                <button class="btn btn-primary" type="submit">Open Pre-Filled Email</button>
+                <button id="copy-brief-btn" class="btn btn-secondary" type="button">Copy Structured Brief</button>
+              </div>
+              <p id="form-status" class="form-status" role="status" aria-live="polite"></p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SECTION 6 — PUBLICATIONS, STANDARDS & ARTIFACTS
+         ==================================================================== -->
+    <section id="publications" class="section section-surface" aria-labelledby="publications-heading">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">Section 05 · Publications &amp; Standards</span>
+          <h2 id="publications-heading">Publications, Standards &amp; Verification Artifacts</h2>
+          <p class="section-lead">
+            Preprints, archival software artifacts, and NIST FIPS 206 standardization specifications—each backed by independently reproducible Lean 4.36.0 and <code>#![no_std]</code> Rust repositories.
+          </p>
+        </div>
+
+        <div class="pub-list">
+          <!-- Paper 1 -->
+          <article class="pub-card">
+            <div class="pub-top">
+              <span class="pub-venue">IACR Cryptology ePrint Archive Preprint · Zenodo Archival Artifact</span>
+              <span class="pub-date">December 2026</span>
+            </div>
+            <h3 class="pub-title">
+              ArcheFold: Breaking the Sub-Quadratic F<sub>p<sup>6</sup></sub> Proximity Barrier: Quantitative Obstructions, the Middle Chaotic Regime, and Machine-Checked Contiguous Power-Arc Folding over F<sub>p<sup>12</sup></sub>
+            </h3>
+            <p class="pub-authors">
+              <strong>Stella Tingjin Dong</strong> · Pillar I · <code>5,465</code> LOC Lean 4.36.0 (<code>37/37</code> audited theorems) · Archival DOI: <a href="https://doi.org/10.5281/zenodo.25282851" target="_blank" rel="noopener noreferrer">10.5281/zenodo.25282851</a>
+            </p>
+            <div class="pub-actions">
+              <a class="pub-link" href="https://doi.org/10.5281/zenodo.25282851" target="_blank" rel="noopener noreferrer">Zenodo DOI ↗</a>
+              <a class="pub-link" href="https://github.com/arche-research/arche-fold" target="_blank" rel="noopener noreferrer">Repository (v1.1.0) ↗</a>
+              <a class="pub-link" href="https://github.com/arche-research/arche-fold/blob/main/docs/SPEC_AND_BANDWIDTH.md" target="_blank" rel="noopener noreferrer">Specification ↗</a>
+              <button class="bibtex-btn" type="button" aria-expanded="false" data-bibtex-toggle="bib-fold">Cite (BibTeX)</button>
+            </div>
+            <div id="bib-fold" class="bibtex-drawer">
+              <pre id="bib-fold-code" class="bibtex-pre">@misc{Dong2026ArcheFold,
+  author       = {Stella Tingjin Dong},
+  title        = {{ArcheFold}: Breaking the Sub-Quadratic $\mathbb{F}_{p^6}$ Proximity Barrier: Quantitative Obstructions, the Middle Chaotic Regime, and Machine-Checked Contiguous Power-Arc Folding over $\mathbb{F}_{p^{12}}$},
+  howpublished = {IACR Cryptology ePrint Archive (preprint)},
+  year         = {2026},
+  month        = dec,
+  url          = {https://github.com/arche-research/arche-fold},
+  note         = {Lean 4 artifact archived at Zenodo DOI: 10.5281/zenodo.25282851}
+}</pre>
+              <button class="copy-mini-btn" type="button" data-copy-target="bib-fold-code">Copy BibTeX</button>
+            </div>
+          </article>
+
+          <!-- Paper 2 -->
+          <article class="pub-card">
+            <div class="pub-top">
+              <span class="pub-venue">IACR Cryptology ePrint Archive Preprint · Technical Specification</span>
+              <span class="pub-date">December 2026</span>
+            </div>
+            <h3 class="pub-title">
+              ArcheLat: Pure-Integer Lean 4 Verification and #![no_std] Reference Engine for Cyclotomic Lattice Folding, Rényi-2 Blind Folding, and Negacyclic NTT Sumcheck Bridges
+            </h3>
+            <p class="pub-authors">
+              <strong>Stella Tingjin Dong</strong> · Pillar II · <code>6,037</code> LOC Lean 4.36.0 (<code>68/68</code> audited declarations) + <code>4,191</code> LOC <code>#![no_std]</code> Rust
+            </p>
+            <div class="pub-actions">
+              <a class="pub-link" href="https://github.com/arche-research/arche-lat/blob/main/docs/ARCHELAT_TECHNICAL_NOTE.md" target="_blank" rel="noopener noreferrer">Technical Note ↗</a>
+              <a class="pub-link" href="https://github.com/arche-research/arche-lat" target="_blank" rel="noopener noreferrer">Repository (v1.0.0) ↗</a>
+              <a class="pub-link" href="https://github.com/arche-research/arche-lat/releases/tag/v1.0.0" target="_blank" rel="noopener noreferrer">Release v1.0.0 ↗</a>
+              <button class="bibtex-btn" type="button" aria-expanded="false" data-bibtex-toggle="bib-lat">Cite (BibTeX)</button>
+            </div>
+            <div id="bib-lat" class="bibtex-drawer">
+              <pre id="bib-lat-code" class="bibtex-pre">@software{Dong2026ArcheLat,
+  author       = {Dong, Stella Tingjin},
+  title        = {{ArcheLat}: Pure-Integer Lean 4 Verification and \#![no\_std] Reference Engine for Cyclotomic Lattice Folding, Renyi-2 Blind Folding, and Negacyclic {NTT} Sumcheck Bridges},
+  version      = {1.0.0},
+  year         = {2026},
+  month        = dec,
+  url          = {https://github.com/arche-research/arche-lat},
+  note         = {Arche Research, ORCID: 0009-0003-0636-4761},
+  license      = {Apache-2.0 OR MIT}
+}</pre>
+              <button class="copy-mini-btn" type="button" data-copy-target="bib-lat-code">Copy BibTeX</button>
+            </div>
+          </article>
+
+          <!-- Paper 3 -->
+          <article class="pub-card">
+            <div class="pub-top">
+              <span class="pub-venue">IACR Cryptology ePrint Archive Preprint · NIST FIPS 206 Public Comment Technical Note</span>
+              <span class="pub-date">December 2026</span>
+            </div>
+            <h3 class="pub-title">
+              ArcheFN: Zero-Float Lean 4 Verification and End-to-End Constant-Time Fixed-Point Engine for NIST FIPS 206 (FN-DSA)
+            </h3>
+            <p class="pub-authors">
+              <strong>Stella Tingjin Dong</strong> · Pillar III · <code>6,075</code> LOC Lean 4.36.0 (<code>76/76</code> audited theorems) + <code>4,478</code> LOC <code>#![no_std]</code> Rust + <code>54/54</code> Double-Blind KATs
+            </p>
+            <div class="pub-actions">
+              <a class="pub-link" href="https://github.com/arche-research/arche-fn/blob/main/docs/FIPS206_TECHNICAL_NOTE.md" target="_blank" rel="noopener noreferrer">FIPS 206 Technical Note ↗</a>
+              <a class="pub-link" href="https://github.com/arche-research/arche-fn" target="_blank" rel="noopener noreferrer">Repository (v1.0.0) ↗</a>
+              <a class="pub-link" href="https://github.com/arche-research/arche-fn/releases/tag/v1.0.0" target="_blank" rel="noopener noreferrer">Release v1.0.0 ↗</a>
+              <button class="bibtex-btn" type="button" aria-expanded="false" data-bibtex-toggle="bib-fn">Cite (BibTeX)</button>
+            </div>
+            <div id="bib-fn" class="bibtex-drawer">
+              <pre id="bib-fn-code" class="bibtex-pre">@software{Dong2026ArcheFN,
+  author       = {Dong, Stella Tingjin},
+  title        = {{ArcheFN}: Zero-Float Lean 4 Verification and End-to-End Constant-Time Fixed-Point Engine for {NIST FIPS 206} ({FN-DSA})},
+  version      = {1.0.0},
+  year         = {2026},
+  month        = dec,
+  url          = {https://github.com/arche-research/arche-fn},
+  note         = {Arche Research, ORCID: 0009-0003-0636-4761},
+  license      = {Apache-2.0 OR MIT}
+}</pre>
+              <button class="copy-mini-btn" type="button" data-copy-target="bib-fn-code">Copy BibTeX</button>
+            </div>
+          </article>
+        </div>
+
+        <!-- Lead Researcher Credit -->
+        <div class="researcher-strip">
+          <div>
+            <p class="researcher-name">Stella Tingjin Dong</p>
+            <p class="researcher-role">Lead Researcher, Arche Research · Post-Quantum Cryptography &amp; Formal Verification</p>
+          </div>
+          <div class="researcher-ids">
+            <a class="pub-link" href="https://orcid.org/0009-0003-0636-4761" target="_blank" rel="noopener noreferrer">ORCID: 0009-0003-0636-4761 ↗</a>
+            <a class="pub-link" href="https://github.com/arche-research" target="_blank" rel="noopener noreferrer">GitHub: @arche-research ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <strong>Arche Research</strong>
+        <span>© 2026 Arche Research · Reference Lean 4 &amp; Rust artifacts dual-licensed Apache-2.0 OR MIT.</span>
+      </div>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="https://github.com/arche-research/arche-fold" target="_blank" rel="noopener noreferrer">arche-fold</a>
+        <a href="https://github.com/arche-research/arche-lat" target="_blank" rel="noopener noreferrer">arche-lat</a>
+        <a href="https://github.com/arche-research/arche-fn" target="_blank" rel="noopener noreferrer">arche-fn</a>
+        <a href="https://doi.org/10.5281/zenodo.25282851" target="_blank" rel="noopener noreferrer">Zenodo DOI</a>
+        <a href="mailto:enterprise@arche-research.org">enterprise@arche-research.org</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="assets/app.js" defer></script>
+</body>
+</html>

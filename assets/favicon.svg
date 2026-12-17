@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Arche Research Emblem">
+  <rect width="64" height="64" rx="10" fill="#1B365D"/>
+  <rect x="4" y="4" width="56" height="56" rx="7" fill="none" stroke="#CCD6E4" stroke-opacity="0.24" stroke-width="1"/>
+  <!-- Architectural mathematical apex and three orthogonal pillars -->
+  <path d="M32 12 L50 24 L50 50 L44 50 L44 27.2 L32 19.2 L20 27.2 L20 50 L14 50 L14 24 Z" fill="#FFFFFF"/>
+  <rect x="29" y="29" width="6" height="21" fill="#4FD1C5"/>
+  <path d="M20 39 L44 39" stroke="#185CA8" stroke-width="3"/>
+  <circle cx="32" cy="19.2" r="2.6" fill="#4FD1C5"/>
+</svg>

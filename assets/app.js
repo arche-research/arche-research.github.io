@@ -1,0 +1,300 @@
+/* Arche Research — Interactive Controls (Zero Dependencies) */
+(function () {
+  "use strict";
+
+  // Optional 1-line webhook hook: set to a Formspree or Cloudflare Worker URL
+  // to submit directly via POST in addition to mailto/clipboard fallback.
+  var INQUIRY_ENDPOINT = "";
+
+  // 1. Mobile Navigation Drawer
+  var navToggle = document.querySelector("[data-nav-toggle]");
+  var siteNav = document.querySelector("[data-site-nav]");
+  if (navToggle && siteNav) {
+    navToggle.addEventListener("click", function () {
+      var open = siteNav.classList.toggle("is-open");
+      navToggle.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+    siteNav.querySelectorAll("a").forEach(function (link) {
+      link.addEventListener("click", function () {
+        siteNav.classList.remove("is-open");
+        navToggle.setAttribute("aria-expanded", "false");
+      });
+    });
+  }
+
+  // 2. Interactive Pillar Tabs
+  document.querySelectorAll("[data-pillar-card]").forEach(function (card) {
+    var tabs = card.querySelectorAll("[data-tab-target]");
+    var panels = card.querySelectorAll("[data-tab-panel]");
+    tabs.forEach(function (tab) {
+      tab.addEventListener("click", function () {
+        var target = tab.getAttribute("data-tab-target");
+        tabs.forEach(function (t) {
+          var active = t === tab;
+          t.classList.toggle("is-active", active);
+          t.setAttribute("aria-selected", active ? "true" : "false");
+        });
+        panels.forEach(function (p) {
+          var active = p.getAttribute("data-tab-panel") === target;
+          p.classList.toggle("is-active", active);
+        });
+      });
+    });
+  });
+
+  // 3. Public-Goods M1-M4 Milestone Filters
+  var filterButtons = document.querySelectorAll("[data-milestone-filter]");
+  var milestoneRows = document.querySelectorAll("[data-milestone-row]");
+  filterButtons.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var filter = btn.getAttribute("data-milestone-filter");
+      filterButtons.forEach(function (b) {
+        var active = b === btn;
+        b.classList.toggle("is-active", active);
+        b.setAttribute("aria-pressed", active ? "true" : "false");
+      });
+      milestoneRows.forEach(function (row) {
+        var pillar = row.getAttribute("data-milestone-row");
+        var show = filter === "all" || pillar === filter;
+        row.classList.toggle("is-hidden", !show);
+      });
+    });
+  });
+
+  // 4. Engagement Track Pre-Selection Links
+  var trackSelect = document.getElementById("inquiry-track");
+  document.querySelectorAll("[data-select-track]").forEach(function (link) {
+    link.addEventListener("click", function () {
+      if (!trackSelect) return;
+      var val = link.getAttribute("data-select-track");
+      if (val) {
+        trackSelect.value = val;
+        updateRoutingTarget();
+      }
+    });
+  });
+
+  // 5. Inquiry Intake Routing, Mailto Composition & Clipboard Copy
+  var routingDisplay = document.getElementById("routing-target");
+  var inquiryForm = document.getElementById("inquiry-form");
+  var copyBriefBtn = document.getElementById("copy-brief-btn");
+  var formStatus = document.getElementById("form-status");
+
+  function getTargetEmail(trackValue) {
+    if (trackValue === "Public-Goods Ecosystem Grants (M1-M4)") {
+      return "grants@arche-research.org";
+    }
+    if (trackValue === "Security Disclosure / FIPS 206 Standards") {
+      return "security@arche-research.org";
+    }
+    return "enterprise@arche-research.org";
+  }
+
+  function updateRoutingTarget() {
+    if (!trackSelect || !routingDisplay) return;
+    routingDisplay.textContent = getTargetEmail(trackSelect.value);
+  }
+
+  if (trackSelect) {
+    trackSelect.addEventListener("change", updateRoutingTarget);
+    updateRoutingTarget();
+  }
+
+  function collectInquiry() {
+    var nameOrg = (document.getElementById("inquiry-name").value || "").trim();
+    var email = (document.getElementById("inquiry-email").value || "").trim();
+    var track = (document.getElementById("inquiry-track").value || "").trim();
+    var timeline = (document.getElementById("inquiry-timeline").value || "").trim();
+    var scope = (document.getElementById("inquiry-scope").value || "").trim();
+    var recipient = getTargetEmail(track);
+    return {
+      nameOrg: nameOrg,
+      email: email,
+      track: track,
+      timeline: timeline,
+      scope: scope,
+      recipient: recipient
+    };
+  }
+
+  function formatInquiryText(data) {
+    var lines = [
+      "Arche Research Inquiry Brief",
+      "==========================================",
+      "To:                 " + data.recipient,
+      "Name / Org:         " + (data.nameOrg || "(not provided)"),
+      "Work Email:         " + (data.email || "(not provided)"),
+      "Engagement Track:   " + data.track,
+      "Target Timeline:    " + data.timeline,
+      "",
+      "Technical Scope:",
+      data.scope || "(not provided)",
+      "",
+      "-- Submitted via https://arche-research.org/#contact"
+    ];
+    return lines.join("\n");
+  }
+
+  function setStatus(message, isError) {
+    if (!formStatus) return;
+    formStatus.textContent = message;
+    formStatus.classList.toggle("is-error", !!isError);
+  }
+
+  function copyToClipboard(text) {
+    if (navigator.clipboard && window.isSecureContext) {
+      return navigator.clipboard.writeText(text);
+    }
+    return new Promise(function (resolve, reject) {
+      try {
+        var ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        var ok = document.execCommand("copy");
+        document.body.removeChild(ta);
+        if (ok) resolve();
+        else reject(new Error("Clipboard copy unavailable"));
+      } catch (err) {
+        reject(err);
+      }
+    });
+  }
+
+  if (inquiryForm) {
+    inquiryForm.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var data = collectInquiry();
+      if (!data.nameOrg || !data.email || !data.scope) {
+        setStatus("Please fill in Name & Organization, Work Email, and Brief Technical Scope.", true);
+        return;
+      }
+
+      var subject = "[Arche Research] " + data.track + " — " + data.nameOrg;
+      var body = formatInquiryText(data);
+
+      if (INQUIRY_ENDPOINT) {
+        setStatus("Sending inquiry...", false);
+        fetch(INQUIRY_ENDPOINT, {
+          method: "POST",
+          headers: { "Content-Type": "application/json", Accept: "application/json" },
+          body: JSON.stringify(data)
+        })
+          .then(function (res) {
+            if (!res.ok) throw new Error("Endpoint returned " + res.status);
+            setStatus("Inquiry submitted directly to " + data.recipient + ". Thank you.", false);
+            inquiryForm.reset();
+            updateRoutingTarget();
+          })
+          .catch(function () {
+            window.location.href =
+              "mailto:" +
+              encodeURIComponent(data.recipient) +
+              "?subject=" +
+              encodeURIComponent(subject) +
+              "&body=" +
+              encodeURIComponent(body);
+            setStatus("Opened pre-filled email draft addressed to " + data.recipient + ".", false);
+          });
+        return;
+      }
+
+      var mailtoUrl =
+        "mailto:" +
+        encodeURIComponent(data.recipient) +
+        "?subject=" +
+        encodeURIComponent(subject) +
+        "&body=" +
+        encodeURIComponent(body);
+      window.location.href = mailtoUrl;
+
+      copyToClipboard(body)
+        .then(function () {
+          setStatus(
+            "Opened email draft to " +
+              data.recipient +
+              " and copied the structured brief to your clipboard.",
+            false
+          );
+        })
+        .catch(function () {
+          setStatus("Opened email draft addressed to " + data.recipient + ".", false);
+        });
+    });
+  }
+
+  if (copyBriefBtn) {
+    copyBriefBtn.addEventListener("click", function () {
+      var data = collectInquiry();
+      var body = formatInquiryText(data);
+      copyToClipboard(body)
+        .then(function () {
+          setStatus(
+            "Structured brief copied to clipboard — paste into an email to " + data.recipient + ".",
+            false
+          );
+        })
+        .catch(function () {
+          setStatus("Unable to access clipboard. Please email " + data.recipient + " directly.", true);
+        });
+    });
+  }
+
+  // 6. Generic Copy Buttons (Verification CLI, Emails, BibTeX)
+  document.querySelectorAll("[data-copy-text]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var text = btn.getAttribute("data-copy-text") || "";
+      var original = btn.textContent;
+      copyToClipboard(text)
+        .then(function () {
+          btn.textContent = "Copied";
+          setTimeout(function () {
+            btn.textContent = original;
+          }, 1800);
+        })
+        .catch(function () {
+          btn.textContent = "Copy failed";
+          setTimeout(function () {
+            btn.textContent = original;
+          }, 1800);
+        });
+    });
+  });
+
+  document.querySelectorAll("[data-copy-target]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var targetId = btn.getAttribute("data-copy-target");
+      var el = targetId ? document.getElementById(targetId) : null;
+      if (!el) return;
+      var original = btn.textContent;
+      copyToClipboard(el.textContent.trim())
+        .then(function () {
+          btn.textContent = "Copied";
+          setTimeout(function () {
+            btn.textContent = original;
+          }, 1800);
+        })
+        .catch(function () {
+          btn.textContent = "Copy failed";
+          setTimeout(function () {
+            btn.textContent = original;
+          }, 1800);
+        });
+    });
+  });
+
+  // 7. BibTeX Drawers
+  document.querySelectorAll("[data-bibtex-toggle]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var id = btn.getAttribute("data-bibtex-toggle");
+      var drawer = id ? document.getElementById(id) : null;
+      if (!drawer) return;
+      var open = drawer.classList.toggle("is-open");
+      btn.setAttribute("aria-expanded", open ? "true" : "false");
+      btn.textContent = open ? "Hide BibTeX" : "Cite (BibTeX)";
+    });
+  });
+})();
