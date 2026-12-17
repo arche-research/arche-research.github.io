@@ -1,43 +1,43 @@
 /* ==========================================================================
    Arche Research — arche-research.org
-   Aesthetic: Imperial Obsidian Dark Plum & Brushed Champagne Gold
-   Austere formal-methods & post-quantum cryptography research institute
+   Aesthetic: Deep Ink-Violet (#171219), Warm Ivory (#E9E4DE) & Muted Champagne Gold (#BBA888)
+   Restrained formal-methods & post-quantum cryptography research institute
    ========================================================================== */
 
 :root {
   color-scheme: dark;
 
-  /* Dark Plum / Obsidian Violet Surfaces */
-  --bg: #0F0A18;
-  --bg-deep: #090610;
-  --surface: #150E22;
-  --surface-card: #1B132B;
-  --surface-raised: #231838;
-  --plum-royal: #2A1944;
+  /* Deep Space Ink-Violet Surfaces (Exact Sampled Hierarchy) */
+  --bg: #171219;
+  --bg-deep: #140F16;
+  --surface: #1A151D;
+  --surface-card: #1F1A21;
+  --surface-raised: #27212A;
+  --plum-royal: #241E28;
 
-  /* Brushed Champagne Gold Accents */
-  --gold: #DEC38C;
-  --gold-bright: #F2E1BA;
-  --gold-antique: #B6955A;
-  --gold-soft: rgba(222, 195, 140, 0.12);
-  --gold-border: rgba(222, 195, 140, 0.30);
+  /* Muted Champagne Gold Accents */
+  --gold: #BBA888;
+  --gold-bright: #D6C7AC;
+  --gold-antique: #948367;
+  --gold-soft: rgba(187, 168, 136, 0.11);
+  --gold-border: rgba(187, 168, 136, 0.24);
 
-  /* Harmonized Accent & Semantic Tokens */
-  --amethyst: #B396E6;
-  --amethyst-soft: rgba(179, 150, 230, 0.13);
-  --verified: #6DD3B3;
-  --verified-soft: rgba(109, 211, 179, 0.12);
-  --crimson: #E87A88;
-  --crimson-soft: rgba(232, 122, 136, 0.13);
+  /* Harmonized Restrained Semantic Tokens */
+  --amethyst: #A396B2;
+  --amethyst-soft: rgba(163, 150, 178, 0.12);
+  --verified: #8EB8A3;
+  --verified-soft: rgba(142, 184, 163, 0.11);
+  --crimson: #C97D83;
+  --crimson-soft: rgba(201, 125, 131, 0.12);
 
-  /* Typography Ink Hierarchy (WCAG AA/AAA on Dark Plum) */
-  --ink: #F5F1E9;
-  --slate: #C4BACF;
-  --muted: #9588A8;
+  /* Warm Ivory & Stone Typography Hierarchy */
+  --ink: #E9E4DE;
+  --slate: #B0A7B0;
+  --muted: #847B86;
 
-  /* Hairlines & Elevations */
-  --border: #33254B;
-  --border-soft: #261B3A;
+  /* Whisper-Quiet Hairlines & Elevations */
+  --border: #2F2933;
+  --border-soft: #262129;
 
   --font-serif: 'Source Serif 4', 'Newsreader', 'STIX Two Text', Georgia, 'Times New Roman', serif;
   --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
@@ -46,8 +46,8 @@
   --radius-sm: 4px;
   --radius-md: 8px;
   --radius-lg: 10px;
-  --shadow-subtle: 0 2px 10px rgba(4, 2, 10, 0.36);
-  --shadow-card: 0 8px 28px rgba(4, 2, 10, 0.48), 0 0 0 1px rgba(222, 195, 140, 0.12);
+  --shadow-subtle: 0 2px 10px rgba(8, 5, 10, 0.32);
+  --shadow-card: 0 8px 26px rgba(8, 5, 10, 0.42), 0 0 0 1px rgba(187, 168, 136, 0.14);
   --max-width: 1180px;
 }
 
@@ -74,8 +74,8 @@ body {
 }
 
 ::selection {
-  background: rgba(222, 195, 140, 0.28);
-  color: var(--gold-bright);
+  background: rgba(187, 168, 136, 0.25);
+  color: var(--ink);
 }
 
 a {
@@ -108,11 +108,11 @@ pre,
 
 code {
   font-size: 0.87em;
-  background: rgba(222, 195, 140, 0.08);
+  background: rgba(187, 168, 136, 0.08);
   color: var(--gold-bright);
   padding: 0.12em 0.38em;
   border-radius: 3px;
-  border: 1px solid rgba(222, 195, 140, 0.20);
+  border: 1px solid rgba(187, 168, 136, 0.18);
 }
 
 sub,
@@ -166,7 +166,7 @@ sup {
   position: sticky;
   top: 0;
   z-index: 100;
-  background: rgba(15, 10, 24, 0.90);
+  background: rgba(24, 19, 25, 0.92);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   border-top: 2px solid var(--gold-antique);
@@ -209,7 +209,7 @@ sup {
   height: 100%;
   object-fit: contain;
   display: block;
-  filter: drop-shadow(0 0 12px rgba(222, 195, 140, 0.22));
+  filter: drop-shadow(0 0 10px rgba(187, 168, 136, 0.16));
 }
 
 .brand-text {
@@ -261,17 +261,17 @@ sup {
 .site-nav a.nav-external {
   font-family: var(--font-mono);
   font-size: 0.81rem;
-  color: var(--gold-bright);
-  border: 1px solid var(--gold-border);
+  color: var(--ink);
+  border: 1px solid var(--border);
   border-radius: var(--radius-sm);
   padding: 6px 12px;
-  background: rgba(222, 195, 140, 0.08);
+  background: var(--surface-card);
 }
 
 .site-nav a.nav-external:hover {
-  background: var(--gold);
+  background: var(--ink);
   color: var(--bg-deep);
-  border-color: var(--gold);
+  border-color: var(--ink);
 }
 
 .nav-toggle {
@@ -360,11 +360,10 @@ h3 {
   padding: 78px 0 74px;
   background-color: var(--bg);
   background-image:
-    radial-gradient(ellipse 68% 58% at 84% 16%, rgba(74, 42, 118, 0.42), transparent 68%),
-    radial-gradient(ellipse 50% 44% at 14% 85%, rgba(222, 195, 140, 0.07), transparent 65%),
-    linear-gradient(to right, rgba(222, 195, 140, 0.045) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(222, 195, 140, 0.045) 1px, transparent 1px);
-  background-size: 100% 100%, 100% 100%, 40px 40px, 40px 40px;
+    radial-gradient(ellipse 65% 55% at 84% 18%, rgba(47, 36, 54, 0.42), transparent 68%),
+    linear-gradient(to right, rgba(187, 168, 136, 0.032) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(187, 168, 136, 0.032) 1px, transparent 1px);
+  background-size: 100% 100%, 40px 40px, 40px 40px;
   border-bottom: 1px solid var(--border);
 }
 
@@ -380,10 +379,9 @@ h3 {
   width: 310px;
   height: 310px;
   object-fit: contain;
-  opacity: 0.095;
+  opacity: 0.075;
   pointer-events: none;
   user-select: none;
-  filter: drop-shadow(0 0 28px rgba(222, 195, 140, 0.16));
 }
 
 .hero-eyebrow {
@@ -397,8 +395,8 @@ h3 {
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--gold-bright);
-  background: rgba(27, 19, 43, 0.86);
-  border: 1px solid var(--gold-border);
+  background: var(--surface-card);
+  border: 1px solid var(--border);
   border-left: 3px solid var(--gold);
   padding: 6px 13px;
   border-radius: 3px;
@@ -478,21 +476,20 @@ h3 {
 }
 
 .btn-primary {
-  background: linear-gradient(135deg, #E8CFA0 0%, #D2B174 100%);
-  color: #140B22;
-  border-color: #E8CFA0;
-  box-shadow: 0 2px 12px rgba(222, 195, 140, 0.20);
+  background: var(--ink);
+  color: var(--bg-deep);
+  border-color: var(--ink);
+  box-shadow: 0 2px 10px rgba(8, 5, 10, 0.28);
 }
 
 .btn-primary:hover {
-  background: linear-gradient(135deg, #F4E3BF 0%, #DFC389 100%);
-  border-color: #F4E3BF;
-  color: #12091F;
-  box-shadow: 0 4px 18px rgba(222, 195, 140, 0.28);
+  background: var(--gold-bright);
+  border-color: var(--gold-bright);
+  color: var(--bg-deep);
 }
 
 .btn-secondary {
-  background: rgba(27, 19, 43, 0.85);
+  background: var(--surface-card);
   color: var(--gold-bright);
   border-color: var(--gold-border);
 }
@@ -500,7 +497,7 @@ h3 {
 .btn-secondary:hover {
   border-color: var(--gold);
   background: var(--surface-raised);
-  color: var(--gold-bright);
+  color: var(--ink);
 }
 
 .btn-ghost {
@@ -513,15 +510,15 @@ h3 {
 
 .btn-ghost:hover {
   color: var(--gold-bright);
-  background: rgba(222, 195, 140, 0.08);
+  background: rgba(187, 168, 136, 0.08);
 }
 
 /* KPI Audit Strip */
 .kpi-strip {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
-  background: rgba(24, 16, 38, 0.92);
-  border: 1px solid var(--gold-border);
+  background: var(--surface-card);
+  border: 1px solid var(--border);
   border-radius: var(--radius-md);
   box-shadow: var(--shadow-subtle);
   overflow: hidden;
@@ -571,8 +568,8 @@ h3 {
 
 .arch-figure {
   margin: 0 0 44px;
-  background: var(--surface);
-  border: 1px solid var(--gold-border);
+  background: var(--surface-card);
+  border: 1px solid var(--border);
   border-radius: var(--radius-md);
   padding: 20px 20px 14px;
   box-shadow: var(--shadow-subtle);
@@ -745,7 +742,7 @@ h3 {
 
 .pillar-tab:hover {
   color: var(--ink);
-  background: rgba(222, 195, 140, 0.05);
+  background: rgba(187, 168, 136, 0.05);
 }
 
 .pillar-tab.is-active {
@@ -894,7 +891,7 @@ h3 {
   font-size: 0.72rem;
   font-weight: 600;
   color: var(--gold);
-  background: rgba(222, 195, 140, 0.08);
+  background: rgba(187, 168, 136, 0.08);
   border: 1px solid var(--gold-border);
   border-radius: 3px;
   padding: 4px 9px;
@@ -948,16 +945,15 @@ h3 {
    ========================================================================== */
 
 .section-arche {
-  background: #160D27;
+  background: #1B161E;
   background-image:
-    radial-gradient(ellipse 62% 65% at 88% 18%, rgba(222, 195, 140, 0.11), transparent 58%),
-    radial-gradient(ellipse 55% 60% at 15% 80%, rgba(86, 46, 138, 0.34), transparent 62%),
-    linear-gradient(to right, rgba(222, 195, 140, 0.05) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(222, 195, 140, 0.05) 1px, transparent 1px);
-  background-size: 100% 100%, 100% 100%, 40px 40px, 40px 40px;
+    radial-gradient(ellipse 60% 60% at 88% 18%, rgba(187, 168, 136, 0.065), transparent 58%),
+    linear-gradient(to right, rgba(187, 168, 136, 0.032) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(187, 168, 136, 0.032) 1px, transparent 1px);
+  background-size: 100% 100%, 40px 40px, 40px 40px;
   color: var(--ink);
-  border-top: 1px solid var(--gold-border);
-  border-bottom: 1px solid var(--gold-border);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
 }
 
 .arche-heading-row {
@@ -980,7 +976,7 @@ h3 {
   width: 100%;
   height: 100%;
   object-fit: contain;
-  filter: drop-shadow(0 0 14px rgba(222, 195, 140, 0.24));
+  filter: drop-shadow(0 0 14px rgba(187, 168, 136, 0.24));
 }
 
 .arche-heading-row h2 {
@@ -995,8 +991,8 @@ h3 {
 }
 
 .arche-axiom-box {
-  background: rgba(15, 9, 26, 0.78);
-  border: 1px solid var(--gold-border);
+  background: var(--bg-deep);
+  border: 1px solid var(--border);
   border-left: 3px solid var(--gold);
   border-radius: var(--radius-md);
   padding: 22px 24px;
@@ -1034,7 +1030,7 @@ h3 {
 }
 
 .invariant-card {
-  background: rgba(27, 19, 43, 0.78);
+  background: var(--bg-deep);
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
   padding: 20px 22px;
@@ -1072,7 +1068,7 @@ h3 {
   font-family: var(--font-mono);
   font-size: 0.78rem;
   color: var(--gold-bright);
-  background: rgba(222, 195, 140, 0.09);
+  background: rgba(187, 168, 136, 0.09);
   border: 1px solid var(--gold-border);
   padding: 7px 14px;
   border-radius: var(--radius-sm);
@@ -1250,9 +1246,9 @@ h3 {
 }
 
 .filter-btn.is-active {
-  background: var(--gold);
+  background: var(--ink);
   color: var(--bg-deep);
-  border-color: var(--gold);
+  border-color: var(--ink);
 }
 
 .table-scroll {
@@ -1460,7 +1456,7 @@ h3 {
 .form-field select:focus,
 .form-field textarea:focus {
   border-color: var(--gold);
-  box-shadow: 0 0 0 3px rgba(222, 195, 140, 0.16);
+  box-shadow: 0 0 0 3px rgba(187, 168, 136, 0.16);
   outline: none;
 }
 
@@ -1582,7 +1578,7 @@ h3 {
   font-weight: 600;
   color: var(--gold-bright);
   padding: 4px 10px;
-  background: rgba(222, 195, 140, 0.08);
+  background: rgba(187, 168, 136, 0.08);
   border: 1px solid var(--gold-border);
   border-radius: 3px;
 }
@@ -1676,7 +1672,7 @@ h3 {
 
 .site-footer {
   background: var(--bg-deep);
-  border-top: 1px solid var(--gold-border);
+  border-top: 1px solid var(--border);
   color: var(--muted);
   padding: 42px 0;
   font-size: 0.85rem;
@@ -1701,7 +1697,7 @@ h3 {
   height: 40px;
   object-fit: contain;
   opacity: 0.95;
-  filter: drop-shadow(0 0 8px rgba(222, 195, 140, 0.18));
+  filter: drop-shadow(0 0 8px rgba(187, 168, 136, 0.18));
 }
 
 .footer-brand {
