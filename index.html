@@ -598,6 +598,36 @@ python3 scripts/verify_fndsa_e2e_oracle.py</code></pre>
             </div>
           </article>
         </div>
+
+        <!-- Architecture Note: Homologous Kernel & Heterogeneous Crypto-Agility -->
+        <aside class="agility-note" aria-label="Architecture Note: Homologous Verification Kernel and Heterogeneous Crypto-Agility">
+          <div class="agility-head">
+            <span class="agility-kicker">Architecture Note · Homologous Verification Kernel, Heterogeneous Crypto-Agility</span>
+            <p class="agility-lead">
+              All three Series I pillars share a single Lean 4.36.0 bare-kernel verification substrate while deliberately decoupling their underlying hardness assumptions—eliminating cryptographic monoculture risk.
+            </p>
+          </div>
+          <div class="agility-grid">
+            <div class="agility-mode">
+              <div class="agility-mode-head">
+                <span class="agility-mode-num">01 · Nominal Performance Regime</span>
+                <span class="agility-pill">Hybrid Lattice + Hash</span>
+              </div>
+              <p>
+                Combines <code>ArcheFN</code> (<code>666 B</code> FIPS 206 signatures), <code>ArcheLat</code> (high-throughput cyclotomic folding &amp; verifiable FHE), and <code>ArcheFold</code> (conjecture-free outer hash IOPP) to capture maximum bandwidth and latency efficiency.
+              </p>
+            </div>
+            <div class="agility-mode is-fallback">
+              <div class="agility-mode-head">
+                <span class="agility-mode-num is-verified">02 · Lattice-Fallback Regime</span>
+                <span class="agility-pill is-verified">Pure Hash-Only</span>
+              </div>
+              <p>
+                Because <code>ArcheFold</code> carries <strong>zero lattice or NTRU assumptions</strong>, systems facing a future lattice break can decouple lattice modules without rebuilding their formal trust base—retaining hash-based <code>ArcheFold</code> for outer proof compression while rotating identity signatures to conservative hash-based standards (<strong>NIST FIPS 205 <code>SLH-DSA</code> / <code>XMSS</code></strong>).
+              </p>
+            </div>
+          </div>
+        </aside>
       </div>
     </section>
 

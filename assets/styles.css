@@ -1135,6 +1135,103 @@ h3 {
   font-weight: 600;
 }
 
+/* Architecture Note — Homologous Kernel & Heterogeneous Crypto-Agility */
+.agility-note {
+  margin-top: 28px;
+  background: var(--bg-deep);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--gold);
+  border-radius: var(--radius-md);
+  padding: 20px 24px 22px;
+  box-shadow: var(--shadow-subtle);
+}
+
+.agility-kicker {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  color: var(--gold);
+  margin-bottom: 6px;
+}
+
+.agility-lead {
+  margin: 0 0 16px;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: var(--slate);
+  max-width: 960px;
+}
+
+.agility-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.agility-mode {
+  background: var(--surface-card);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-sm);
+  padding: 14px 16px;
+}
+
+.agility-mode.is-fallback {
+  border-color: rgba(142, 184, 163, 0.24);
+}
+
+.agility-mode-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.agility-mode-num {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--gold-bright);
+}
+
+.agility-mode-num.is-verified {
+  color: var(--verified);
+}
+
+.agility-pill {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 600;
+  padding: 2px 7px;
+  border-radius: 3px;
+  background: var(--gold-soft);
+  color: var(--gold-bright);
+  border: 1px solid var(--gold-border);
+  white-space: nowrap;
+}
+
+.agility-pill.is-verified {
+  background: var(--verified-soft);
+  color: var(--verified);
+  border-color: rgba(142, 184, 163, 0.28);
+}
+
+.agility-mode p {
+  margin: 0;
+  font-size: 0.855rem;
+  line-height: 1.6;
+  color: var(--slate);
+}
+
+.agility-mode strong {
+  color: var(--ink);
+}
+
 /* ==========================================================================
    Section 3 — Forthcoming Core Engine: Arche
    ========================================================================== */
@@ -2026,7 +2123,8 @@ h3 {
     font-weight: 600;
   }
   .tracks-grid,
-  .contact-grid {
+  .contact-grid,
+  .agility-grid {
     grid-template-columns: 1fr;
   }
   .hero-watermark {
@@ -2055,7 +2153,8 @@ h3 {
     grid-template-columns: 1fr;
   }
   .channels-card,
-  .intake-card {
+  .intake-card,
+  .agility-note {
     padding: 20px;
   }
   .kpi-note {
