@@ -703,15 +703,22 @@ h3 {
 }
 
 .horizon-motto {
-  margin: 20px 0 0;
+  margin: 20px 0 6px;
   padding-top: 16px;
   border-top: 1px solid var(--border-soft);
   text-align: center;
   font-family: var(--font-serif);
   font-style: italic;
-  font-size: 1.02rem;
+  font-size: 1.04rem;
   color: var(--gold-bright);
   letter-spacing: 0.005em;
+}
+
+.horizon-submotto {
+  margin: 0;
+  text-align: center;
+  font-size: 0.88rem;
+  color: var(--slate);
 }
 
 /* ==========================================================================
@@ -1176,30 +1183,53 @@ h3 {
   line-height: 1.62;
 }
 
+.arche-epigrams {
+  margin-top: 18px;
+  padding: 16px 20px;
+  background: rgba(20, 15, 22, 0.72);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.arche-epigrams p {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: var(--slate);
+}
+
+.arche-epigrams strong {
+  color: var(--gold-bright);
+  font-weight: 600;
+}
+
 .arche-invariants {
   display: grid;
-  gap: 16px;
+  gap: 12px;
 }
 
 .invariant-card {
   background: var(--bg-deep);
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
-  padding: 20px 22px;
+  padding: 16px 20px;
 }
 
 .invariant-num {
   font-family: var(--font-mono);
-  font-size: 0.73rem;
+  font-size: 0.71rem;
   color: var(--gold);
   letter-spacing: 0.08em;
   display: block;
-  margin-bottom: 6px;
+  margin-bottom: 5px;
 }
 
 .invariant-card h3 {
-  font-size: 1.08rem;
-  margin-bottom: 6px;
+  font-size: 1.02rem;
+  margin-bottom: 5px;
   font-family: var(--font-sans);
   font-weight: 600;
   color: var(--ink);
@@ -1207,9 +1237,9 @@ h3 {
 
 .invariant-card p {
   margin: 0;
-  font-size: 0.89rem;
+  font-size: 0.87rem;
   color: var(--slate);
-  line-height: 1.6;
+  line-height: 1.56;
 }
 
 .status-pill-dark {

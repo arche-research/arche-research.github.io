@@ -1,11 +1,13 @@
 # arche-research.org
 
-Public web presence for **Arche Research — The Axiom Collider**: forging machine-verified laws across science, critical systems, and durable institutions (Inaugural Series I: Post-Quantum Cryptography).
+Public web presence for **Arche Research — The Universal Axiom Collider**: colliding axioms and counterexamples to uncover and compile the universal laws of computation, cryptography, and complex systems (Inaugural Series I: Post-Quantum Cryptography).
+
+> *Look Up to Map the Laws. Look Down to Build the World.*
 
 - **Live Site:** [https://arche-research.org](https://arche-research.org)
 - **GitHub Organization:** [https://github.com/arche-research](https://github.com/arche-research)
-- **Public Verification Trilogy:**
-  - Pillar I — [`arche-fold`](https://github.com/arche-research/arche-fold) (`v1.1.0`, Zenodo DOI `10.5281/zenodo.25282851`)
+- **Series I — Post-Quantum Verification Trilogy:**
+  - Pillar I — [`arche-fold`](https://github.com/arche-research/arche-fold) (`v1.1.0`, Zenodo DOI `10.5281/zenodo.25309576`)
   - Pillar II — [`arche-lat`](https://github.com/arche-research/arche-lat) (`v1.0.0`, Zenodo DOI `10.5281/zenodo.25324727`)
   - Pillar III — [`arche-fn`](https://github.com/arche-research/arche-fn) (`v1.0.0`, Zenodo DOI `10.5281/zenodo.25324737`)
 
