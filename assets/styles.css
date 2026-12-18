@@ -1757,6 +1757,28 @@ h3 {
   white-space: nowrap;
 }
 
+.m-track-badge {
+  font-family: var(--font-mono);
+  font-size: 0.71rem;
+  font-weight: 600;
+  padding: 3px 8px;
+  border-radius: 3px;
+  white-space: nowrap;
+  display: inline-block;
+}
+
+.m-track-badge--open {
+  background: var(--verified-soft);
+  color: var(--verified);
+  border: 1px solid rgba(142, 184, 163, 0.28);
+}
+
+.m-track-badge--commercial {
+  background: var(--gold-soft);
+  color: var(--gold-bright);
+  border: 1px solid var(--gold-border);
+}
+
 /* ==========================================================================
    Section 5 — Frictionless Inquiry Intake
    ========================================================================== */
@@ -1839,6 +1861,70 @@ h3 {
 
 .pgp-slot strong {
   color: var(--ink);
+}
+
+.pgp-meta {
+  margin-bottom: 8px !important;
+}
+
+.pgp-fpr {
+  display: block;
+  font-size: 0.76rem;
+  line-height: 1.5;
+  padding: 8px 10px;
+  margin-bottom: 10px;
+  background: var(--bg-deep);
+  border: 1px solid var(--gold-border);
+  border-radius: var(--radius-sm);
+  color: var(--verified);
+  word-break: break-word;
+  letter-spacing: 0.02em;
+}
+
+.pgp-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.pgp-link-btn {
+  margin-bottom: 0;
+  text-decoration: none;
+}
+
+.pgp-link-btn:hover {
+  text-decoration: none;
+}
+
+.nda-toggle {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 41.5px;
+  padding: 9px 12px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  font-size: 0.88rem !important;
+  font-weight: 500 !important;
+  color: var(--ink) !important;
+  transition: border-color 0.15s ease;
+}
+
+.nda-toggle:hover {
+  border-color: var(--gold-border);
+}
+
+.nda-toggle input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  padding: 0;
+  accent-color: var(--gold-bright);
+  cursor: pointer;
+  flex-shrink: 0;
 }
 
 .form-grid {
@@ -2279,17 +2365,19 @@ h3 {
     border: none;
   }
   .milestone-table td:nth-child(1),
-  .milestone-table td:nth-child(2) {
+  .milestone-table td:nth-child(2),
+  .milestone-table td:nth-child(3) {
     display: inline-block;
     width: auto;
     margin-right: 8px;
+    margin-bottom: 4px;
     vertical-align: middle;
   }
-  .milestone-table td:nth-child(3) {
-    margin-top: 6px;
+  .milestone-table td:nth-child(4) {
+    margin-top: 4px;
     line-height: 1.55;
   }
-  .milestone-table td:nth-child(4) {
+  .milestone-table td:nth-child(5) {
     margin-top: 6px;
     font-family: var(--font-mono);
     font-size: 0.78rem;

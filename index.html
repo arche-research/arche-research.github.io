@@ -26,7 +26,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="assets/styles.css">
+  <link rel="stylesheet" href="assets/styles.css?v=20261218">
 
   <script type="application/ld+json">
   {
@@ -827,12 +827,14 @@ python3 scripts/verify_fndsa_e2e_oracle.py</code></pre>
           </article>
         </div>
 
-        <!-- Public-Goods M1-M4 Milestone Table -->
+        <!-- Engineering & Standardization Roadmap (M1-M4) -->
         <div class="milestones-box">
           <div class="milestones-bar">
-            <h3>Public-Goods Standardization Milestones (M1–M4)</h3>
-            <div class="filter-group" role="group" aria-label="Filter milestones by artifact">
+            <h3>Engineering &amp; Standardization Roadmap (M1–M4)</h3>
+            <div class="filter-group" role="group" aria-label="Filter roadmap milestones">
               <button class="filter-btn is-active" type="button" aria-pressed="true" data-milestone-filter="all">All (12)</button>
+              <button class="filter-btn" type="button" aria-pressed="false" data-milestone-filter="track:open">Open Public-Goods (6)</button>
+              <button class="filter-btn" type="button" aria-pressed="false" data-milestone-filter="track:commercial">Commercial / Partner (6)</button>
               <button class="filter-btn" type="button" aria-pressed="false" data-milestone-filter="fold">ArcheFold</button>
               <button class="filter-btn" type="button" aria-pressed="false" data-milestone-filter="lat">ArcheLat</button>
               <button class="filter-btn" type="button" aria-pressed="false" data-milestone-filter="fn">ArcheFN</button>
@@ -845,83 +847,96 @@ python3 scripts/verify_fndsa_e2e_oracle.py</code></pre>
                 <tr>
                   <th>Artifact</th>
                   <th>ID</th>
-                  <th>Open Public-Goods Deliverable</th>
-                  <th>Reference Artifact</th>
+                  <th>License / Track</th>
+                  <th>Deliverable</th>
+                  <th>Reference</th>
                 </tr>
               </thead>
               <tbody>
-                <tr data-milestone-row="fold">
+                <tr data-milestone-row="fold" data-milestone-track="open">
                   <td><span class="m-pillar-badge m-pillar-badge--fold">ArcheFold</span></td>
                   <td class="m-code">M1</td>
+                  <td><span class="m-track-badge m-track-badge--open">Open Public-Goods</span></td>
                   <td>Multi-word L-batch curve correlated agreement &amp; end-to-end <code>ArkLib</code> <code>ProtocolClaim</code> composition.</td>
                   <td><a href="https://github.com/arche-research/arche-fold#research-roadmap" target="_blank" rel="noopener noreferrer">arche-fold ↗</a></td>
                 </tr>
-                <tr data-milestone-row="fold">
+                <tr data-milestone-row="fold" data-milestone-track="open">
                   <td><span class="m-pillar-badge m-pillar-badge--fold">ArcheFold</span></td>
                   <td class="m-code">M2</td>
+                  <td><span class="m-track-badge m-track-badge--open">Open Public-Goods</span></td>
                   <td>Multi-round folding composition (antipodal radix-2 arc folding / DEEP-STIR / WHIR inner rounds) preserving F<sub>p</sub>-native Round-0 NTTs.</td>
                   <td><a href="https://github.com/arche-research/arche-fold#research-roadmap" target="_blank" rel="noopener noreferrer">arche-fold ↗</a></td>
                 </tr>
-                <tr data-milestone-row="fold">
+                <tr data-milestone-row="fold" data-milestone-track="commercial">
                   <td><span class="m-pillar-badge m-pillar-badge--fold">ArcheFold</span></td>
                   <td class="m-code">M3</td>
-                  <td>Vectorized SIMD Rust reference prover &amp; verifier (KoalaBear F<sub>p<sup>12</sup></sub> tower, 256/512 B Merkle trees) and F<sub>p<sup>6</sup></sub> → F<sub>p<sup>12</sup></sub> migration tooling.</td>
+                  <td><span class="m-track-badge m-track-badge--commercial">Commercial / Design-Partner</span></td>
+                  <td>Vectorized SIMD Rust prover &amp; verifier (KoalaBear F<sub>p<sup>12</sup></sub> tower, 256/512 B Merkle trees) and F<sub>p<sup>6</sup></sub> → F<sub>p<sup>12</sup></sub> migration suite.</td>
                   <td><a href="https://github.com/arche-research/arche-fold#research-roadmap" target="_blank" rel="noopener noreferrer">arche-fold ↗</a></td>
                 </tr>
-                <tr data-milestone-row="fold">
+                <tr data-milestone-row="fold" data-milestone-track="open">
                   <td><span class="m-pillar-badge m-pillar-badge--fold">ArcheFold</span></td>
                   <td class="m-code">M4</td>
+                  <td><span class="m-track-badge m-track-badge--open">Open Public-Goods</span></td>
                   <td>Characteristic-2 binary-tower extension (<code>ArcheSub</code> over F<sub>2<sup>64</sup></sub> degree-6 tower) clearing the <code>64.39b</code> and <code>106.24b</code> binary walls.</td>
                   <td><a href="https://github.com/arche-research/arche-fold#research-roadmap" target="_blank" rel="noopener noreferrer">arche-fold ↗</a></td>
                 </tr>
 
-                <tr data-milestone-row="lat">
+                <tr data-milestone-row="lat" data-milestone-track="commercial">
                   <td><span class="m-pillar-badge m-pillar-badge--lat">ArcheLat</span></td>
                   <td class="m-code">M1</td>
+                  <td><span class="m-track-badge m-track-badge--commercial">Commercial / Design-Partner</span></td>
                   <td>Production high-arity ZK-IVC/PCD prover (CCS/R1CS frontend, <code>L=16..64</code>) with outer PQ SNARK compression (<code>LaBRADOR</code> / <code>ArcheFold</code>).</td>
                   <td><a href="https://github.com/arche-research/arche-lat/blob/main/docs/ARCHELAT_TECHNICAL_NOTE.md" target="_blank" rel="noopener noreferrer">arche-lat ↗</a></td>
                 </tr>
-                <tr data-milestone-row="lat">
+                <tr data-milestone-row="lat" data-milestone-track="open">
                   <td><span class="m-pillar-badge m-pillar-badge--lat">ArcheLat</span></td>
                   <td class="m-code">M2</td>
+                  <td><span class="m-track-badge m-track-badge--open">Open Public-Goods</span></td>
                   <td>Lean 4 QROM Fiat–Shamir special-soundness extractor, first-principles discrete-Gaussian smoothing proof, and audited BKZ core-SVP estimator.</td>
                   <td><a href="https://github.com/arche-research/arche-lat/blob/main/docs/ARCHELAT_TECHNICAL_NOTE.md" target="_blank" rel="noopener noreferrer">arche-lat ↗</a></td>
                 </tr>
-                <tr data-milestone-row="lat">
+                <tr data-milestone-row="lat" data-milestone-track="commercial">
                   <td><span class="m-pillar-badge m-pillar-badge--lat">ArcheLat</span></td>
                   <td class="m-code">M3</td>
+                  <td><span class="m-track-badge m-track-badge--commercial">Commercial / Design-Partner</span></td>
                   <td>End-to-end verifiable FHE (BFV/BGV/TFHE key-switching &amp; relinearization noise verification) and confidential multi-asset ERC-20 circuits.</td>
                   <td><a href="https://github.com/arche-research/arche-lat/blob/main/docs/ARCHELAT_TECHNICAL_NOTE.md" target="_blank" rel="noopener noreferrer">arche-lat ↗</a></td>
                 </tr>
-                <tr data-milestone-row="lat">
+                <tr data-milestone-row="lat" data-milestone-track="commercial">
                   <td><span class="m-pillar-badge m-pillar-badge--lat">ArcheLat</span></td>
                   <td class="m-code">M4</td>
+                  <td><span class="m-track-badge m-track-badge--commercial">Commercial / Design-Partner</span></td>
                   <td>Equivalence-audited <code>AVX-512</code>/<code>NEON</code>/<code>Metal</code>/<code>CUDA</code> backends, <code>&lt;10 ms</code> <code>wasm32</code> client verifier, and <code>ArcheLat-CAVP</code> conformance suite.</td>
                   <td><a href="https://github.com/arche-research/arche-lat/blob/main/docs/ARCHELAT_TECHNICAL_NOTE.md" target="_blank" rel="noopener noreferrer">arche-lat ↗</a></td>
                 </tr>
 
-                <tr data-milestone-row="fn">
+                <tr data-milestone-row="fn" data-milestone-track="open">
                   <td><span class="m-pillar-badge m-pillar-badge--fn">ArcheFN</span></td>
                   <td class="m-code">M1</td>
+                  <td><span class="m-track-badge m-track-badge--open">Open Public-Goods</span></td>
                   <td>On-device constant-time <code>Q32.32</code> <code>NTRUSolve</code> key generation (with FN-DSA-1024 γ-filter) &amp; official NIST FIPS 206 final-draft CAVP alignment.</td>
                   <td><a href="https://github.com/arche-research/arche-fn/blob/main/docs/FIPS206_TECHNICAL_NOTE.md" target="_blank" rel="noopener noreferrer">arche-fn ↗</a></td>
                 </tr>
-                <tr data-milestone-row="fn">
+                <tr data-milestone-row="fn" data-milestone-track="commercial">
                   <td><span class="m-pillar-badge m-pillar-badge--fn">ArcheFN</span></td>
                   <td class="m-code">M2</td>
+                  <td><span class="m-track-badge m-track-badge--commercial">Commercial / Design-Partner</span></td>
                   <td>First- and higher-order Boolean/arithmetic side-channel masking for <code>BerExp</code>, <code>BaseSampler</code> &amp; <code>ffSampling</code> audited on Cortex-M4 / RISC-V.</td>
                   <td><a href="https://github.com/arche-research/arche-fn/blob/main/docs/FIPS206_TECHNICAL_NOTE.md" target="_blank" rel="noopener noreferrer">arche-fn ↗</a></td>
                 </tr>
-                <tr data-milestone-row="fn">
+                <tr data-milestone-row="fn" data-milestone-track="commercial">
                   <td><span class="m-pillar-badge m-pillar-badge--fn">ArcheFN</span></td>
                   <td class="m-code">M3</td>
+                  <td><span class="m-track-badge m-track-badge--commercial">Commercial / Design-Partner</span></td>
                   <td>Automated compiler translation validation linking <code>Rust MIR / LLVM IR / ARMv7E-M</code> machine code directly to <code>ArcheFN</code> Lean 4 definitions.</td>
                   <td><a href="https://github.com/arche-research/arche-fn/blob/main/docs/FIPS206_TECHNICAL_NOTE.md" target="_blank" rel="noopener noreferrer">arche-fn ↗</a></td>
                 </tr>
-                <tr data-milestone-row="fn">
+                <tr data-milestone-row="fn" data-milestone-track="open">
                   <td><span class="m-pillar-badge m-pillar-badge--fn">ArcheFN</span></td>
                   <td class="m-code">M4</td>
-                  <td>Production ecosystem SDK: <code>RustCrypto</code> <code>signature</code> bindings, audited C ABI <code>libarchefn</code>, TLS 1.3 / X.509 / OpenSSH, and <code>wasm32</code> enclave builds.</td>
+                  <td><span class="m-track-badge m-track-badge--open">Open Public-Goods</span></td>
+                  <td>Open ecosystem bindings: <code>RustCrypto</code> <code>signature</code> traits, audited C ABI <code>libarchefn</code>, TLS 1.3 / X.509 / OpenSSH, and <code>wasm32</code> reference builds.</td>
                   <td><a href="https://github.com/arche-research/arche-fn/blob/main/docs/FIPS206_TECHNICAL_NOTE.md" target="_blank" rel="noopener noreferrer">arche-fn ↗</a></td>
                 </tr>
               </tbody>
@@ -940,7 +955,7 @@ python3 scripts/verify_fndsa_e2e_oracle.py</code></pre>
           <span class="section-kicker">Section 05 · Direct Inquiry Intake</span>
           <h2 id="contact-heading">Initiate a Technical Discussion</h2>
           <p class="section-lead">
-            Reach our research and engineering team directly by email or compose a structured technical brief below. No sales intermediaries—inquiries route directly to the lead researcher.
+            Reach our research and engineering team directly by email or compose a structured technical brief below. No sales intermediaries—inquiries route directly to our principal cryptographers and core systems engineers.
           </p>
         </div>
 
@@ -976,9 +991,17 @@ python3 scripts/verify_fndsa_e2e_oracle.py</code></pre>
 
             <div class="pgp-slot">
               <h4>PGP Key &amp; Encrypted Disclosures</h4>
+              <p class="pgp-meta">
+                <strong>Ed25519 / Cv25519 Fingerprint</strong> (valid through 2029-12-17):
+              </p>
+              <code class="pgp-fpr">27C4 599B BEF1 3902 B329  3C96 A0A4 CAAF DE87 670B</code>
+              <div class="pgp-actions">
+                <a class="copy-mini-btn pgp-link-btn" href="pgp.asc" download="arche-research-pgp.asc">Download pgp.asc ↓</a>
+                <a class="copy-mini-btn pgp-link-btn" href="pgp.asc" target="_blank" rel="noopener noreferrer">View Key ↗</a>
+                <button class="copy-mini-btn" type="button" data-copy-text="27C4 599B BEF1 3902 B329 3C96 A0A4 CAAF DE87 670B" style="margin-bottom:0">Copy Fingerprint</button>
+              </div>
               <p>
-                <strong>PGP Fingerprint:</strong> <code>Pending publication at arche-research.org/pgp.asc</code>.<br>
-                For sensitive vulnerability disclosures or NDA-protected protocol specifications, email <a href="mailto:security@arche-research.org">security@arche-research.org</a> to request a current public encryption key and coordinated disclosure window.
+                Bound to <code>security@</code>, <code>enterprise@</code>, and <code>grants@arche-research.org</code>. Encrypt vulnerability disclosures or NDA-protected specifications using <a href="pgp.asc" target="_blank" rel="noopener noreferrer">arche-research.org/pgp.asc</a>.
               </p>
             </div>
           </aside>
@@ -994,7 +1017,7 @@ python3 scripts/verify_fndsa_e2e_oracle.py</code></pre>
               <div class="form-grid">
                 <div class="form-field">
                   <label for="inquiry-name">Name &amp; Organization</label>
-                  <input id="inquiry-name" name="nameOrg" type="text" required placeholder="e.g. Alex Chen, Protocol Security Lab" autocomplete="organization">
+                  <input id="inquiry-name" name="nameOrg" type="text" required placeholder="e.g. Alex Chen, Protocol Lab" autocomplete="organization">
                 </div>
 
                 <div class="form-field">
@@ -1002,7 +1025,7 @@ python3 scripts/verify_fndsa_e2e_oracle.py</code></pre>
                   <input id="inquiry-email" name="email" type="email" required placeholder="name@organization.org" autocomplete="email">
                 </div>
 
-                <div class="form-field">
+                <div class="form-field is-full">
                   <label for="inquiry-track">Engagement Track</label>
                   <select id="inquiry-track" name="track">
                     <option value="Logos Early Access (April 2027)">Logos Early Access (April 2027)</option>
@@ -1024,6 +1047,14 @@ python3 scripts/verify_fndsa_e2e_oracle.py</code></pre>
                   </select>
                 </div>
 
+                <div class="form-field">
+                  <label for="inquiry-nda">Confidentiality</label>
+                  <label class="nda-toggle" for="inquiry-nda">
+                    <input id="inquiry-nda" name="ndaRequired" type="checkbox">
+                    <span>Mutual NDA required</span>
+                  </label>
+                </div>
+
                 <div class="form-field is-full">
                   <label for="inquiry-scope">Brief Technical Scope</label>
                   <textarea id="inquiry-scope" name="scope" required placeholder="Describe target primitives (e.g., Folded-RS IOPP, cyclotomic folding / FHE, FN-DSA embedded target), security goals, or milestone IDs (M1–M4)."></textarea>
@@ -1032,7 +1063,7 @@ python3 scripts/verify_fndsa_e2e_oracle.py</code></pre>
 
               <div class="routing-bar">
                 <span>Routed automatically to: <strong id="routing-target">enterprise@arche-research.org</strong></span>
-                <span>Direct encrypted intake · Zero trackers</span>
+                <span>TLS-encrypted direct intake · Zero trackers</span>
               </div>
 
               <div class="form-actions">
@@ -1199,6 +1230,6 @@ python3 scripts/verify_fndsa_e2e_oracle.py</code></pre>
     </div>
   </footer>
 
-  <script src="assets/app.js" defer></script>
+  <script src="assets/app.js?v=20261218" defer></script>
 </body>
 </html>

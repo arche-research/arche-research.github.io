@@ -42,7 +42,7 @@
     });
   });
 
-  // 3. Public-Goods M1-M4 Milestone Filters
+  // 3. Engineering & Standardization Roadmap Filters (Artifact + License/Track)
   var filterButtons = document.querySelectorAll("[data-milestone-filter]");
   var milestoneRows = document.querySelectorAll("[data-milestone-row]");
   filterButtons.forEach(function (btn) {
@@ -54,8 +54,16 @@
         b.setAttribute("aria-pressed", active ? "true" : "false");
       });
       milestoneRows.forEach(function (row) {
-        var pillar = row.getAttribute("data-milestone-row");
-        var show = filter === "all" || pillar === filter;
+        var artifact = row.getAttribute("data-milestone-row");
+        var track = row.getAttribute("data-milestone-track");
+        var show = false;
+        if (filter === "all") {
+          show = true;
+        } else if (filter && filter.indexOf("track:") === 0) {
+          show = track === filter.slice(6);
+        } else {
+          show = artifact === filter;
+        }
         row.classList.toggle("is-hidden", !show);
       });
     });
@@ -106,7 +114,10 @@
     var email = (document.getElementById("inquiry-email").value || "").trim();
     var track = (document.getElementById("inquiry-track").value || "").trim();
     var timeline = (document.getElementById("inquiry-timeline").value || "").trim();
-    var scope = (document.getElementById("inquiry-scope").value || "").trim();
+    var rawScope = (document.getElementById("inquiry-scope").value || "").trim();
+    var ndaEl = document.getElementById("inquiry-nda");
+    var ndaRequired = !!(ndaEl && ndaEl.checked);
+    var scope = rawScope ? (ndaRequired ? "[Mutual NDA Required]\n" + rawScope : rawScope) : "";
     var hpEl = document.getElementById("inquiry-website");
     var website = hpEl ? (hpEl.value || "").trim() : "";
     var recipient = getTargetEmail(track);
@@ -115,7 +126,9 @@
       email: email,
       track: track,
       timeline: timeline,
+      ndaRequired: ndaRequired,
       scope: scope,
+      rawScope: rawScope,
       recipient: recipient,
       source: window.location.href || "https://arche-research.org/#contact",
       website: website
@@ -131,9 +144,10 @@
       "Work Email:         " + (data.email || "(not provided)"),
       "Engagement Track:   " + data.track,
       "Target Timeline:    " + data.timeline,
+      "Mutual NDA:         " + (data.ndaRequired ? "Required" : "Not requested"),
       "",
       "Technical Scope:",
-      data.scope || "(not provided)",
+      data.rawScope || "(not provided)",
       "",
       "-- Submitted via https://arche-research.org/#contact"
     ];
