@@ -96,10 +96,10 @@
   var formStatus = document.getElementById("form-status");
 
   function getTargetEmail(trackValue) {
-    if (trackValue === "Public-Goods Ecosystem Grants (M1-M4)") {
+    if (trackValue === "Public-Goods Grants & Academic Research") {
       return "grants@arche-research.org";
     }
-    if (trackValue === "Security Disclosure / FIPS 206 Standards") {
+    if (trackValue === "Security Disclosure & Standards (NIST / EF)") {
       return "security@arche-research.org";
     }
     return "enterprise@arche-research.org";
