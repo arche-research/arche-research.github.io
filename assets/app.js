@@ -78,6 +78,12 @@
       if (val) {
         trackSelect.value = val;
         updateRoutingTarget();
+        trackSelect.classList.remove("is-highlighted");
+        void trackSelect.offsetWidth;
+        trackSelect.classList.add("is-highlighted");
+        setTimeout(function () {
+          trackSelect.classList.remove("is-highlighted");
+        }, 1400);
       }
     });
   });

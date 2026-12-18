@@ -1970,10 +1970,25 @@ h3 {
 
 .form-field input:focus,
 .form-field select:focus,
-.form-field textarea:focus {
+.form-field textarea:focus,
+.form-field select.is-highlighted {
   border-color: var(--gold);
-  box-shadow: 0 0 0 3px rgba(187, 168, 136, 0.16);
+  box-shadow: 0 0 0 3px rgba(187, 168, 136, 0.22);
   outline: none;
+}
+
+.policy-terms {
+  margin: 10px 0 0 !important;
+  padding-top: 10px;
+  border-top: 1px solid var(--border-soft);
+  font-family: var(--font-mono);
+  font-size: 0.78rem !important;
+  color: var(--gold-bright) !important;
+  line-height: 1.55;
+}
+
+.policy-terms strong {
+  color: var(--verified);
 }
 
 .form-field textarea {
