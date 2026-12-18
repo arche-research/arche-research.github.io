@@ -2,9 +2,8 @@
 (function () {
   "use strict";
 
-  // Direct inquiry intake endpoint
-  var INQUIRY_ENDPOINT =
-    "https://script.google.com/macros/s/AKfycbyhD-YPDBYhCs6pBwVfiU_APMaika8co0DGoColMTOCBT7ZgPoqBMsQE7Bfwio2oiao/exec";
+  // First-party same-origin inquiry intake endpoint (Cloudflare Worker + D1 + Email Service)
+  var INQUIRY_ENDPOINT = "/api/inquiry";
   var INQUIRY_TIMEOUT_MS = 10000;
   var MAX_SCOPE_LENGTH = 8000;
 
@@ -162,8 +161,7 @@
       rawScope: rawScope,
       recipient: recipient,
       source: window.location.href || "https://arche-research.org/#contact",
-      hpToken: hpToken,
-      website: hpToken
+      hpToken: hpToken
     };
   }
 
@@ -258,11 +256,11 @@
 
         fetch(INQUIRY_ENDPOINT, {
           method: "POST",
-          mode: "cors",
+          mode: "same-origin",
           credentials: "omit",
           redirect: "follow",
           signal: controller ? controller.signal : undefined,
-          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          headers: { "Content-Type": "application/json; charset=utf-8" },
           body: JSON.stringify(data)
         })
           .then(function (res) {
