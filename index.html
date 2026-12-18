@@ -642,7 +642,7 @@ python3 scripts/verify_fndsa_e2e_oracle.py</code></pre>
             <div class="agility-mode">
               <div class="agility-mode-head">
                 <span class="agility-mode-num">01 · Nominal Performance Regime</span>
-                <span class="agility-pill">Lattice + Code-Based IOPP</span>
+                <span class="agility-pill">Hybrid · Lattice + Code IOPP</span>
               </div>
               <p>
                 Combines <code>ArcheFN</code> (<code>666 B</code> FIPS 206 lattice signatures), <code>ArcheLat</code> (high-throughput cyclotomic lattice folding &amp; verifiable FHE), and <code>ArcheFold</code> (information-theoretic, code-based IOPP) to capture maximum bandwidth and latency efficiency.
@@ -650,11 +650,11 @@ python3 scripts/verify_fndsa_e2e_oracle.py</code></pre>
             </div>
             <div class="agility-mode is-fallback">
               <div class="agility-mode-head">
-                <span class="agility-mode-num is-verified">02 · Lattice-Fallback Regime</span>
-                <span class="agility-pill is-verified">Lattice-Free (Code + Hash)</span>
+                <span class="agility-mode-num is-verified">02 · Minimal-Assumption Regime</span>
+                <span class="agility-pill is-verified">Code IOPP · Symmetric-Only</span>
               </div>
               <p>
-                <code>ArcheFold</code> itself is <strong>information-theoretically sound</strong>—its core proof assumes <strong>neither lattices nor hashes</strong> (symmetric hashing enters only via Merkle/Fiat–Shamir SNARK compilation). If lattices weaken, systems can decouple <code>ArcheLat</code> and <code>ArcheFN</code> while keeping the same Lean 4 trust base: pairing <code>ArcheFold</code> with hash-based signature primitives.
+                <code>ArcheFold</code> achieves purely <strong>information-theoretic core soundness</strong>—requiring <strong>zero computational hardness assumptions</strong> (neither lattices nor hashes; symmetric hashing enters only during Merkle/Fiat–Shamir SNARK compilation). For maximum cryptographic conservatism—or instant isolation if any structured algebraic assumption weakens—deployments retain the exact same Lean 4 bare-kernel trust base while pairing <code>ArcheFold</code> strictly with hash-based signature primitives.
               </p>
             </div>
           </div>
