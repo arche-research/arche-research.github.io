@@ -70,10 +70,9 @@
     });
   });
 
-  // 4. Inquiry Intake Routing, Confidentiality Guard & Safe Track Pre-Selection
+  // 4. Inquiry Intake Routing & Safe Track Pre-Selection
   var trackSelect = document.getElementById("inquiry-track");
   var ndaCheckbox = document.getElementById("inquiry-nda");
-  var safetyNotice = document.getElementById("intake-safety-notice");
   var routingDisplay = document.getElementById("routing-target");
   var inquiryForm = document.getElementById("inquiry-form");
   var submitBtn = document.getElementById("submit-inquiry-btn");
@@ -90,28 +89,14 @@
     return "enterprise@arche-research.org";
   }
 
-  function updateSafetyNotice() {
-    if (!safetyNotice) return;
-    var isSecurity =
-      trackSelect && trackSelect.value === "Security Disclosure & Standards (NIST / EF)";
-    var isNda = !!(ndaCheckbox && ndaCheckbox.checked);
-    safetyNotice.hidden = !(isSecurity || isNda);
-  }
-
   function updateRoutingTarget() {
     if (!trackSelect || !routingDisplay) return;
     routingDisplay.textContent = getTargetEmail(trackSelect.value);
-    updateSafetyNotice();
   }
 
   if (trackSelect) {
     trackSelect.addEventListener("change", updateRoutingTarget);
     updateRoutingTarget();
-  }
-
-  if (ndaCheckbox) {
-    ndaCheckbox.addEventListener("change", updateSafetyNotice);
-    updateSafetyNotice();
   }
 
   document.querySelectorAll("[data-select-track]").forEach(function (link) {
