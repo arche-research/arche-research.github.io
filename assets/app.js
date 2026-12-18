@@ -2,9 +2,11 @@
 (function () {
   "use strict";
 
-  // Live Google Apps Script Web App endpoint (CORS simple-request POST -> Google Sheets)
+  // Direct inquiry intake endpoint
   var INQUIRY_ENDPOINT =
     "https://script.google.com/macros/s/AKfycbyhD-YPDBYhCs6pBwVfiU_APMaika8co0DGoColMTOCBT7ZgPoqBMsQE7Bfwio2oiao/exec";
+  var INQUIRY_TIMEOUT_MS = 10000;
+  var MAX_SCOPE_LENGTH = 8000;
 
   // 1. Mobile Navigation Drawer
   var navToggle = document.querySelector("[data-nav-toggle]");
@@ -22,7 +24,7 @@
     });
   }
 
-  // 2. Interactive Pillar Tabs
+  // 2. Interactive Series I Tabs
   document.querySelectorAll("[data-pillar-card]").forEach(function (card) {
     var tabs = card.querySelectorAll("[data-tab-target]");
     var panels = card.querySelectorAll("[data-tab-panel]");
@@ -69,26 +71,10 @@
     });
   });
 
-  // 4. Engagement Track Pre-Selection Links
+  // 4. Inquiry Intake Routing, Confidentiality Guard & Safe Track Pre-Selection
   var trackSelect = document.getElementById("inquiry-track");
-  document.querySelectorAll("[data-select-track]").forEach(function (link) {
-    link.addEventListener("click", function () {
-      if (!trackSelect) return;
-      var val = link.getAttribute("data-select-track");
-      if (val) {
-        trackSelect.value = val;
-        updateRoutingTarget();
-        trackSelect.classList.remove("is-highlighted");
-        void trackSelect.offsetWidth;
-        trackSelect.classList.add("is-highlighted");
-        setTimeout(function () {
-          trackSelect.classList.remove("is-highlighted");
-        }, 1400);
-      }
-    });
-  });
-
-  // 5. Inquiry Intake Routing, Mailto Composition & Clipboard Copy
+  var ndaCheckbox = document.getElementById("inquiry-nda");
+  var safetyNotice = document.getElementById("intake-safety-notice");
   var routingDisplay = document.getElementById("routing-target");
   var inquiryForm = document.getElementById("inquiry-form");
   var submitBtn = document.getElementById("submit-inquiry-btn");
@@ -105,9 +91,18 @@
     return "enterprise@arche-research.org";
   }
 
+  function updateSafetyNotice() {
+    if (!safetyNotice) return;
+    var isSecurity =
+      trackSelect && trackSelect.value === "Security Disclosure & Standards (NIST / EF)";
+    var isNda = !!(ndaCheckbox && ndaCheckbox.checked);
+    safetyNotice.hidden = !(isSecurity || isNda);
+  }
+
   function updateRoutingTarget() {
     if (!trackSelect || !routingDisplay) return;
     routingDisplay.textContent = getTargetEmail(trackSelect.value);
+    updateSafetyNotice();
   }
 
   if (trackSelect) {
@@ -115,17 +110,47 @@
     updateRoutingTarget();
   }
 
+  if (ndaCheckbox) {
+    ndaCheckbox.addEventListener("change", updateSafetyNotice);
+    updateSafetyNotice();
+  }
+
+  document.querySelectorAll("[data-select-track]").forEach(function (link) {
+    link.addEventListener("click", function () {
+      if (!trackSelect) return;
+      var val = link.getAttribute("data-select-track");
+      var exists =
+        val &&
+        Array.prototype.some.call(trackSelect.options, function (opt) {
+          return opt.value === val;
+        });
+      if (exists) {
+        trackSelect.value = val;
+        updateRoutingTarget();
+        trackSelect.classList.remove("is-highlighted");
+        void trackSelect.offsetWidth;
+        trackSelect.classList.add("is-highlighted");
+        setTimeout(function () {
+          trackSelect.classList.remove("is-highlighted");
+        }, 1400);
+      }
+    });
+  });
+
+  function fieldVal(id) {
+    var el = document.getElementById(id);
+    return el ? (el.value || "").trim() : "";
+  }
+
   function collectInquiry() {
-    var nameOrg = (document.getElementById("inquiry-name").value || "").trim();
-    var email = (document.getElementById("inquiry-email").value || "").trim();
-    var track = (document.getElementById("inquiry-track").value || "").trim();
-    var timeline = (document.getElementById("inquiry-timeline").value || "").trim();
-    var rawScope = (document.getElementById("inquiry-scope").value || "").trim();
-    var ndaEl = document.getElementById("inquiry-nda");
-    var ndaRequired = !!(ndaEl && ndaEl.checked);
+    var nameOrg = fieldVal("inquiry-name");
+    var email = fieldVal("inquiry-email");
+    var track = fieldVal("inquiry-track");
+    var timeline = fieldVal("inquiry-timeline");
+    var rawScope = fieldVal("inquiry-scope");
+    var ndaRequired = !!(ndaCheckbox && ndaCheckbox.checked);
     var scope = rawScope ? (ndaRequired ? "[Mutual NDA Required]\n" + rawScope : rawScope) : "";
-    var hpEl = document.getElementById("inquiry-website");
-    var website = hpEl ? (hpEl.value || "").trim() : "";
+    var hpToken = fieldVal("inquiry-hp-token");
     var recipient = getTargetEmail(track);
     return {
       nameOrg: nameOrg,
@@ -137,7 +162,8 @@
       rawScope: rawScope,
       recipient: recipient,
       source: window.location.href || "https://arche-research.org/#contact",
-      website: website
+      hpToken: hpToken,
+      website: hpToken
     };
   }
 
@@ -174,7 +200,12 @@
       try {
         var ta = document.createElement("textarea");
         ta.value = text;
+        ta.setAttribute("readonly", "");
         ta.style.position = "fixed";
+        ta.style.top = "0";
+        ta.style.left = "0";
+        ta.style.width = "1px";
+        ta.style.height = "1px";
         ta.style.opacity = "0";
         document.body.appendChild(ta);
         ta.focus();
@@ -193,12 +224,21 @@
     inquiryForm.addEventListener("submit", function (e) {
       e.preventDefault();
       var data = collectInquiry();
-      if (!data.nameOrg || !data.email || !data.scope) {
+      if (!data.nameOrg || !data.email || !data.rawScope) {
         setStatus("Please fill in Name & Organization, Work Email, and Brief Technical Scope.", true);
         return;
       }
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email)) {
         setStatus("Please enter a valid work email address.", true);
+        return;
+      }
+      if (data.rawScope.length > MAX_SCOPE_LENGTH) {
+        setStatus(
+          "Please keep the technical brief under " +
+            MAX_SCOPE_LENGTH +
+            " characters (for longer specifications, use PGP-encrypted email).",
+          true
+        );
         return;
       }
 
@@ -209,11 +249,19 @@
         }
         setStatus("Submitting inquiry securely...", false);
 
-        // Use text/plain;charset=utf-8 so browsers send a CORS simple request (no OPTIONS preflight)
+        var controller = typeof AbortController !== "undefined" ? new AbortController() : null;
+        var timeoutId = controller
+          ? setTimeout(function () {
+              controller.abort();
+            }, INQUIRY_TIMEOUT_MS)
+          : null;
+
         fetch(INQUIRY_ENDPOINT, {
           method: "POST",
           mode: "cors",
+          credentials: "omit",
           redirect: "follow",
+          signal: controller ? controller.signal : undefined,
           headers: { "Content-Type": "text/plain;charset=utf-8" },
           body: JSON.stringify(data)
         })
@@ -239,13 +287,14 @@
           })
           .catch(function () {
             setStatus(
-              "Direct submission was blocked by network/firewall rules. Click 'Copy Structured Brief' or email " +
+              "Direct submission could not complete (network/firewall policy). Click 'Copy Structured Brief' or email " +
                 data.recipient +
                 " directly.",
               true
             );
           })
           .finally(function () {
+            if (timeoutId) clearTimeout(timeoutId);
             if (submitBtn) {
               submitBtn.disabled = false;
               submitBtn.textContent = "Submit Inquiry";
@@ -283,7 +332,7 @@
     });
   }
 
-  // 6. Generic Copy Buttons (Verification CLI, Emails, BibTeX)
+  // 5. Generic Copy Buttons (Verification CLI, Emails, Fingerprint, BibTeX)
   document.querySelectorAll("[data-copy-text]").forEach(function (btn) {
     btn.addEventListener("click", function () {
       var text = btn.getAttribute("data-copy-text") || "";
@@ -326,7 +375,7 @@
     });
   });
 
-  // 7. BibTeX Drawers
+  // 6. BibTeX Drawers
   document.querySelectorAll("[data-bibtex-toggle]").forEach(function (btn) {
     btn.addEventListener("click", function () {
       var id = btn.getAttribute("data-bibtex-toggle");

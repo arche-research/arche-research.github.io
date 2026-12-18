@@ -2012,6 +2012,28 @@ h3 {
   color: var(--slate);
 }
 
+.intake-safety-notice {
+  margin: 16px 0 0;
+  padding: 11px 14px;
+  background: rgba(187, 168, 136, 0.08);
+  border: 1px solid var(--gold-border);
+  border-left: 3px solid var(--gold);
+  border-radius: var(--radius-sm);
+  font-size: 0.81rem;
+  line-height: 1.55;
+  color: var(--slate);
+}
+
+.intake-safety-notice strong {
+  color: var(--gold-bright);
+}
+
+.intake-safety-notice a {
+  color: var(--verified);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+}
+
 .routing-bar strong {
   font-family: var(--font-mono);
   color: var(--verified);
