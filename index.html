@@ -34,7 +34,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="assets/styles.css?v=20261218e">
+  <link rel="stylesheet" href="assets/styles.css?v=20261224a">
 
   <script type="application/ld+json">
   {
@@ -83,6 +83,7 @@
       <nav id="primary-nav" class="site-nav" data-site-nav aria-label="Primary">
         <a href="#mandate">Mandate</a>
         <a href="#trilogy" title="Series I: Post-Quantum Cryptography (ArcheFold · ArcheLat · ArcheFN)">Series I</a>
+        <a href="#results" title="Interactive Benchmarks, Phase Frontiers, SOTA Comparisons & Silicon CT Assurance">Benchmarks</a>
         <a href="#arche">Arche Engine</a>
         <a href="#engage">Engage</a>
         <a href="#publications">Publications</a>
@@ -119,23 +120,23 @@
         </p>
 
         <div class="hero-actions">
-          <a class="btn btn-primary" href="#trilogy">Explore Series I: Post-Quantum Proofs</a>
-          <a class="btn btn-secondary" href="#mandate">Read the Mandate</a>
+          <a class="btn btn-primary" href="#results">Inspect Verified Benchmarks</a>
+          <a class="btn btn-secondary" href="#trilogy">Explore Series I Proofs</a>
           <a class="btn btn-ghost" href="#engage">Enterprise &amp; Grants →</a>
         </div>
 
-        <!-- Verified KPI Strip -->
-        <p class="kpi-caption">Series I · Post-Quantum Cryptography (ArcheFold · ArcheLat · ArcheFN) — Verified Footprint</p>
+        <!-- Verified KPI Strip (Symmetric 6-Card Grid: 6x1 Desktop / 3x2 Tablet / 2x3 Mobile) -->
+        <p class="kpi-caption">Series I · Post-Quantum Cryptography (ArcheFold v1.2.0 · ArcheLat v1.1.0 · ArcheFN v1.1.0) — Verified Footprint</p>
         <div class="kpi-strip" role="region" aria-label="Verified Quantitative Footprint">
           <div class="kpi-item">
             <span class="kpi-value">53,433 LOC</span>
             <span class="kpi-label">Lean 4.36.0 Proofs</span>
-            <span class="kpi-note">44 files · warning-as-error</span>
+            <span class="kpi-note">44 files · -DwarningAsError</span>
           </div>
           <div class="kpi-item">
             <span class="kpi-value verified">617 / 617</span>
             <span class="kpi-label">Audited Public Thms</span>
-            <span class="kpi-note">104 pure-Init [] · 1,706 total</span>
+            <span class="kpi-note">104 pure [] · 1,706 total</span>
           </div>
           <div class="kpi-item">
             <span class="kpi-value verified">0 / 0 / 0</span>
@@ -148,9 +149,14 @@
             <span class="kpi-note">#![forbid(unsafe_code)]</span>
           </div>
           <div class="kpi-item">
+            <span class="kpi-value verified">221-Sym ASM</span>
+            <span class="kpi-label">17/17 CT · 16-Arm Ville</span>
+            <span class="kpi-note">0 div/FP · 3/3 leaks caught</span>
+          </div>
+          <div class="kpi-item">
             <span class="kpi-value verified">114 / 114</span>
             <span class="kpi-label">Double-Blind KATs</span>
-            <span class="kpi-note">51/51 SSOT · 256-box cert</span>
+            <span class="kpi-note">51 SSOT · 256-box · 5,101 Py</span>
           </div>
         </div>
       </div>
@@ -274,16 +280,17 @@
           <span class="section-kicker">Section 02 · Series I · Inaugural Proof Artifacts</span>
           <h2 id="trilogy-heading">Series I: Machine-Verified Post-Quantum Cryptography &amp; Zero-Float Formal Verification</h2>
           <p class="section-lead">
-            A new foundation earns authority by surviving the harshest arena first. Our inaugural open-source series collides three orthogonal post-quantum frontiers against exact algebraic obstructions—yielding locally reproducible Lean 4.36.0 kernels and zero-dependency <code>#![no_std]</code> engines coupled by the <em>Northstar</em> F<sub>p<sup>12</sup></sub> bridge and pure-ℚ Rényi-2 calculus.
+            A new foundation earns authority by surviving the harshest arena first. Our inaugural open-source series collides three orthogonal post-quantum frontiers against exact algebraic obstructions—yielding locally reproducible Lean 4.36.0 kernels and zero-dependency <code>#![no_std]</code> engines coupled by the <em>Northstar</em> F<sub>p<sup>12</sup></sub> bridge, pure-ℚ Rényi-2/256/512 calculus, and 16-arm Ville constant-time verification.
           </p>
         </div>
 
         <!-- Clean Inline SVG Architecture Diagram -->
         <figure class="arch-figure">
+          <div class="arch-scroll-hint" aria-hidden="true">← Scroll diagram horizontally →</div>
           <div class="arch-svg-wrap">
             <svg class="arch-svg" viewBox="0 0 1160 412" role="img" aria-labelledby="arch-svg-title arch-svg-desc">
               <title id="arch-svg-title">Arche Post-Quantum Verification Trilogy Architecture</title>
-              <desc id="arch-svg-desc">Unified Arche zero-float Lean 4.36.0 verification discipline over foundational axioms propext, Classical.choice, and Quot.sound branching into Series I artifacts I-01 ArcheFold, I-02 ArcheLat, and I-03 ArcheFN, connected horizontally by the Northstar F_{p^12} bridge and Pure-Q Renyi-2 calculus.</desc>
+              <desc id="arch-svg-desc">Unified Arche zero-float Lean 4.36.0 verification discipline over foundational axioms propext, Classical.choice, and Quot.sound branching into Series I artifacts I-01 ArcheFold, I-02 ArcheLat, and I-03 ArcheFN, connected horizontally by the Northstar F_{p^12} bridge and Pure-Q Renyi-2/256/512 and Ville CT verification.</desc>
               <defs>
                 <marker id="arrow-gold" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
                   <path d="M 0 1 L 10 5 L 0 9 z" fill="#BBA888"/>
@@ -352,16 +359,16 @@
 
               <!-- Horizontal Bridge 1: Pillar I <-> Pillar II (center x=383) -->
               <line x1="362" y1="254" x2="404" y2="254" stroke="#8EB8A3" stroke-width="1.6" stroke-dasharray="4 3" marker-start="url(#arrow-mint)" marker-end="url(#arrow-mint)"/>
-              <rect x="288" y="352" width="190" height="44" rx="4" fill="#1F1A21" stroke="#BBA888" stroke-opacity="0.45" stroke-width="1"/>
-              <text x="383" y="370" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="11" font-weight="700" fill="#D6C7AC">Northstar F_(p^12) Bridge</text>
-              <text x="383" y="386" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="10" fill="#8EB8A3">Rabin tower · &gt;348b margin</text>
+              <rect x="276" y="352" width="214" height="44" rx="4" fill="#1F1A21" stroke="#BBA888" stroke-opacity="0.45" stroke-width="1"/>
+              <text x="383" y="370" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="10.8" font-weight="700" fill="#D6C7AC">Northstar F_(p^12) Bridge</text>
+              <text x="383" y="386" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="9.8" fill="#8EB8A3">Rabin tower · &gt;348b · 94us–7.65ms</text>
               <line x1="383" y1="352" x2="383" y2="260" stroke="#8EB8A3" stroke-opacity="0.65" stroke-width="1.1" stroke-dasharray="3 3"/>
 
               <!-- Horizontal Bridge 2: Pillar II <-> Pillar III (center x=777) -->
               <line x1="756" y1="254" x2="798" y2="254" stroke="#8EB8A3" stroke-width="1.6" stroke-dasharray="4 3" marker-start="url(#arrow-mint)" marker-end="url(#arrow-mint)"/>
-              <rect x="682" y="352" width="190" height="44" rx="4" fill="#1F1A21" stroke="#BBA888" stroke-opacity="0.45" stroke-width="1"/>
-              <text x="777" y="370" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="11" font-weight="700" fill="#D6C7AC">Pure-Q Renyi-2 Calculus</text>
-              <text x="777" y="386" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="10" fill="#8EB8A3">k=28→4/6/7 blind · 2^96 sigs</text>
+              <rect x="662" y="352" width="230" height="44" rx="4" fill="#1F1A21" stroke="#BBA888" stroke-opacity="0.45" stroke-width="1"/>
+              <text x="777" y="370" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="10.8" font-weight="700" fill="#D6C7AC">Pure-Q Renyi + 16-Arm Ville CT</text>
+              <text x="777" y="386" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="9.8" fill="#8EB8A3">R2/256/512 · 221-sym ASM · T_min=44</text>
               <line x1="777" y1="352" x2="777" y2="260" stroke="#8EB8A3" stroke-opacity="0.65" stroke-width="1.1" stroke-dasharray="3 3"/>
             </svg>
           </div>
@@ -391,7 +398,7 @@
               <div class="pillar-impact" aria-label="ArcheFold Headline Gains">
                 <div class="impact-tile">
                   <span class="impact-num is-verified">70.59b → 122.32b</span>
-                  <span class="impact-sub">ℓ-word MCA &gt;116.13b wall · r=8/9 IOP</span>
+                  <span class="impact-sub">ℓ-word MCA clears 116.13b wall</span>
                 </div>
                 <div class="impact-tile">
                   <span class="impact-num">611k → 12.4k LOC</span>
@@ -421,15 +428,15 @@
               <div class="pillar-panel" data-tab-panel="metrics">
                 <table class="mini-metrics">
                   <thead>
-                    <tr><th>EF Prize Metric (ρ=1/2)</th><th>Legacy → ArcheFold v1.2.0</th></tr>
+                    <tr><th>EF Prize Metric (ρ=1/2)</th><th>ArcheFold v1.2.0</th></tr>
                   </thead>
                   <tbody>
-                    <tr><td>Pareto / Wide / Decoupled MCA</td><td class="is-teal">70.59b → 91.96 / 100.64 / 117.14 / 122.32b</td></tr>
-                    <tr><td>ℓ-Word Curve MCA (Lean 4)</td><td class="is-teal">&lt;2<sup>-299</sup> (64) · &lt;2<sup>-284</sup> (128) · &lt;2<sup>-138</sup> (32768)</td></tr>
-                    <tr><td>R0 Dedup (AF-64, M3 Max)</td><td>86.05 KB emp / 94.11 KB wc (3.99 ms, 2,091 p)</td></tr>
-                    <tr><td>E2E Multi-Round (64b PoW)</td><td>926.26/981.69 KB Rte(i) · 3,190/4,163 KB Rte(ii)</td></tr>
-                    <tr><td>Full N<sub>tot</sub>=2<sup>21</sup> 8-Round Fold</td><td class="is-teal">84.74 ms (F<sub>p<sup>9</sup></sub>) · 114.00 ms (F<sub>p<sup>12</sup></sub>)</td></tr>
-                    <tr><td>Formal Proof Footprint</td><td>108k/611k → 941 core / 12,401 repo LOC</td></tr>
+                    <tr><td>Certified Soundness</td><td class="is-teal">91.96 / 100.64 / 117.14 / 122.32b</td></tr>
+                    <tr><td>ℓ-Word Curve MCA</td><td class="is-teal">&lt;2<sup>-299</sup> (64) · &lt;2<sup>-284</sup> (128) · &lt;2<sup>-138</sup> (32k)</td></tr>
+                    <tr><td>R0 Dedup (AF-64)</td><td>86.05 KB emp / 94.11 KB wc (3.99 ms)</td></tr>
+                    <tr><td>E2E Multi-Round (64b PoW)</td><td>926.26 KB Rte(i) · 3,190 KB Rte(ii)</td></tr>
+                    <tr><td>Full N<sub>tot</sub>=2<sup>21</sup> 8-Rd Fold</td><td class="is-teal">84.74 ms (F<sub>p<sup>9</sup></sub>) · 114.00 ms (F<sub>p<sup>12</sup></sub>)</td></tr>
+                    <tr><td>Proof Footprint</td><td>941 core / 12,401 repo (vs 611k)</td></tr>
                   </tbody>
                 </table>
               </div>
@@ -438,10 +445,11 @@
                 <button class="copy-mini-btn" type="button" data-copy-target="cli-fold">Copy Commands</button>
                 <pre id="cli-fold" class="audit-block"><code>git clone https://github.com/arche-research/arche-fold.git
 cd arche-fold
-lake build &amp;&amp; lake env lean -DwarningAsError=true \
-  Arche/AxiomAudit.lean
-cargo test --manifest-path rust/archefold-bench/Cargo.toml \
-  --offline --release -- --test-threads=1
+lake build &amp;&amp; lake env lean \
+  -DwarningAsError=true Arche/AxiomAudit.lean
+cargo test --offline --release \
+  --manifest-path rust/archefold-bench/Cargo.toml \
+  -- --test-threads=1
 python3 -B scripts/verify_pareto_ledger.py</code></pre>
                 <p class="audit-meta">
                   Pinned to <code>leanprover/lean4:v4.36.0</code> &amp; <code>ArkLib</code> <code>151fd294</code>. <code>123/123</code> audited (<code>20</code> pure <code>[]</code>, <code>22</code> <code>[propext]</code>) + <code>16/16</code> Rust suites + <code>3</code> Python verifiers.
@@ -475,7 +483,7 @@ python3 -B scripts/verify_pareto_ledger.py</code></pre>
               </div>
               <div class="pillar-impact" aria-label="ArcheLat Headline Gains">
                 <div class="impact-tile">
-                  <span class="impact-num is-verified">k = 28 → 4 / 6 / 7</span>
+                  <span class="impact-num is-verified">k = 28 → 4/6/7</span>
                   <span class="impact-sub">4.31× IVC · 2.77× PCD vs. HVZK</span>
                 </div>
                 <div class="impact-tile">
@@ -506,15 +514,15 @@ python3 -B scripts/verify_pareto_ledger.py</code></pre>
               <div class="pillar-panel" data-tab-panel="metrics">
                 <table class="mini-metrics">
                   <thead>
-                    <tr><th>Rust Benchmark (M3 Max)</th><th>Matched HVZK → ArcheLat v1.1.0</th></tr>
+                    <tr><th>M3 Max Benchmark</th><th>ArcheLat v1.1.0</th></tr>
                   </thead>
                   <tbody>
-                    <tr><td>Terminal IVC (k=4, 133.97b Q)</td><td class="is-teal">168.00→39.00 KiB (4.31×) · 55.45 ms (2.85×)</td></tr>
-                    <tr><td>Per-Round PCD (k=6, 132.49b Q)</td><td class="is-teal">288.75→104.06 KiB (2.77×) · 145.92 ms (2.11×)</td></tr>
-                    <tr><td>Conservative PCD (k=7, 128.82b Q)</td><td class="is-teal">301.88→124.69 KiB (2.42×) · 169.79 ms</td></tr>
-                    <tr><td>Symphony L=16 (k=3, 164.74b Q)</td><td class="is-teal">4.69 ms prove / 7.01 ms verify</td></tr>
-                    <tr><td>Northstar KoalaBearFp12</td><td>&gt;348b margin (94 μs–7.65 ms)</td></tr>
-                    <tr><td>ARM64 ASM / Ville CT / Probes</td><td class="is-teal">9/9 0-br · 8/8+1 Ville · 27/27 probes</td></tr>
+                    <tr><td>Terminal IVC (k=4, 134b Q)</td><td class="is-teal">39.00 KiB (4.31×) · 55.45 ms (2.85×)</td></tr>
+                    <tr><td>Per-Round PCD (k=6, 132b Q)</td><td class="is-teal">104.06 KiB (2.77×) · 145.92 ms (2.11×)</td></tr>
+                    <tr><td>Conservative PCD (k=7)</td><td class="is-teal">124.69 KiB (2.42×) · 169.79 ms</td></tr>
+                    <tr><td>Symphony L=16 (k=3)</td><td class="is-teal">4.69 ms prove / 7.01 ms verify</td></tr>
+                    <tr><td>Northstar KoalaBearFp12</td><td>&gt;348b margin · 94 μs–7.65 ms</td></tr>
+                    <tr><td>ASM / Ville CT / Probes</td><td class="is-teal">64-sym (9/9) · 8/8+1 · 27/27</td></tr>
                   </tbody>
                 </table>
               </div>
@@ -523,10 +531,11 @@ python3 -B scripts/verify_pareto_ledger.py</code></pre>
                 <button class="copy-mini-btn" type="button" data-copy-target="cli-lat">Copy Commands</button>
                 <pre id="cli-lat" class="audit-block"><code>git clone https://github.com/arche-research/arche-lat.git
 cd arche-lat
-lake build &amp;&amp; lake env lean -DwarningAsError=true \
-  ArcheLat/AxiomAudit.lean
-cargo test --manifest-path rust/arche-lat-core/Cargo.toml \
-  --offline --release -- --test-threads=1
+lake build &amp;&amp; lake env lean \
+  -DwarningAsError=true ArcheLat/AxiomAudit.lean
+cargo test --offline --release \
+  --manifest-path rust/arche-lat-core/Cargo.toml \
+  -- --test-threads=1
 python3 -B scripts/verify_ct_asm_and_ville_gate.py</code></pre>
                 <p class="audit-meta">
                   <code>155/155</code> audited (<code>21</code> pure <code>[]</code> across <code>4</code> bare-kernel modules), <code>8/8</code> Rust suites (+ <code>compact-dp</code>), <code>27/27</code> probes, <code>0</code>-B SSOT, and <code>7/7</code> 1-Hot sabotages.
@@ -591,15 +600,15 @@ python3 -B scripts/verify_ct_asm_and_ville_gate.py</code></pre>
               <div class="pillar-panel" data-tab-panel="metrics">
                 <table class="mini-metrics">
                   <thead>
-                    <tr><th>FIPS 206 Benchmark (M3 Max)</th><th>Latency / Guarantee</th></tr>
+                    <tr><th>FIPS 206 (+neon M3 Max)</th><th>Latency / Guarantee</th></tr>
                   </thead>
                   <tbody>
-                    <tr><td>FN-DSA-512 Sign / Verify</td><td class="is-teal">391.04 μs (2,557/s, 2.82×) · 13.54 μs (73.8k/s)</td></tr>
-                    <tr><td>FN-DSA-1024 Sign / Verify</td><td class="is-teal">811.40 μs · 27.18 μs</td></tr>
-                    <tr><td>Mode C1 / Mode S1 Live RAM</td><td class="is-teal">201.4 KiB (&lt;256) · 89.0 / 175.3 KiB</td></tr>
-                    <tr><td>Minimax-12 BerExp (u64)</td><td class="is-teal">7.88 ns (4.98×, &lt;2<sup>-61</sup>, 84 pts)</td></tr>
-                    <tr><td>SSOT / KATs / Seam / Tamper</td><td class="is-teal">51/51 · 114/114 · 26/26 · 48/48</td></tr>
-                    <tr><td>ASM / Zeroize / Ville CT</td><td class="is-teal">157-sym (8/8 CT) · 7/7 · sup E<sub>t</sub>≤34.91</td></tr>
+                    <tr><td>FN-DSA-512 Sign / Ver</td><td class="is-teal">391.04 μs (2.82×) · 13.54 μs (73.8k/s)</td></tr>
+                    <tr><td>FN-DSA-1024 Sign / Ver</td><td class="is-teal">792.41 μs (2.98×) · 26.60 μs (37.6k/s)</td></tr>
+                    <tr><td>Mode C1 / Mode S1 RAM</td><td class="is-teal">201.4 KiB (&lt;256) · 89.0 / 175.3 KiB</td></tr>
+                    <tr><td>Minimax-12 BerExp</td><td class="is-teal">7.88 ns (4.98×, &lt;2<sup>-61</sup>, 84 pts)</td></tr>
+                    <tr><td>SSOT / KAT / Seam / Tpr</td><td class="is-teal">51/51 · 114/114 · 26/26 · 48/48</td></tr>
+                    <tr><td>ASM / Zeroize / Ville CT</td><td class="is-teal">157-sym (8/8) · 7/7 · sup E<sub>t</sub>≤34.91</td></tr>
                   </tbody>
                 </table>
               </div>
@@ -608,11 +617,13 @@ python3 -B scripts/verify_ct_asm_and_ville_gate.py</code></pre>
                 <button class="copy-mini-btn" type="button" data-copy-target="cli-fn">Copy Commands</button>
                 <pre id="cli-fn" class="audit-block"><code>git clone https://github.com/arche-research/arche-fn.git
 cd arche-fn
-lake build &amp;&amp; lake env lean -DwarningAsError=true \
-  ArcheFN/AxiomAudit.lean
-cargo test --manifest-path rust/arche-fn-core/Cargo.toml \
-  --offline --release -- --test-threads=1
-python3 -B scripts/verify_tches_artifact_gate.py --check-lean-docs</code></pre>
+lake build &amp;&amp; lake env lean \
+  -DwarningAsError=true ArcheFN/AxiomAudit.lean
+cargo test --offline --release \
+  --manifest-path rust/arche-fn-core/Cargo.toml \
+  -- --test-threads=1
+python3 -B scripts/verify_tches_artifact_gate.py \
+  --check-lean-docs</code></pre>
                 <p class="audit-meta">
                   <code>339/339</code> audited (<code>63</code> pure <code>[]</code> + <code>61</code> choice-free), <code>45/45</code> Rust tests, <code>256</code>-box interval cert, <code>114/114</code> dual-profile+<code>ctx</code> KATs, and <code>157</code>-sym ASM gate.
                 </p>
@@ -659,6 +670,464 @@ python3 -B scripts/verify_tches_artifact_gate.py --check-lean-docs</code></pre>
             </div>
           </div>
         </aside>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SECTION 2B — VERIFIED QUANTITATIVE FRONTIER & FULL-STACK OBSERVATORY
+         ==================================================================== -->
+    <section id="results" class="section section-surface" aria-labelledby="results-heading">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">Section 02B · Verified Quantitative Frontier</span>
+          <h2 id="results-heading">Hardcore Cryptographic, Formal &amp; Silicon Results</h2>
+          <p class="section-lead">
+            Every breakthrough below is backed by locally executable Lean 4.36.0 kernel proofs (<code>0 sorry</code>, <code>0 Float</code>, <code>0 native_decide</code>), zero-dependency <code>#![no_std]</code> Rust hardware benchmarks on Apple M3 Max, automated ARM64 <code>--emit=asm</code> disassembly gates, and 16-arm <code>Q80.48</code> Ville anytime-valid timing verification.
+          </p>
+        </div>
+
+        <div class="obs-shell" data-observatory>
+          <div class="obs-tabs" role="tablist" aria-label="Verified Benchmark Views">
+            <button class="obs-tab is-active" type="button" role="tab" aria-selected="true" data-obs-target="fold">
+              <span class="obs-tab-kicker">01 · ArcheFold v1.2.0</span>
+              <span class="obs-tab-title">Phase Ceilings &amp; 49× Compression</span>
+            </button>
+            <button class="obs-tab" type="button" role="tab" aria-selected="false" data-obs-target="lat">
+              <span class="obs-tab-kicker">02 · ArcheLat v1.1.0</span>
+              <span class="obs-tab-title">Blind Folding (k=28→4/6/7)</span>
+            </button>
+            <button class="obs-tab" type="button" role="tab" aria-selected="false" data-obs-target="fn">
+              <span class="obs-tab-kicker">03 · ArcheFN v1.1.0</span>
+              <span class="obs-tab-title">FIPS 206 SRAM &amp; Refuted Cliffs</span>
+            </button>
+            <button class="obs-tab" type="button" role="tab" aria-selected="false" data-obs-target="trust">
+              <span class="obs-tab-kicker">04 · Full-Stack Assurance</span>
+              <span class="obs-tab-title">Axiom Pyramid &amp; 16-Arm Ville CT</span>
+            </button>
+          </div>
+
+          <!-- OBSERVATORY VIEW 1: ArcheFold -->
+          <div class="obs-panel is-active" data-obs-panel="fold">
+            <div class="obs-chart-card">
+              <div class="obs-chart-head">
+                <div>
+                  <h3>Uncut Folded-RS Proximity Phase Frontier vs. Three-Tier Obstruction Walls</h3>
+                  <p>Certified soundness in bits (ρ = 1/2, t = 128, ε* = 2<sup>-128</sup>) across KoalaBear F<sub>p<sup>6</sup></sub>…F<sub>p<sup>12</sup></sub> — surpassing both legacy Tier III universal impossibility walls (<code>106.24b</code> binary &amp; <code>116.13b</code> prime) inside Lean 4.36.0.</p>
+                </div>
+                <span class="obs-pill is-verified">941 LOC Core · 49× Repo Compression</span>
+              </div>
+              <div class="arch-scroll-hint" aria-hidden="true">← Scroll chart horizontally →</div>
+              <div class="obs-svg-wrap">
+                <svg class="obs-svg" viewBox="0 0 1120 385" role="img" aria-label="ArcheFold proximity phase frontier chart comparing legacy 64.39b and 70.83b ceilings against ArcheFold 91.96b to 122.32b clearing 106.24b and 116.13b walls">
+                  <rect x="0" y="0" width="1120" height="385" rx="6" fill="#140F16" stroke="#2F2933" stroke-width="1"/>
+                  <!-- Axis Gridlines: x(b) = 240 + (b - 50) * 10.2564 -->
+                  <g stroke="#262129" stroke-width="1">
+                    <line x1="240" y1="60" x2="240" y2="354"/>
+                    <line x1="342.6" y1="60" x2="342.6" y2="354"/>
+                    <line x1="445.1" y1="60" x2="445.1" y2="354"/>
+                    <line x1="547.7" y1="60" x2="547.7" y2="354"/>
+                    <line x1="650.3" y1="60" x2="650.3" y2="354"/>
+                    <line x1="752.8" y1="60" x2="752.8" y2="354"/>
+                    <line x1="855.4" y1="60" x2="855.4" y2="354"/>
+                    <line x1="957.9" y1="60" x2="957.9" y2="354"/>
+                    <line x1="1040" y1="60" x2="1040" y2="354"/>
+                  </g>
+                  <!-- Tier III Impossibility Wall Lines -->
+                  <line x1="816.8" y1="48" x2="816.8" y2="354" stroke="#C97D83" stroke-width="1.6" stroke-dasharray="5 4"/>
+                  <text x="810" y="38" text-anchor="end" font-family="ui-monospace, Menlo, monospace" font-size="10.5" font-weight="700" fill="#C97D83">Profile B Wall · 106.24b</text>
+                  <line x1="918.3" y1="48" x2="918.3" y2="354" stroke="#C97D83" stroke-width="1.6" stroke-dasharray="5 4"/>
+                  <text x="925" y="40" text-anchor="start" font-family="ui-monospace, Menlo, monospace" font-size="10" font-weight="700" fill="#C97D83">Profile A / F_p^8 · 116.13b</text>
+                  <line x1="1040" y1="48" x2="1040" y2="354" stroke="#BBA888" stroke-opacity="0.45" stroke-width="1.2" stroke-dasharray="3 3"/>
+                  <text x="1040" y="21" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="9.8" fill="#BBA888">Capacity 128b</text>
+
+                  <!-- Row 1: Binary GradedShear 64.39b -->
+                  <text x="228" y="88" text-anchor="end" font-family="ui-monospace, Menlo, monospace" font-size="11" fill="#B0A7B0">Binary GradedShear (LP)</text>
+                  <rect x="240" y="70" width="147.6" height="26" rx="3" fill="#4B3139" stroke="#C97D83" stroke-opacity="0.6" stroke-width="1"/>
+                  <text x="398" y="88" font-family="ui-monospace, Menlo, monospace" font-size="10.8" fill="#C97D83">64.39b Farkas LP cap (unsheared GS &lt; 64.00b)</text>
+
+                  <!-- Row 2: Legacy bo8 70.83b -->
+                  <text x="228" y="128" text-anchor="end" font-family="ui-monospace, Menlo, monospace" font-size="11" fill="#B0A7B0">Legacy bo8 (611k LOC)</text>
+                  <rect x="240" y="110" width="213.6" height="26" rx="3" fill="#2F2933" stroke="#847B86" stroke-width="1"/>
+                  <text x="464" y="128" font-family="ui-monospace, Menlo, monospace" font-size="10.8" fill="#B0A7B0">70.59b / 70.83b (F_p^6 Weil-6 collapse @ 74.88b)</text>
+
+                  <!-- Row 3: ArcheFold-64 91.96b -->
+                  <text x="228" y="168" text-anchor="end" font-family="ui-monospace, Menlo, monospace" font-size="11" font-weight="700" fill="#E9E4DE">ArcheFold-64 (Zone I)</text>
+                  <rect x="240" y="150" width="430.4" height="26" rx="3" fill="#BBA888"/>
+                  <text x="660" y="168" text-anchor="end" font-family="ui-monospace, Menlo, monospace" font-size="10.8" font-weight="700" fill="#140F16">91.96b · &lt;2^-299 MCA · 86.05 KB / 3.99 ms</text>
+
+                  <!-- Row 4: ArcheFold-128 100.64b -->
+                  <text x="228" y="208" text-anchor="end" font-family="ui-monospace, Menlo, monospace" font-size="11" font-weight="700" fill="#E9E4DE">ArcheFold-128 (Zone I)</text>
+                  <rect x="240" y="190" width="519.4" height="26" rx="3" fill="#D6C7AC"/>
+                  <text x="749" y="208" text-anchor="end" font-family="ui-monospace, Menlo, monospace" font-size="10.8" font-weight="700" fill="#140F16">100.64b · &lt;2^-284 MCA · 163q · H=14</text>
+
+                  <!-- Row 5: ArcheFold-256 107.62b -->
+                  <text x="228" y="248" text-anchor="end" font-family="ui-monospace, Menlo, monospace" font-size="11" font-weight="700" fill="#8EB8A3">ArcheFold-256 (Wide)</text>
+                  <rect x="240" y="230" width="591.0" height="26" rx="3" fill="#6D9B84"/>
+                  <text x="806" y="248" text-anchor="end" font-family="ui-monospace, Menlo, monospace" font-size="10.8" font-weight="700" fill="#140F16">107.62b · &lt;2^-264 MCA (Clears 106.24b Wall)</text>
+
+                  <!-- Row 6: ArcheFold-1024 / Fp9 118.17b -->
+                  <text x="228" y="288" text-anchor="end" font-family="ui-monospace, Menlo, monospace" font-size="11" font-weight="700" fill="#8EB8A3">AF-1024 / F_p^9 Cap</text>
+                  <rect x="240" y="270" width="699.2" height="26" rx="3" fill="#7FA994"/>
+                  <text x="806" y="288" text-anchor="end" font-family="ui-monospace, Menlo, monospace" font-size="10.8" font-weight="700" fill="#140F16">117.14b (AF-1024) · 118.17b (F_p^9, 36 muls)</text>
+                  <text x="949" y="288" font-family="ui-monospace, Menlo, monospace" font-size="10.5" font-weight="700" fill="#8EB8A3">&gt; 116.13b</text>
+
+                  <!-- Row 7: Decoupled 32768 122.32b -->
+                  <text x="228" y="328" text-anchor="end" font-family="ui-monospace, Menlo, monospace" font-size="11" font-weight="700" fill="#8EB8A3">Decoupled 32768 (F_p^12)</text>
+                  <rect x="240" y="310" width="741.7" height="26" rx="3" fill="#8EB8A3"/>
+                  <text x="806" y="328" text-anchor="end" font-family="ui-monospace, Menlo, monospace" font-size="10.8" font-weight="700" fill="#140F16">122.32b · &lt;2^-138 MCA · r=4/5 IOP · 941 LOC Core</text>
+                  <text x="992" y="328" font-family="ui-monospace, Menlo, monospace" font-size="10.5" font-weight="700" fill="#8EB8A3">122.32b</text>
+
+                  <!-- Bottom X-Axis Labels -->
+                  <g font-family="ui-monospace, Menlo, monospace" font-size="10.5" fill="#847B86" text-anchor="middle">
+                    <text x="240" y="372">50b</text>
+                    <text x="342.6" y="372">60b</text>
+                    <text x="445.1" y="372">70b</text>
+                    <text x="547.7" y="372">80b</text>
+                    <text x="650.3" y="372">90b</text>
+                    <text x="752.8" y="372">100b</text>
+                    <text x="855.4" y="372">110b</text>
+                    <text x="957.9" y="372">120b</text>
+                    <text x="1040" y="372">128b</text>
+                  </g>
+                </svg>
+              </div>
+            </div>
+
+            <div class="obs-highlights-grid">
+              <div class="obs-stat-card">
+                <span class="obs-stat-kicker">Bordered Single-Cramer MCA</span>
+                <strong class="obs-stat-val is-verified">49× Repo / 115× Core</strong>
+                <p>Replaces <code>611,119</code> LOC (<code>108,350</code> LOC <code>bo8</code> core) with <code>941</code> LOC core / <code>12,401</code> LOC repo (<code>123/123</code> audited, <code>20</code> pure <code>[]</code>) — zero Hensel/Puiseux detours, single-challenge <code>ℓ=65,536</code> MCA <code>&lt;2<sup>-283</sup></code>.</p>
+              </div>
+              <div class="obs-stat-card">
+                <span class="obs-stat-kicker">Full N<sub>tot</sub>=2<sup>21</sup> Hardware Speed</span>
+                <strong class="obs-stat-val">84.74 / 114.00 ms</strong>
+                <p>Single-threaded M3 Max <code>#![no_std]</code> Rust <code>r=8</code> full-scale fold over F<sub>p<sup>9</sup></sub> (<code>36</code> muls, <code>1.39×</code> faster) and F<sub>p<sup>12</sup></sub> (<code>54</code> muls); R0 <code>AF-64</code> dedup verify in <code>3.99 ms</code> (<code>86.05 KB</code>, <code>-34.7%</code> bytes, <code>-38.5%</code> perms).</p>
+              </div>
+              <div class="obs-stat-card">
+                <span class="obs-stat-kicker">Real-Adversary r=8/9 IOP + Grinding</span>
+                <strong class="obs-stat-val">q<sub>128</sub>=179 / q<sub>192</sub>=268</strong>
+                <p>Closes adaptive multi-round Route (ii) soundness with inter-round checks <code>E<sub>i</sub></code> and exact-rational Doob/Ville <code>Q<sub>FS</sub>=2<sup>64</sup></code> grinding: <code>926.26 KB</code> Route (i) / <code>3,190 KB</code> pure Route (ii) with 64-bit PoW.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- OBSERVATORY VIEW 2: ArcheLat -->
+          <div class="obs-panel" data-obs-panel="lat">
+            <div class="obs-chart-card">
+              <div class="obs-chart-head">
+                <div>
+                  <h3>Discrete-PMF Rényi-2 Blind Folding vs. Matched-Security Statistical HVZK</h3>
+                  <p>Measured single-threaded <code>#![no_std]</code> Rust on Apple M3 Max under identical two-fork <code>β<sub>SIS</sub> = 80 B<sub>2,blind</sub></code> and Chailloux–Loyer <code>0.257 β</code> Quantum Core-SVP (exact <code>m = d·n</code> scaling, <code>&lt;2<sup>-399</sup></code> discrete-product MGF).</p>
+                </div>
+                <span class="obs-pill is-verified">4.31× IVC · 2.77× / 4.67× PCD</span>
+              </div>
+              <div class="arch-scroll-hint" aria-hidden="true">← Scroll chart horizontally →</div>
+              <div class="obs-svg-wrap">
+                <svg class="obs-svg" viewBox="0 0 1120 340" role="img" aria-label="ArcheLat blind folding proof size and prover latency comparison showing 4.31x smaller IVC and 2.77x smaller PCD versus matched-security HVZK">
+                  <rect x="0" y="0" width="1120" height="340" rx="6" fill="#140F16" stroke="#2F2933" stroke-width="1"/>
+                  <!-- Center Divider -->
+                  <line x1="560" y1="20" x2="560" y2="320" stroke="#2F2933" stroke-width="1"/>
+
+                  <!-- LEFT PANEL: Proof Size (KiB), scale 0..500 -> x0=182, 0.6 px/KiB -->
+                  <text x="30" y="34" font-family="ui-monospace, Menlo, monospace" font-size="11.5" font-weight="700" fill="#D6C7AC">A. PROOF SIZE (KiB) — LOWER IS BETTER</text>
+                  <text x="30" y="54" font-family="ui-monospace, Menlo, monospace" font-size="10" fill="#847B86">Terminal IVC (133.97b Q, Q48) &amp; Per-Round PCD (T=2^20, 132.49b Q, Q60)</text>
+
+                  <!-- IVC Group -->
+                  <text x="172" y="96" text-anchor="end" font-family="ui-monospace, Menlo, monospace" font-size="10.5" fill="#B0A7B0">IVC Matched HVZK (k=28)</text>
+                  <rect x="182" y="79" width="100.8" height="24" rx="3" fill="#3B3340" stroke="#847B86" stroke-width="1"/>
+                  <text x="292" y="95" font-family="ui-monospace, Menlo, monospace" font-size="10.5" fill="#B0A7B0">168.00 KiB</text>
+
+                  <text x="172" y="130" text-anchor="end" font-family="ui-monospace, Menlo, monospace" font-size="10.5" font-weight="700" fill="#8EB8A3">ArcheLat IVC (k=4)</text>
+                  <rect x="182" y="113" width="23.4" height="24" rx="3" fill="#8EB8A3"/>
+                  <text x="215" y="129" font-family="ui-monospace, Menlo, monospace" font-size="10.8" font-weight="700" fill="#8EB8A3">39.00 KiB (4.31× smaller)</text>
+
+                  <line x1="30" y1="154" x2="536" y2="154" stroke="#262129" stroke-width="1" stroke-dasharray="3 3"/>
+
+                  <!-- PCD Group -->
+                  <text x="172" y="186" text-anchor="end" font-family="ui-monospace, Menlo, monospace" font-size="10.5" fill="#847B86">PCD Same-Rank HVZK</text>
+                  <rect x="182" y="169" width="291.4" height="24" rx="3" fill="#2A242E" stroke="#6B626E" stroke-width="1"/>
+                  <text x="466" y="185" text-anchor="end" font-family="ui-monospace, Menlo, monospace" font-size="10.5" fill="#B0A7B0">485.63 KiB (k=28)</text>
+
+                  <text x="172" y="220" text-anchor="end" font-family="ui-monospace, Menlo, monospace" font-size="10.5" fill="#B0A7B0">PCD Matched HVZK (k=28)</text>
+                  <rect x="182" y="203" width="173.3" height="24" rx="3" fill="#3B3340" stroke="#847B86" stroke-width="1"/>
+                  <text x="364" y="219" font-family="ui-monospace, Menlo, monospace" font-size="10.5" fill="#B0A7B0">288.75 KiB</text>
+
+                  <text x="172" y="254" text-anchor="end" font-family="ui-monospace, Menlo, monospace" font-size="10.5" font-weight="700" fill="#8EB8A3">ArcheLat PCD (k=6)</text>
+                  <rect x="182" y="237" width="62.4" height="24" rx="3" fill="#8EB8A3"/>
+                  <text x="254" y="253" font-family="ui-monospace, Menlo, monospace" font-size="10.8" font-weight="700" fill="#8EB8A3">104.06 KiB (2.77× / 4.67×)</text>
+
+                  <text x="172" y="288" text-anchor="end" font-family="ui-monospace, Menlo, monospace" font-size="10.5" font-weight="700" fill="#D6C7AC">ArcheLat PCD (k=7)</text>
+                  <rect x="182" y="271" width="74.8" height="24" rx="3" fill="#BBA888"/>
+                  <text x="266" y="287" font-family="ui-monospace, Menlo, monospace" font-size="10.5" font-weight="700" fill="#D6C7AC">124.69 KiB (2.42× · R2&lt;1.10)</text>
+
+                  <text x="30" y="320" font-family="ui-monospace, Menlo, monospace" font-size="9.8" fill="#C97D83">Exact failure witness: lb=27 provably breaks R2 &gt; 4 (SABOTAGE-2)</text>
+
+                  <!-- RIGHT PANEL: Prover Latency (ms), scale 0..540 -> x0=736, 0.555 px/ms -->
+                  <text x="588" y="34" font-family="ui-monospace, Menlo, monospace" font-size="11.5" font-weight="700" fill="#D6C7AC">B. PROVER LATENCY (ms, M3 MAX) — LOWER IS BETTER</text>
+                  <text x="588" y="54" font-family="ui-monospace, Menlo, monospace" font-size="10" fill="#847B86">Zero-rejection split-limb 4-fold Irwin–Hall (#![no_std], 0 alloc, 0 FP)</text>
+
+                  <!-- IVC Latency -->
+                  <text x="726" y="96" text-anchor="end" font-family="ui-monospace, Menlo, monospace" font-size="10.5" fill="#B0A7B0">IVC Matched HVZK</text>
+                  <rect x="736" y="79" width="87.8" height="24" rx="3" fill="#3B3340" stroke="#847B86" stroke-width="1"/>
+                  <text x="833" y="95" font-family="ui-monospace, Menlo, monospace" font-size="10.5" fill="#B0A7B0">158.17 ms</text>
+
+                  <text x="726" y="130" text-anchor="end" font-family="ui-monospace, Menlo, monospace" font-size="10.5" font-weight="700" fill="#8EB8A3">ArcheLat IVC (k=4)</text>
+                  <rect x="736" y="113" width="30.8" height="24" rx="3" fill="#8EB8A3"/>
+                  <text x="776" y="129" font-family="ui-monospace, Menlo, monospace" font-size="10.8" font-weight="700" fill="#8EB8A3">55.45 ms (2.85× faster)</text>
+
+                  <line x1="588" y1="154" x2="1094" y2="154" stroke="#262129" stroke-width="1" stroke-dasharray="3 3"/>
+
+                  <!-- PCD Latency -->
+                  <text x="726" y="186" text-anchor="end" font-family="ui-monospace, Menlo, monospace" font-size="10.5" fill="#847B86">PCD Same-Rank HVZK</text>
+                  <rect x="736" y="169" width="289.0" height="24" rx="3" fill="#2A242E" stroke="#6B626E" stroke-width="1"/>
+                  <text x="1018" y="185" text-anchor="end" font-family="ui-monospace, Menlo, monospace" font-size="10.5" fill="#B0A7B0">520.75 ms</text>
+
+                  <text x="726" y="220" text-anchor="end" font-family="ui-monospace, Menlo, monospace" font-size="10.5" fill="#B0A7B0">PCD Matched HVZK</text>
+                  <rect x="736" y="203" width="171.0" height="24" rx="3" fill="#3B3340" stroke="#847B86" stroke-width="1"/>
+                  <text x="916" y="219" font-family="ui-monospace, Menlo, monospace" font-size="10.5" fill="#B0A7B0">308.14 ms</text>
+
+                  <text x="726" y="254" text-anchor="end" font-family="ui-monospace, Menlo, monospace" font-size="10.5" font-weight="700" fill="#8EB8A3">ArcheLat PCD (k=6)</text>
+                  <rect x="736" y="237" width="81.0" height="24" rx="3" fill="#8EB8A3"/>
+                  <text x="826" y="253" font-family="ui-monospace, Menlo, monospace" font-size="10.8" font-weight="700" fill="#8EB8A3">145.92 ms (2.11× / 3.57×)</text>
+
+                  <text x="726" y="288" text-anchor="end" font-family="ui-monospace, Menlo, monospace" font-size="10.5" font-weight="700" fill="#D6C7AC">ArcheLat PCD (k=7)</text>
+                  <rect x="736" y="271" width="94.2" height="24" rx="3" fill="#BBA888"/>
+                  <text x="839" y="287" font-family="ui-monospace, Menlo, monospace" font-size="10.5" font-weight="700" fill="#D6C7AC">169.79 ms (128.82b Q)</text>
+
+                  <text x="588" y="320" font-family="ui-monospace, Menlo, monospace" font-size="9.8" fill="#8EB8A3">Symphony L=16 (k=3, 164.74b Q): 4.69 ms prove / 7.01 ms verify</text>
+                </svg>
+              </div>
+            </div>
+
+            <div class="obs-highlights-grid">
+              <div class="obs-stat-card">
+                <span class="obs-stat-kicker">Unconditional [LS18] Unit Primes</span>
+                <strong class="obs-stat-val is-verified">Q48 · Q50 · Q60 IsUnit</strong>
+                <p>Proves degree-8 irreducibility (<code>q ≡ 17 mod 32</code>), Schur-complement Hadamard determinant bounds, and unconditional <code>IsUnit</code> invertibility on <code>C<sub>64,47</sub></code> for Lucas-certified <code>Q48/Q50/Q60</code>.</p>
+              </div>
+              <div class="obs-stat-card">
+                <span class="obs-stat-kicker">Spectral Challenges &amp; (L+1)-Fork</span>
+                <strong class="obs-stat-val">2.72×–4.13× Tighter</strong>
+                <p><code>C<sub>64,47</sub><sup>spec</sup></code> (<code>‖c‖<sub>2,op</sub> ≤ 20</code>, <code>1.09</code> draws, <code>768 B</code> compact-dp) and <code>C<sub>128,31</sub></code> compress <em>Symphony</em> <code>k=4→3</code> with arity-independent <code>≤ 94</code> extraction slack (eliminating <code>47<sup>L-1</sup></code> blowup).</p>
+              </div>
+              <div class="obs-stat-card">
+                <span class="obs-stat-kicker">4 Pure-Init [] Bare-Kernel Modules</span>
+                <strong class="obs-stat-val">21 [] · 8/8 Verifier Gates</strong>
+                <p><code>5,107</code> LOC zero-import Lean kernels certify adaptive PCD Doob/Ville (<code>H = 6.04×10<sup>9</sup></code>), <code>i128/u128</code> Barrett safety, Gershgorin PSD, and an <code>8/8</code>-gate fail-closed verifier + inhabited <em>Northstar</em> <code>KoalaBearFp12</code> (<code>&gt;348b</code>).</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- OBSERVATORY VIEW 3: ArcheFN -->
+          <div class="obs-panel" data-obs-panel="fn">
+            <div class="obs-chart-card">
+              <div class="obs-chart-head">
+                <div>
+                  <h3>Draft NIST FIPS 206 (FN-DSA) On-Wire Compactness &amp; Three Zero-Float SRAM Tiers</h3>
+                  <p>Smallest standardized post-quantum wire footprint unlocked for FPU-less microcontrollers and HSMs — zero floating-point instructions, zero heap, <code>114/114</code> dual-profile KATs, and <code>2<sup>55</sup> → 2<sup>96</sup></code> key lifetime rescue.</p>
+                </div>
+                <span class="obs-pill is-verified">2.39×–5.05× Wire · 2.82× FPEMU</span>
+              </div>
+              <div class="arch-scroll-hint" aria-hidden="true">← Scroll chart horizontally →</div>
+              <div class="obs-svg-wrap">
+                <svg class="obs-svg" viewBox="0 0 1120 330" role="img" aria-label="ArcheFN FIPS 206 wire size comparison and zero-float signing latency across Fast, Mode C1, Mode S1, and verification">
+                  <rect x="0" y="0" width="1120" height="330" rx="6" fill="#140F16" stroke="#2F2933" stroke-width="1"/>
+                  <line x1="560" y1="20" x2="560" y2="310" stroke="#2F2933" stroke-width="1"/>
+
+                  <!-- LEFT PANEL: Wire size (PK + Sig), 0..8200 B -> x0=166, 0.0396 px/B -->
+                  <text x="30" y="34" font-family="ui-monospace, Menlo, monospace" font-size="11.5" font-weight="700" fill="#D6C7AC">A. NIST PQ ON-WIRE SIZE (PK + SIG, BYTES)</text>
+                  <text x="30" y="54" font-family="ui-monospace, Menlo, monospace" font-size="10" fill="#847B86">TLS 1.3 / X.509 / DNSSEC / Embedded Auth Bandwidth</text>
+
+                  <text x="156" y="102" text-anchor="end" font-family="ui-monospace, Menlo, monospace" font-size="10.5" fill="#847B86">SLH-DSA-128s</text>
+                  <rect x="166" y="84" width="312.4" height="26" rx="3" fill="#2A242E" stroke="#6B626E" stroke-width="1"/>
+                  <text x="470" y="101" text-anchor="end" font-family="ui-monospace, Menlo, monospace" font-size="10.5" fill="#B0A7B0">7,888 B (5.05×)</text>
+
+                  <text x="156" y="148" text-anchor="end" font-family="ui-monospace, Menlo, monospace" font-size="10.5" fill="#B0A7B0">ML-DSA-44</text>
+                  <rect x="166" y="130" width="147.8" height="26" rx="3" fill="#3B3340" stroke="#847B86" stroke-width="1"/>
+                  <text x="323" y="147" font-family="ui-monospace, Menlo, monospace" font-size="10.5" fill="#B0A7B0">3,732 B (2.39×)</text>
+
+                  <text x="156" y="194" text-anchor="end" font-family="ui-monospace, Menlo, monospace" font-size="10.5" font-weight="700" fill="#D6C7AC">ArcheFN-1024</text>
+                  <rect x="166" y="176" width="121.7" height="26" rx="3" fill="#BBA888"/>
+                  <text x="297" y="193" font-family="ui-monospace, Menlo, monospace" font-size="10.5" font-weight="700" fill="#D6C7AC">3,073 B (1,793+1,280 B)</text>
+
+                  <text x="156" y="240" text-anchor="end" font-family="ui-monospace, Menlo, monospace" font-size="10.5" font-weight="700" fill="#8EB8A3">ArcheFN-512</text>
+                  <rect x="166" y="222" width="61.9" height="26" rx="3" fill="#8EB8A3"/>
+                  <text x="237" y="239" font-family="ui-monospace, Menlo, monospace" font-size="10.8" font-weight="700" fill="#8EB8A3">1,563 B (897+666 B · Smallest)</text>
+
+                  <text x="30" y="294" font-family="ui-monospace, Menlo, monospace" font-size="9.8" fill="#8EB8A3">High-Order Renyi: R256 &lt; 2 (N512=2^74) &amp; Path-A R512 &lt; 2 (N1024=2^75)</text>
+
+                  <!-- RIGHT PANEL: Zero-Float FN-DSA-512 Latency (us), 0..1300 -> x0=742, 0.234 px/us -->
+                  <text x="588" y="34" font-family="ui-monospace, Menlo, monospace" font-size="11.5" font-weight="700" fill="#D6C7AC">B. ZERO-FLOAT FN-DSA-512 SPEED &amp; SRAM TIERS (M3 MAX)</text>
+                  <text x="588" y="54" font-family="ui-monospace, Menlo, monospace" font-size="10" fill="#847B86">0 IEEE-754 FP · 0 alloc · 0 div · 7.88 ns Minimax-12 BerExp (4.98×)</text>
+
+                  <text x="732" y="96" text-anchor="end" font-family="ui-monospace, Menlo, monospace" font-size="10.2" fill="#C97D83">Ref. FPEMU (1.00×)</text>
+                  <rect x="742" y="79" width="258.1" height="24" rx="3" fill="#4B3139" stroke="#C97D83" stroke-opacity="0.65" stroke-width="1"/>
+                  <text x="992" y="95" text-anchor="end" font-family="ui-monospace, Menlo, monospace" font-size="10.2" fill="#E9E4DE">1,102.88 μs (emulated FP)</text>
+
+                  <text x="732" y="136" text-anchor="end" font-family="ui-monospace, Menlo, monospace" font-size="10.2" fill="#A396B2">Mode S1 (89 KiB)</text>
+                  <rect x="742" y="119" width="283.8" height="24" rx="3" fill="#3C3248" stroke="#A396B2" stroke-width="1"/>
+                  <text x="1018" y="135" text-anchor="end" font-family="ui-monospace, Menlo, monospace" font-size="10.2" fill="#E9E4DE">1,212.67 μs (&lt;128 KiB Cortex-M4)</text>
+
+                  <text x="732" y="176" text-anchor="end" font-family="ui-monospace, Menlo, monospace" font-size="10.2" font-weight="700" fill="#8EB8A3">Fast Q64.64 (256K)</text>
+                  <rect x="742" y="159" width="91.5" height="24" rx="3" fill="#8EB8A3"/>
+                  <text x="843" y="175" font-family="ui-monospace, Menlo, monospace" font-size="10.5" font-weight="700" fill="#8EB8A3">391.04 μs (2.82× · 2,557/s)</text>
+
+                  <text x="732" y="216" text-anchor="end" font-family="ui-monospace, Menlo, monospace" font-size="10.2" font-weight="700" fill="#8EB8A3">Mode C1 (201 KiB)</text>
+                  <rect x="742" y="199" width="90.9" height="24" rx="3" fill="#6D9B84"/>
+                  <text x="843" y="215" font-family="ui-monospace, Menlo, monospace" font-size="10.5" font-weight="700" fill="#8EB8A3">388.42 μs (&lt;256 KiB · 2,574/s)</text>
+
+                  <text x="732" y="256" text-anchor="end" font-family="ui-monospace, Menlo, monospace" font-size="10.2" font-weight="700" fill="#D6C7AC">Verify (Dec.2047)</text>
+                  <rect x="742" y="239" width="6" height="24" rx="2" fill="#BBA888"/>
+                  <text x="758" y="255" font-family="ui-monospace, Menlo, monospace" font-size="10.5" font-weight="700" fill="#D6C7AC">13.54 μs (73,838/s · 2.02× vs on-the-fly NTT)</text>
+
+                  <text x="588" y="294" font-family="ui-monospace, Menlo, monospace" font-size="9.8" fill="#B0A7B0">FN-DSA-1024: 792.41 μs Fast (2.98×) · 781.60 μs C1 · 26.60 μs Verify</text>
+                </svg>
+              </div>
+            </div>
+
+            <div class="obs-highlights-grid">
+              <div class="obs-stat-card is-refute-card">
+                <span class="obs-stat-kicker">Machine-Refuted Cliff #1 · CVE-2026-77382</span>
+                <strong class="obs-stat-val is-crimson">R<sub>2</sub> &gt; 2<sup>39</sup> Catastrophe</strong>
+                <p>Lean 4 proves <code>Q32.32</code> signing precision collapses security catastrophically and certifies <code>Q64.64</code> + <code>Q2.62</code> Mode C1 with pure-ℚ weak-triangle E2E bit loss <code>≤ 1.90b</code> (512) / <code>≤ 3.00b</code> (1024).</p>
+              </div>
+              <div class="obs-stat-card is-refute-card">
+                <span class="obs-stat-kicker">Machine-Refuted Cliff #2 · Q32.64 Lifetime</span>
+                <strong class="obs-stat-val is-verified">2<sup>55</sup> → 2<sup>96</sup> Sigs (+41b)</strong>
+                <p>Proves unfused <code>Q32.64</code> overflows at <code>x = 12,288</code> and fails NIST's <code>2<sup>64</sup></code> key limit at <code>2<sup>55</sup></code>; <code>1/q</code>-first scaling + fused 120-bit Newton/Heron rescues lifetime past <code>2<sup>96</sup></code> signatures.</p>
+              </div>
+              <div class="obs-stat-card is-refute-card">
+                <span class="obs-stat-kicker">Machine-Refuted Cliff #3 · Shift Clamp &amp; Tail</span>
+                <strong class="obs-stat-val">7.88 ns BerExp · 256-Box</strong>
+                <p>Refutes <code>s ≥ 64 → 63</code> (<code>R<sub>2</sub> ≥ 1,024</code>) with branchless <code>BitVec</code> masks, <code>84</code>-pt Bernstein Minimax-12 <code>BerExp</code> (<code>4.98×</code>, <code>&lt;2<sup>-61</sup></code>), unconditional Lean tail <code>q<sub>tail</sub> ≤ 2/2<sup>81</sup></code>, and <code>256</code>-box interval cert.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- OBSERVATORY VIEW 4: Full-Stack Trust & Silicon CT -->
+          <div class="obs-panel" data-obs-panel="trust">
+            <div class="obs-chart-card">
+              <div class="obs-chart-head">
+                <div>
+                  <h3>Solid-vs.-Dashed Assurance Architecture &amp; 16-Arm <code>Q80.48</code> Ville CT Control Chart</h3>
+                  <p>Explicitly separates machine-checked Lean 4.36.0 kernel proofs (solid boundaries, <code>617/617</code> audited / <code>1,706</code> total) from empirical hardware &amp; oracle anchors (dashed boundaries; mechanized Rust MIR↔Lean translation scoped to Milestone M3 via <code>Aeneas</code>).</p>
+                </div>
+                <span class="obs-pill is-verified">17/17 PASS · 3/3 Sabotage Caught</span>
+              </div>
+              <div class="arch-scroll-hint" aria-hidden="true">← Scroll chart horizontally →</div>
+              <div class="obs-svg-wrap">
+                <svg class="obs-svg" viewBox="0 0 1120 355" role="img" aria-label="Full-stack Lean 4 axiom trust stratification and log-scale 16-arm Ville constant-time e-process control chart">
+                  <rect x="0" y="0" width="1120" height="355" rx="6" fill="#140F16" stroke="#2F2933" stroke-width="1"/>
+                  <line x1="530" y1="20" x2="530" y2="335" stroke="#2F2933" stroke-width="1"/>
+
+                  <!-- LEFT PANEL: 3-Layer Axiom Stratification + Dashed Empirical Seam -->
+                  <text x="26" y="34" font-family="ui-monospace, Menlo, monospace" font-size="11.2" font-weight="700" fill="#D6C7AC">A. SOLID KERNEL VS. DASHED SILICON TRUST BOUNDARY</text>
+
+                  <!-- Solid Kernel Outer Box -->
+                  <rect x="26" y="50" width="480" height="178" rx="5" fill="#1A151D" stroke="#8EB8A3" stroke-width="1.4"/>
+                  <text x="40" y="69" font-family="ui-monospace, Menlo, monospace" font-size="9.4" font-weight="700" fill="#8EB8A3">SOLID KERNEL · LEAN 4.36.0 (53,433 LOC · 0 sorry/Float/native_decide)</text>
+
+                  <!-- Tier 0 -->
+                  <rect x="40" y="80" width="452" height="40" rx="4" fill="#1F2B26" stroke="#8EB8A3" stroke-width="1.2"/>
+                  <text x="54" y="97" font-family="ui-monospace, Menlo, monospace" font-size="10.8" font-weight="700" fill="#8EB8A3">TIER 0 · PURE-INIT [] (0 IMPORTS, 0 AXIOMS)</text>
+                  <text x="478" y="97" text-anchor="end" font-family="ui-monospace, Menlo, monospace" font-size="11.5" font-weight="700" fill="#E9E4DE">104 thms</text>
+                  <text x="54" y="112" font-family="ui-monospace, Menlo, monospace" font-size="9.6" fill="#B0A7B0">8 bare-kernel modules: 20 Fold + 21 Lat + 63 FN</text>
+
+                  <!-- Tier 1 -->
+                  <rect x="40" y="128" width="452" height="40" rx="4" fill="#231E26" stroke="#BBA888" stroke-width="1.1"/>
+                  <text x="54" y="145" font-family="ui-monospace, Menlo, monospace" font-size="10.8" font-weight="700" fill="#D6C7AC">TIER 1 · CHOICE-FREE (0 Classical.choice)</text>
+                  <text x="478" y="145" text-anchor="end" font-family="ui-monospace, Menlo, monospace" font-size="11.5" font-weight="700" fill="#E9E4DE">85 thms</text>
+                  <text x="54" y="160" font-family="ui-monospace, Menlo, monospace" font-size="9.6" fill="#B0A7B0">22 [propext] Fold + 2 Lat + 61 FN (36.6% constructive FN)</text>
+
+                  <!-- Tier 2 -->
+                  <rect x="40" y="176" width="452" height="40" rx="4" fill="#1F1A21" stroke="#A396B2" stroke-width="1.1"/>
+                  <text x="54" y="193" font-family="ui-monospace, Menlo, monospace" font-size="10.8" font-weight="700" fill="#A396B2">TIER 2 · STANDARD CLASSICAL {propext, choice, Quot}</text>
+                  <text x="478" y="193" text-anchor="end" font-family="ui-monospace, Menlo, monospace" font-size="11.5" font-weight="700" fill="#E9E4DE">428 thms</text>
+                  <text x="54" y="208" font-family="ui-monospace, Menlo, monospace" font-size="9.6" fill="#B0A7B0">Total: 617/617 audited public · 1,706 total theorems</text>
+
+                  <!-- Dashed Seam -->
+                  <rect x="26" y="242" width="480" height="92" rx="5" fill="#171219" stroke="#BBA888" stroke-width="1.3" stroke-dasharray="5 4"/>
+                  <text x="40" y="262" font-family="ui-monospace, Menlo, monospace" font-size="9.3" font-weight="700" fill="#BBA888">DASHED SEAM · EMPIRICAL &amp; SILICON GATES (M3: AENEAS MIR↔LEAN)</text>
+                  <text x="40" y="283" font-family="ui-monospace, Menlo, monospace" font-size="9.4" fill="#E9E4DE">• 221 ARM64 --emit=asm syms: 17/17 0-br CT · 0 div/FP · zeroize_ct</text>
+                  <text x="40" y="301" font-family="ui-monospace, Menlo, monospace" font-size="9.4" fill="#E9E4DE">• 0-B GoldenEmit SSOT (51 FN + 1,467 B Lat) · 256/256 interval boxes</text>
+                  <text x="40" y="319" font-family="ui-monospace, Menlo, monospace" font-size="9.4" fill="#E9E4DE">• 114/114 double-blind KATs · 48/48 tamper rej. · 53+ seam/1-Hot probes</text>
+
+                  <!-- RIGHT PANEL: Log-Scale 16-Arm Q80.48 Ville CT Control Chart -->
+                  <!-- Scale: log10(E) in [0, 19] mapped to x in [710, 1072] -> 19.05 px/decade -->
+                  <!-- Alert threshold E=1,000 (log10=3) at x = 710 + 57.15 = 767.2 -->
+                  <text x="556" y="34" font-family="ui-monospace, Menlo, monospace" font-size="11.2" font-weight="700" fill="#D6C7AC">B. 16-ARM Q80.48 VILLE CT E-PROCESS (LOG₁₀ SCALE, 0 RETRIES)</text>
+                  <text x="556" y="52" font-family="ui-monospace, Menlo, monospace" font-size="9.8" fill="#847B86">Zero-import Lean supermartingale · T_min=44 · Pr_H0[∃t: E_t ≥ 1,000] ≤ 10^-3</text>
+
+                  <!-- Log Gridlines -->
+                  <g stroke="#262129" stroke-width="1">
+                    <line x1="710" y1="68" x2="710" y2="306"/>
+                    <line x1="824.3" y1="68" x2="824.3" y2="306"/>
+                    <line x1="938.6" y1="68" x2="938.6" y2="306"/>
+                    <line x1="1052.9" y1="68" x2="1052.9" y2="306"/>
+                  </g>
+                  <!-- Threshold Line E=1,000 (10^3) at x=767.2 -->
+                  <line x1="767.2" y1="64" x2="767.2" y2="306" stroke="#C97D83" stroke-width="1.6" stroke-dasharray="4 3"/>
+                  <text x="772" y="75" font-family="ui-monospace, Menlo, monospace" font-size="9.8" font-weight="700" fill="#C97D83">α=10^-3 Alert (E = 1,000)</text>
+
+                  <!-- Bar 1: ArcheLat 8/8 Neg (max 8.831 -> log10=0.946 -> w=18.0) -->
+                  <text x="700" y="112" text-anchor="end" font-family="ui-monospace, Menlo, monospace" font-size="10.2" font-weight="700" fill="#8EB8A3">ArcheLat 8/8 CT</text>
+                  <rect x="710" y="95" width="18.0" height="24" rx="3" fill="#8EB8A3"/>
+                  <text x="776" y="111" font-family="ui-monospace, Menlo, monospace" font-size="10.2" font-weight="700" fill="#8EB8A3">PASS · max 8.831 &lt;&lt; 1,000 (3× runs)</text>
+
+                  <!-- Bar 2: ArcheFN 9/9 Neg (max 34.907 -> log10=1.543 -> w=29.4) -->
+                  <text x="700" y="156" text-anchor="end" font-family="ui-monospace, Menlo, monospace" font-size="10.2" font-weight="700" fill="#8EB8A3">ArcheFN 9/9 CT</text>
+                  <rect x="710" y="139" width="29.4" height="24" rx="3" fill="#8EB8A3"/>
+                  <text x="776" y="155" font-family="ui-monospace, Menlo, monospace" font-size="10.2" font-weight="700" fill="#8EB8A3">PASS · max 34.907 &lt;&lt; 1,000 (T=20k/4k)</text>
+
+                  <line x1="556" y1="178" x2="1090" y2="178" stroke="#262129" stroke-width="1" stroke-dasharray="3 3"/>
+
+                  <!-- Bar 3: ArcheFN Pos Ctrl 2 (5% skew -> 1.28e9 -> log10=9.107 -> w=173.5) -->
+                  <text x="700" y="206" text-anchor="end" font-family="ui-monospace, Menlo, monospace" font-size="10.2" fill="#C97D83">Sabotage: 5% Skew</text>
+                  <rect x="710" y="189" width="173.5" height="24" rx="3" fill="#C97D83"/>
+                  <text x="892" y="205" font-family="ui-monospace, Menlo, monospace" font-size="10.2" font-weight="700" fill="#C97D83">CAUGHT · τ=2,038 (1.28e9)</text>
+
+                  <!-- Bar 4: ArcheFN Pos Ctrl 1 (~120 cyc -> 2.74e18 -> log10=18.438 -> w=351.2) -->
+                  <text x="700" y="246" text-anchor="end" font-family="ui-monospace, Menlo, monospace" font-size="10.2" fill="#C97D83">Sabotage: 120-Cyc</text>
+                  <rect x="710" y="229" width="351.2" height="24" rx="3" fill="#B6636B"/>
+                  <text x="1052" y="245" text-anchor="end" font-family="ui-monospace, Menlo, monospace" font-size="10.2" font-weight="700" fill="#140F16">CAUGHT · τ=44 (E_44=1,161 → 2.74e18)</text>
+
+                  <!-- Bar 5: ArcheLat Pos Ctrl (secret if -> 2.738e18 -> w=351.2) -->
+                  <text x="700" y="286" text-anchor="end" font-family="ui-monospace, Menlo, monospace" font-size="10.2" fill="#C97D83">Sabotage: Secret if</text>
+                  <rect x="710" y="269" width="351.2" height="24" rx="3" fill="#B6636B"/>
+                  <text x="1052" y="285" text-anchor="end" font-family="ui-monospace, Menlo, monospace" font-size="10.2" font-weight="700" fill="#140F16">CAUGHT · T≤512 (|t|≥415.7 → 2.74e18)</text>
+
+                  <!-- Bottom Log Axis -->
+                  <g font-family="ui-monospace, Menlo, monospace" font-size="10" fill="#847B86" text-anchor="middle">
+                    <text x="710" y="324">10^0</text>
+                    <text x="767.2" y="324" fill="#C97D83">10^3</text>
+                    <text x="824.3" y="324">10^6</text>
+                    <text x="938.6" y="324">10^12</text>
+                    <text x="1052.9" y="324">10^18</text>
+                  </g>
+                </svg>
+              </div>
+            </div>
+
+            <div class="obs-highlights-grid">
+              <div class="obs-stat-card">
+                <span class="obs-stat-kicker">Why 16-Arm Ville Beats Welch t</span>
+                <strong class="obs-stat-val is-verified">Zero Peeking Inflation</strong>
+                <p>Lean 4 proves fixed-horizon Welch <code>t</code> retry-peeking inflates Type-I error; our <code>Q80.48</code> 16-arm log-grid supermartingale maintains <code>α ≤ 10<sup>-3</sup></code> at every stopping time while catching deterministic delays in <code>44</code> pairs.</p>
+              </div>
+              <div class="obs-stat-card">
+                <span class="obs-stat-kicker">ARM64 Disassembly &amp; Secret Scrubbing</span>
+                <strong class="obs-stat-val">221 Syms · 0 div / 0 FP</strong>
+                <p>Automated <code>--release --emit=asm</code> inspection across <code>157</code> <code>ArcheFN</code> + <code>64</code> <code>ArcheLat</code> symbols certifies <code>17/17</code> branch-free CT kernels and surviving <code>black_box + SeqCst</code> <code>Drop</code> stack wipes under <code>#![forbid(unsafe_code)]</code>.</p>
+              </div>
+              <div class="obs-stat-card">
+                <span class="obs-stat-kicker">Adversarial Negative &amp; 1-Hot Testing</span>
+                <strong class="obs-stat-val">5,101 LOC Pure-ℤ/ℚ Python</strong>
+                <p><code>9</code> zero-float Python verifiers cross-check <code>0</code>-byte <code>GoldenEmit</code> SSOT parity, <code>114/114</code> double-blind KATs, <code>48/48</code> tamper rejections, <code>26+27</code> Rust seam probes, and <code>11</code> 1-Hot sabotage checks.</p>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -865,29 +1334,29 @@ python3 -B scripts/verify_tches_artifact_gate.py --check-lean-docs</code></pre>
                   <td><span class="m-pillar-badge m-pillar-badge--fold">ArcheFold</span></td>
                   <td class="m-code">M1</td>
                   <td><span class="m-track-badge m-track-badge--open">Open Public-Goods</span></td>
-                  <td>Multi-word L-batch curve correlated agreement &amp; end-to-end <code>ArkLib</code> <code>ProtocolClaim</code> composition.</td>
-                  <td><a href="https://github.com/arche-research/arche-fold#research-roadmap" target="_blank" rel="noopener noreferrer">arche-fold ↗</a></td>
-                </tr>
-                <tr data-milestone-row="fold" data-milestone-track="open">
-                  <td><span class="m-pillar-badge m-pillar-badge--fold">ArcheFold</span></td>
-                  <td class="m-code">M2</td>
-                  <td><span class="m-track-badge m-track-badge--open">Open Public-Goods</span></td>
-                  <td>Multi-round folding composition (antipodal radix-2 arc folding / DEEP-STIR / WHIR inner rounds) preserving F<sub>p</sub>-native Round-0 NTTs.</td>
-                  <td><a href="https://github.com/arche-research/arche-fold#research-roadmap" target="_blank" rel="noopener noreferrer">arche-fold ↗</a></td>
+                  <td>Zone III (<code>125.14b → 127.64b</code>) tight-list MCA via <code>O(1/ε)</code> bounds &amp; monadic <code>ArkLib</code> <code>ProtocolClaim</code> composition.</td>
+                  <td><a href="https://github.com/arche-research/arche-fold#research-roadmap-m1m4" target="_blank" rel="noopener noreferrer">arche-fold ↗</a></td>
                 </tr>
                 <tr data-milestone-row="fold" data-milestone-track="commercial">
                   <td><span class="m-pillar-badge m-pillar-badge--fold">ArcheFold</span></td>
-                  <td class="m-code">M3</td>
+                  <td class="m-code">M2</td>
                   <td><span class="m-track-badge m-track-badge--commercial">Commercial / Design-Partner</span></td>
-                  <td>Vectorized SIMD Rust prover &amp; verifier (KoalaBear F<sub>p<sup>12</sup></sub> tower, 256/512 B Merkle trees) and F<sub>p<sup>6</sup></sub> → F<sub>p<sup>12</sup></sub> migration suite.</td>
-                  <td><a href="https://github.com/arche-research/arche-fold#research-roadmap" target="_blank" rel="noopener noreferrer">arche-fold ↗</a></td>
+                  <td>Vectorized <code>AVX-512</code> / <code>NEON</code> SIMD Rust prover &amp; verifier for KoalaBear F<sub>p<sup>9</sup></sub>/F<sub>p<sup>12</sup></sub> towers, deduplicated Poseidon2 Merkle trees, and F<sub>p<sup>6</sup></sub> → F<sub>p<sup>12</sup></sub> migrations.</td>
+                  <td><a href="https://github.com/arche-research/arche-fold#research-roadmap-m1m4" target="_blank" rel="noopener noreferrer">arche-fold ↗</a></td>
+                </tr>
+                <tr data-milestone-row="fold" data-milestone-track="open">
+                  <td><span class="m-pillar-badge m-pillar-badge--fold">ArcheFold</span></td>
+                  <td class="m-code">M3</td>
+                  <td><span class="m-track-badge m-track-badge--open">Open Public-Goods</span></td>
+                  <td>Mechanized Rust-to-Lean functional translation (<code>Aeneas</code>) closing the empirical correspondence seam on <code>rust/archefold-bench</code>.</td>
+                  <td><a href="https://github.com/arche-research/arche-fold#research-roadmap-m1m4" target="_blank" rel="noopener noreferrer">arche-fold ↗</a></td>
                 </tr>
                 <tr data-milestone-row="fold" data-milestone-track="open">
                   <td><span class="m-pillar-badge m-pillar-badge--fold">ArcheFold</span></td>
                   <td class="m-code">M4</td>
                   <td><span class="m-track-badge m-track-badge--open">Open Public-Goods</span></td>
-                  <td>Characteristic-2 binary-tower extension (<code>ArcheSub</code> over F<sub>2<sup>64</sup></sub> degree-6 tower) clearing the <code>64.39b</code> and <code>106.24b</code> binary walls.</td>
-                  <td><a href="https://github.com/arche-research/arche-fold#research-roadmap" target="_blank" rel="noopener noreferrer">arche-fold ↗</a></td>
+                  <td>Characteristic-2 binary-tower extension (<code>F<sub>2<sup>384</sup></sub></code> degree-6 tower) porting bordered single-Cramer <code>ℓ</code>-word MCA past the <code>64.39b</code> and <code>106.24b</code> binary walls.</td>
+                  <td><a href="https://github.com/arche-research/arche-fold#research-roadmap-m1m4" target="_blank" rel="noopener noreferrer">arche-fold ↗</a></td>
                 </tr>
 
                 <tr data-milestone-row="lat" data-milestone-track="commercial">
@@ -930,14 +1399,14 @@ python3 -B scripts/verify_tches_artifact_gate.py --check-lean-docs</code></pre>
                   <td><span class="m-pillar-badge m-pillar-badge--fn">ArcheFN</span></td>
                   <td class="m-code">M2</td>
                   <td><span class="m-track-badge m-track-badge--commercial">Commercial / Design-Partner</span></td>
-                  <td>First- and higher-order Boolean/arithmetic side-channel masking for <code>BerExp</code>, <code>BaseSampler</code> &amp; <code>ffSampling</code> audited on Cortex-M4 / RISC-V.</td>
+                  <td>Physical 32-bit Cortex-M4 / RISC-V board cycle counts plus first- and higher-order Boolean/arithmetic masking &amp; power/EM TVLA audits.</td>
                   <td><a href="https://github.com/arche-research/arche-fn/blob/main/docs/FIPS206_TECHNICAL_NOTE.md" target="_blank" rel="noopener noreferrer">arche-fn ↗</a></td>
                 </tr>
                 <tr data-milestone-row="fn" data-milestone-track="commercial">
                   <td><span class="m-pillar-badge m-pillar-badge--fn">ArcheFN</span></td>
                   <td class="m-code">M3</td>
                   <td><span class="m-track-badge m-track-badge--commercial">Commercial / Design-Partner</span></td>
-                  <td>Automated compiler translation validation linking <code>Rust MIR / LLVM IR / ARMv7E-M</code> machine code directly to <code>ArcheFN</code> Lean 4 definitions.</td>
+                  <td>Automated <code>Charon</code>/<code>Aeneas</code> MIR-to-Lean translation validation paired with <code>ct-verif</code> / <code>BINSEC/REL</code> constant-time equivalence.</td>
                   <td><a href="https://github.com/arche-research/arche-fn/blob/main/docs/FIPS206_TECHNICAL_NOTE.md" target="_blank" rel="noopener noreferrer">arche-fn ↗</a></td>
                 </tr>
                 <tr data-milestone-row="fn" data-milestone-track="open">
@@ -1182,9 +1651,9 @@ python3 -B scripts/verify_tches_artifact_gate.py --check-lean-docs</code></pre>
                   <label for="inquiry-timeline">Target Timeline</label>
                   <select id="inquiry-timeline" name="timeline">
                     <option value="Immediate (0-30 days)">Immediate (0–30 days)</option>
-                    <option value="Current Quarter (1-3 months)" selected>Current Quarter (1–3 months)</option>
-                    <option value="Upcoming Roadmap (3-6 months)">Upcoming Roadmap (3–6 months)</option>
-                    <option value="Exploratory / Grant Cycle">Exploratory / Grant Cycle</option>
+                    <option value="Current Quarter (1-3 months)" selected>Current Quarter (1–3 mo)</option>
+                    <option value="Upcoming Roadmap (3-6 months)">Upcoming (3–6 mo)</option>
+                    <option value="Exploratory / Grant Cycle">Exploratory / Grant</option>
                   </select>
                 </div>
 
@@ -1239,6 +1708,6 @@ python3 -B scripts/verify_tches_artifact_gate.py --check-lean-docs</code></pre>
     </div>
   </footer>
 
-  <script src="assets/app.js?v=20261218f" defer></script>
+  <script src="assets/app.js?v=20261224a" defer></script>
 </body>
 </html>

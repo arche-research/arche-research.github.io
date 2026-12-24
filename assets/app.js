@@ -43,6 +43,67 @@
     });
   });
 
+  // 2B. Frontier Observatory Interactive Tabs (+ Keyboard Arrow Support)
+  document.querySelectorAll("[data-observatory]").forEach(function (shell) {
+    var tabs = Array.prototype.slice.call(shell.querySelectorAll("[data-obs-target]"));
+    var panels = Array.prototype.slice.call(shell.querySelectorAll("[data-obs-panel]"));
+
+    function activateTab(tab) {
+      var target = tab.getAttribute("data-obs-target");
+      tabs.forEach(function (t) {
+        var active = t === tab;
+        t.classList.toggle("is-active", active);
+        t.setAttribute("aria-selected", active ? "true" : "false");
+      });
+      panels.forEach(function (p) {
+        var active = p.getAttribute("data-obs-panel") === target;
+        p.classList.toggle("is-active", active);
+      });
+    }
+
+    tabs.forEach(function (tab, idx) {
+      tab.addEventListener("click", function () {
+        activateTab(tab);
+      });
+      tab.addEventListener("keydown", function (e) {
+        if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+          e.preventDefault();
+          var nextIdx = e.key === "ArrowRight" ? (idx + 1) % tabs.length : (idx - 1 + tabs.length) % tabs.length;
+          activateTab(tabs[nextIdx]);
+          tabs[nextIdx].focus();
+        }
+      });
+    });
+  });
+
+  // 2C. Active Navigation Scroll-Spy
+  if (typeof IntersectionObserver !== "undefined" && siteNav) {
+    var navLinks = Array.prototype.slice.call(siteNav.querySelectorAll('a[href^="#"]'));
+    var sectionMap = [];
+    navLinks.forEach(function (link) {
+      var id = (link.getAttribute("href") || "").slice(1);
+      var sec = id ? document.getElementById(id) : null;
+      if (sec) sectionMap.push({ link: link, sec: sec });
+    });
+
+    if (sectionMap.length > 0) {
+      var observer = new IntersectionObserver(
+        function (entries) {
+          entries.forEach(function (entry) {
+            if (!entry.isIntersecting) return;
+            sectionMap.forEach(function (item) {
+              item.link.classList.toggle("is-active", item.sec === entry.target);
+            });
+          });
+        },
+        { rootMargin: "-22% 0px -62% 0px", threshold: 0.01 }
+      );
+      sectionMap.forEach(function (item) {
+        observer.observe(item.sec);
+      });
+    }
+  }
+
   // 3. Engineering & Standardization Roadmap Filters (Artifact + License/Track)
   var filterButtons = document.querySelectorAll("[data-milestone-filter]");
   var milestoneRows = document.querySelectorAll("[data-milestone-row]");
