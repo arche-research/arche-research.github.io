@@ -21,13 +21,13 @@
   <line x1="116" y1="368" x2="1084" y2="368" stroke="#2F2933" stroke-width="1.2"/>
 
   <g font-family="ui-monospace, Menlo, monospace">
-    <text x="116" y="420" font-size="24" font-weight="700" fill="#E9E4DE">53,433 LOC</text>
+    <text x="116" y="420" font-size="24" font-weight="700" fill="#E9E4DE">53,930 LOC</text>
     <text x="116" y="446" font-size="15" fill="#A89FA8">Lean 4.36.0 Proofs</text>
 
     <text x="360" y="420" font-size="24" font-weight="700" fill="#BBA888">617 / 617</text>
     <text x="360" y="446" font-size="15" fill="#A89FA8">Audited Public (104 [])</text>
 
-    <text x="612" y="420" font-size="24" font-weight="700" fill="#E9E4DE">24,759 LOC</text>
+    <text x="612" y="420" font-size="24" font-weight="700" fill="#E9E4DE">25,821 LOC</text>
     <text x="612" y="446" font-size="15" fill="#A89FA8">#![no_std] Rust Cores</text>
 
     <text x="868" y="420" font-size="24" font-weight="700" fill="#8DB8A2">114 / 114 KATs</text>
