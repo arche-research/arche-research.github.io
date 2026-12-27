@@ -21,18 +21,18 @@
   <line x1="116" y1="368" x2="1084" y2="368" stroke="#2F2933" stroke-width="1.2"/>
 
   <g font-family="ui-monospace, Menlo, monospace">
-    <text x="116" y="420" font-size="24" font-weight="700" fill="#E9E4DE">53,930 LOC</text>
+    <text x="116" y="420" font-size="24" font-weight="700" fill="#E9E4DE">57,659 LOC</text>
     <text x="116" y="446" font-size="15" fill="#A89FA8">Lean 4.36.0 Proofs</text>
 
-    <text x="360" y="420" font-size="24" font-weight="700" fill="#BBA888">617 / 617</text>
-    <text x="360" y="446" font-size="15" fill="#A89FA8">Audited Public (104 [])</text>
+    <text x="360" y="420" font-size="24" font-weight="700" fill="#BBA888">643 / 643</text>
+    <text x="360" y="446" font-size="15" fill="#A89FA8">Audited Public (112 [])</text>
 
-    <text x="612" y="420" font-size="24" font-weight="700" fill="#E9E4DE">25,821 LOC</text>
+    <text x="612" y="420" font-size="24" font-weight="700" fill="#E9E4DE">26,903 LOC</text>
     <text x="612" y="446" font-size="15" fill="#A89FA8">#![no_std] Rust Cores</text>
 
     <text x="868" y="420" font-size="24" font-weight="700" fill="#8DB8A2">114 / 114 KATs</text>
     <text x="868" y="446" font-size="15" fill="#A89FA8">Double-Blind FIPS 206</text>
   </g>
 
-  <text x="116" y="522" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="17.5" fill="#A89FA8">ArcheFold (v1.2.0) · ArcheLat (v1.1.0) · ArcheFN (v1.1.0) · 0 sorry · 0 Float · 0 native_decide</text>
+  <text x="116" y="522" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="17.5" fill="#A89FA8">ArcheFold (v1.3.0) · ArcheLat (v1.2.0) · ArcheFN (v1.2.0) · 0 sorry · 0 Float · 0 native_decide</text>
 </svg>
