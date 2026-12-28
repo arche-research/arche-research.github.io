@@ -345,7 +345,7 @@
               <text x="428" y="244" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12.5" font-weight="600" fill="#BBA888">Cyclotomic R_q &amp; Verifiable FHE</text>
               <line x1="428" y1="256" x2="732" y2="256" stroke="#2F2933" stroke-width="1"/>
               <text x="428" y="276" font-family="ui-monospace, Menlo, monospace" font-size="10.6" fill="#E9E4DE">21,275 LOC Lean 4 · 165/165 (28 [])</text>
-              <text x="428" y="296" font-family="ui-monospace, Menlo, monospace" font-size="10.6" fill="#8EB8A3">k=4/6/7 · 39/104/125 KiB · 3-Way HVZK</text>
+              <text x="428" y="296" font-family="ui-monospace, Menlo, monospace" font-size="10.6" fill="#8EB8A3">k=4/6/7 · 39/104/125 KiB · 3-Way Blinding</text>
               <text x="428" y="316" font-family="ui-monospace, Menlo, monospace" font-size="10.4" fill="#B0A7B0">9,287 LOC Rust · Q48/50/60 IsUnit</text>
 
               <!-- Pillar III Box (x=804..1144, w=340) -->
@@ -505,10 +505,10 @@ python3 -B scripts/verify_pareto_ledger.py</code></pre>
             <div class="pillar-body">
               <div class="pillar-panel is-active" data-tab-panel="overview">
                 <p class="pillar-summary">
-                  End-to-end Lean 4.36.0 formalization (<code>4</code> bare-kernel <code>[]</code> modules, <code>6,423</code> LOC) &amp; constant-time <code>#![no_std]</code> Rust engine with challenge-bound Gate 8, <code>[]</code>-axiom adaptive stopped-tree Rényi-2 transfer, and honest 3-way HVZK accounting.
+                  End-to-end Lean 4.36.0 formalization (<code>4</code> bare-kernel <code>[]</code> modules, <code>6,423</code> LOC) &amp; constant-time <code>#![no_std]</code> Rust engine with challenge-bound Gate 8, <code>[]</code>-axiom adaptive stopped-tree Rényi-2 transfer, and honest 3-way blinding (Search-WH vs. Distinguishing HVZK) accounting.
                 </p>
                 <ul class="pillar-list">
-                  <li><strong>Parametric <code>Fin k</code> Rényi-2 Blind Folding &amp; Dual Proof Size:</strong> Terminal IVC <code>k=4</code> (<code>39.00 / 58.50 KiB</code>, Prover <code>73.72 ms</code> / Verifier <code>54.14 ms</code> <code>vm=false</code>; <code>737.13 / 608.68 ms</code> <code>vm=true</code>), PCD <code>k=6</code> (<code>104.06 / 138.75 KiB</code>, <code>171.83 / 153.54 ms</code>), and full <code>k=7</code> capstone (<code>124.69 / 160.31 KiB</code>, <code>212.44 / 175.35 ms</code>), with honest 3-way HVZK &amp; <code>[Lyu12, Dal26]</code> rejection accounting.</li>
+                  <li><strong>Parametric <code>Fin k</code> Rényi-2 Blind Folding &amp; Dual Proof Size:</strong> Terminal IVC <code>k=4</code> (<code>39.00 / 58.50 KiB</code>, Prover <code>73.72 ms</code> / Verifier <code>54.14 ms</code> <code>vm=false</code>; <code>737.13 / 608.68 ms</code> <code>vm=true</code>), single-payload PCD <code>k=6</code> (<code>104.06 / 138.75 KiB</code>, <code>171.83 / 153.54 ms</code>), high-margin <code>k=7</code> (<code>124.69 / 160.31 KiB</code>, <code>212.44 / 175.35 ms</code>), and closed-loop <code>L=8/14</code> PCD (<code>κ=42/44</code>: <code>137.81/177.19 &amp; 144.38/185.63 KiB</code>), with honest 3-way blinding &amp; <code>[Lyu12, Dal26]</code> rejection accounting.</li>
                   <li><strong>4-Constant Core-SVP &amp; Unconditional Q48/Q50/Q60 IsUnit:</strong> Audits <code>0.292/0.265/0.257/0.2075·β</code> sensitivity; <code>C<sub>64,47</sub></code>/<code>C<sub>64,47</sub><sup>spec</sup></code>/<code>C<sub>128,31</sub></code> compress <em>Symphony</em> <code>k=4→3</code> (<code>4.69 ms</code> / <code>7.01 ms</code>); Lucas-certified <code>Q48/Q50/Q60</code> units.</li>
                   <li class="is-refute"><strong>Inhabited KoalaBearFp12 &amp; CT/Verifier Assurance:</strong> Inhabited <code>KoalaBearFp12</code> <em>Northstar</em> bridge (<code>&gt;348b</code>, <code>92 μs–6.98 ms</code>), <code>8/8</code>-gate fail-closed verifier, <code>64</code>-sym ARM64 <code>9/9</code> 0-fwd-br kernels, <code>8/8+1</code> Ville CT, and <code>27/27</code> probes.</li>
                 </ul>
@@ -920,7 +920,7 @@ python3 -B scripts/verify_tches_artifact_gate.py \
               <div class="obs-stat-card">
                 <span class="obs-stat-kicker">Spectral Challenges &amp; (L+1)-Fork</span>
                 <strong class="obs-stat-val">2.72×–4.13× Tighter</strong>
-                <p><code>C<sub>64,47</sub><sup>spec</sup></code> (<code>‖c‖<sub>2,op</sub> ≤ 20</code>, <code>1.09</code> draws, <code>768 B</code> compact-dp) and <code>C<sub>128,31</sub></code> compress <em>Symphony</em> <code>k=4→3</code> with arity-independent <code>≤ 94</code> extraction slack (homogeneous <code>C<sub>0</sub> = 0</code> / <code>ℓ ≥ 1</code>, avoiding textbook <code>47<sup>L-1</sup></code> blowup).</p>
+                <p><code>C<sub>64,47</sub><sup>spec</sup></code> (<code>‖c‖<sub>2,op</sub> ≤ 20</code>, <code>1.10</code> draws, <code>768 B</code> compact-dp) and 100% deterministic <code>C<sub>128,31</sub></code> (<code>129.62b</code>, zero Monte Carlo sampling) compress <em>Symphony</em> <code>k=4→3</code> with arity-independent <code>≤ 94</code> extraction slack (homogeneous <code>C<sub>0</sub> = 0</code> / <code>ℓ ≥ 1</code>, avoiding textbook <code>47<sup>L-1</sup></code> blowup).</p>
               </div>
               <div class="obs-stat-card">
                 <span class="obs-stat-kicker">4 Pure-Init [] Bare-Kernel Modules</span>
@@ -1451,7 +1451,7 @@ python3 -B scripts/verify_tches_artifact_gate.py \
           <!-- Paper 1 -->
           <article class="pub-card">
             <div class="pub-top">
-              <span class="pub-venue">Zenodo Signed Archival Preprint (46 pp) · All Rights Reserved (EU DSM Art. 4(3) TDM Reserved)</span>
+              <span class="pub-venue">Zenodo Signed Archival Preprint (50 pp) · All Rights Reserved (EU DSM Art. 4(3) TDM Reserved)</span>
               <span class="pub-date">Initial: Dec 16, 2026 · Updated (v1.3.0): Dec 26, 2026</span>
             </div>
             <h3 class="pub-title">
@@ -1485,7 +1485,7 @@ python3 -B scripts/verify_tches_artifact_gate.py \
           <!-- Paper 2 -->
           <article class="pub-card">
             <div class="pub-top">
-              <span class="pub-venue">Zenodo Signed Archival Preprint (45 pp) · All Rights Reserved (EU DSM Art. 4(3) TDM Reserved)</span>
+              <span class="pub-venue">Zenodo Signed Archival Preprint (48 pp) · All Rights Reserved (EU DSM Art. 4(3) TDM Reserved)</span>
               <span class="pub-date">Initial: Dec 17, 2026 · Updated (v1.2.0): Dec 26, 2026</span>
             </div>
             <h3 class="pub-title">
@@ -1519,7 +1519,7 @@ python3 -B scripts/verify_tches_artifact_gate.py \
           <!-- Paper 3 -->
           <article class="pub-card">
             <div class="pub-top">
-              <span class="pub-venue">Zenodo Signed Archival Preprint (43 pp) · NIST FIPS 206 Note · All Rights Reserved (EU DSM Art. 4(3) TDM Reserved)</span>
+              <span class="pub-venue">Zenodo Signed Archival Preprint (45 pp) · NIST FIPS 206 Note · All Rights Reserved (EU DSM Art. 4(3) TDM Reserved)</span>
               <span class="pub-date">Initial: Dec 17, 2026 · Updated (v1.2.0): Dec 26, 2026</span>
             </div>
             <h3 class="pub-title">
