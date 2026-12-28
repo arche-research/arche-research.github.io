@@ -595,7 +595,7 @@ python3 -B scripts/verify_ct_asm_and_ville_gate.py</code></pre>
                 </p>
                 <ul class="pillar-list">
                   <li><strong>Unconditional-Tail Bimodal R<sub>256</sub>/R<sub>512</sub> &lt; 2:</strong> Proves <code>R<sub>256</sub> &lt; 2</code> (<code>N<sub>512</sub>=2<sup>74</sup></code>) &amp; Path-A Padé <code>R<sub>512</sub> &lt; 2</code> (<code>N<sub>1024</sub>=2<sup>75</sup></code>) with <code>≤1.90/3.00/5.00b</code> pure-ℚ weak-triangle E2E loss and <code>256</code>-box continuous interval cert.</li>
-                  <li class="is-refute"><strong>3-ISA ASM Gate, 32-Bit Stack Bounds &amp; Fenced Zeroize:</strong> Host ARM64 (<code>161</code> syms / <code>33,577</code> insns, <code>299</code> <code>fmov</code> spill TCB), Cortex-M4 (<code>162</code> syms, <code>.text=251,876 B</code>, C1 <code>201.46</code> / S1 <code>89.09 KiB</code>, <code>11/11 dmb sy</code>), RISC-V (<code>162</code> syms, <code>.text=289,002 B</code>, C1 <code>201.67</code> / S1 <code>89.89 KiB</code>, <code>11/11 fence rw, rw</code>), <code>7/7+1</code> 0-br kernels.</li>
+                  <li class="is-refute"><strong>3-ISA ASM Gate, Live 32-Bit M4 &amp; Ibex RTL, and Fenced Zeroize:</strong> Host ARM64 (<code>161</code> syms / <code>33,577</code> insns, <code>299</code> <code>fmov</code> spill TCB), Cortex-M4 (<code>162</code> syms, <code>.text=251,876 B</code>, <code>8/8</code> QEMU KATs, live <code>0xA5</code> SRAM C1 <code>202.58</code> / S1 <code>~92.0 KiB</code>, <code>11/11 dmb sy</code>), RISC-V (<code>162</code> syms, <code>.text=289,002 B</code>, OpenTitan <code>Ibex RV32IMAC</code> RTL C1 <code>2.05×</code> cyc / <code>1.58×</code> inst vs <code>FPEMU=1</code>, <code>11/11 fence rw, rw</code>), <code>7/7+1</code> 0-br kernels.</li>
                   <li><strong>High-Sample 100k/50k Ville CT &amp; 114/114 KATs:</strong> <code>10/10</code> 16-arm Q80.48 Ville CT (<code>sup E<sub>t</sub>≤11.459</code>, Welch <code>|t|≤1.404</code>, <code>0</code> retries) + <code>2/2</code> sabotage controls, <code>52/52</code> Rust tests, <code>51/51</code> SSOT, and <code>33/33</code> seam probes.</li>
                 </ul>
               </div>
@@ -1519,7 +1519,7 @@ python3 -B scripts/verify_tches_artifact_gate.py \
           <!-- Paper 3 -->
           <article class="pub-card">
             <div class="pub-top">
-              <span class="pub-venue">Zenodo Signed Archival Preprint (45 pp) · NIST FIPS 206 Note · All Rights Reserved (EU DSM Art. 4(3) TDM Reserved)</span>
+              <span class="pub-venue">Zenodo Signed Archival Preprint (46 pp) · NIST FIPS 206 Note · All Rights Reserved (EU DSM Art. 4(3) TDM Reserved)</span>
               <span class="pub-date">Initial: Dec 17, 2026 · Updated (v1.2.0): Dec 26, 2026</span>
             </div>
             <h3 class="pub-title">
